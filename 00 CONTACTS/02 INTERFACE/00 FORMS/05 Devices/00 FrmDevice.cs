@@ -13,10 +13,10 @@ using DEVICE_ROW	= CONTACTS.LOCAL.TERTIARY.DEVICE.Row;
 using DEVICE_ROWS	= CONTACTS.LOCAL.TERTIARY.DEVICE.Table;
 using NATION_ROW	= CONTACTS.LOCAL.TERTIARY.NATION.Row;
 using NATION_ROWS	= CONTACTS.LOCAL.TERTIARY.NATION.Table;
-using LIKE			= CONTACTS.LOCAL.TERTIARY.DEVICE.Database.Like;
 //INTERFACE
 using FIND_DEVICE	= CONTACTS.INTERFACE.DIALOGS.DlgFindDevice;
 using LIST_BOX		= CONTACTS.INTERFACE.CONTROLS.DEVICE.VERTICAL.LISTBOX.ListBoxDevice;
+using COMBO_BOX		= CONTACTS.INTERFACE.CONTROLS.DEVICE.VERTICAL.COMBOBOX.CbxCountryName;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.FORMS
@@ -33,6 +33,7 @@ namespace CONTACTS.INTERFACE.FORMS
 		private NATION_ROW _Nation;
 		private NATION_ROWS _Nations = new NATION_ROWS();
 
+		private COMBO_BOX _NationList;
 		private LIST_BOX _PreFindList;
 		private MESSENGER _Messenger;
 		private EVENT_STATE _EventState;
@@ -47,8 +48,6 @@ namespace CONTACTS.INTERFACE.FORMS
 
 			InitialiseForm();
 			DisplayDevice();
-
-			_PreFindList = new LIST_BOX( lbx_MatchingDevices );
 		}
 		//___________________________________________________________________________________________________________________________________________
 		public FrmDevice( int device_pk )
@@ -57,8 +56,6 @@ namespace CONTACTS.INTERFACE.FORMS
 
 			InitialiseForm( device_pk );
 			DisplayDevice();
-
-			_PreFindList = new LIST_BOX( lbx_MatchingDevices );
 		}
 		#endregion
 
@@ -108,7 +105,6 @@ namespace CONTACTS.INTERFACE.FORMS
 		//___________________________________________________________________________________________________________________________________________
 		private NATION_ROW Country
 		{
-			get { return _Nations.NationByKey( Device.FkCountry.Value ); }
 			set
 			{
 				_Nation = value;
@@ -119,7 +115,6 @@ namespace CONTACTS.INTERFACE.FORMS
 		//___________________________________________________________________________________________________________________________________________
 		private int DevicePk
 		{
-			get { return Device.PkDevice.Value; }
 			set { Device = _Devices.DeviceByKey( value ); }
 		}
 		//___________________________________________________________________________________________________________________________________________
@@ -301,21 +296,6 @@ namespace CONTACTS.INTERFACE.FORMS
 			}
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private int CountrySelectedIndex
-		{
-			set
-			{
-				if ( value == GLOBAL_PRESET.NoItemSelected )
-				{
-					Country = _Nations.DefaultNation;
-				}
-				else
-				{
-					Country = _Nations.NationByIndex( value );
-				}
-			}
-		}
-		//___________________________________________________________________________________________________________________________________________
 		private Keys FindDeviceKeyDown
 		{
 			set
@@ -423,7 +403,10 @@ namespace CONTACTS.INTERFACE.FORMS
 		private void cbx_Countries_SelectedIndexChanged( object sender, EventArgs e )
 		{
 			if ( _EventState.IsEnabled )
-				CountrySelectedIndex = cbx_Countries.SelectedIndex;
+			{
+				NATION_ROW nation_row = ( NATION_ROW )cbx_Countries.SelectedItem;
+				Country = nation_row;
+			}
 		}
 		#endregion
 
@@ -515,7 +498,11 @@ namespace CONTACTS.INTERFACE.FORMS
 		{
 			this.Text = db_Connector.PartiallyQualifiedFileName;
 
-			cbx_Countries.Items.AddRange( _Nations.NationsAsArray );
+			_PreFindList = new LIST_BOX( lbx_MatchingDevices );
+
+			_NationList = new COMBO_BOX( cbx_Countries, _Nations.AllRows );
+			_NationList.DisplayItems();
+
 			cbx_DeviceLocation.Items.AddRange( _Devices.AllLocations.ToArray() );
 			cbx_DeviceType.Items.AddRange( _Devices.AllTypes.ToArray() );
 
@@ -523,7 +510,6 @@ namespace CONTACTS.INTERFACE.FORMS
 			_Messenger = new MESSENGER( this.tbx_Messages );
 
 			Device = device_row;
-			Device.Country = Country;
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void SetTabIndices()

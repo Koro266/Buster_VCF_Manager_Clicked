@@ -16,7 +16,7 @@ namespace CONTACTS.LOCAL.TERTIARY.NATION
 		{
 			//___________________________________________________________________________________________________________________________________
 			/// <summary>
-			/// Returns all Country rows currently held in TDF_Countries.
+			/// Returns, in PK order, all country rows held in TDF_Countries.
 			/// </summary>
 			public class AllNations
 			{
@@ -28,7 +28,7 @@ namespace CONTACTS.LOCAL.TERTIARY.NATION
 					FROM
 						TDF_Countries
 					ORDER BY 
-						TDF_Countries.si_Order;
+						TDF_Countries.pk_Country;
 				";
 				//_______________________________________________________________________________________________________________________________
 				public AllNations()

@@ -519,7 +519,6 @@ namespace CONTACTS.INTERFACE.FORMS
 			btn_NewDevice.TabIndex = 147;
 			btn_NewDevice.Text = "New Device";
 			btn_NewDevice.UseVisualStyleBackColor = true;
-			btn_NewDevice.UseWaitCursor = true;
 			btn_NewDevice.Click +=  btn_NewDevice_Click ;
 			// 
 			// tbx_Messages
