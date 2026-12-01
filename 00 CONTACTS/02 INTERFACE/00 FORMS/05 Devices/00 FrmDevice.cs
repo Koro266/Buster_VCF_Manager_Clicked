@@ -403,10 +403,7 @@ namespace CONTACTS.INTERFACE.FORMS
 		private void cbx_Countries_SelectedIndexChanged( object sender, EventArgs e )
 		{
 			if ( _EventState.IsEnabled )
-			{
-				NATION_ROW nation_row = ( NATION_ROW )cbx_Countries.SelectedItem;
-				Country = nation_row;
-			}
+				Country = _NationList.SelectedNation;
 		}
 		#endregion
 

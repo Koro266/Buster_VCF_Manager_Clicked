@@ -3,7 +3,6 @@
 using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 //LOCAL
 using NATION_ROW	= CONTACTS.LOCAL.TERTIARY.NATION.Row;
-using ALL_NATIONS	= CONTACTS.LOCAL.TERTIARY.NATION.Database.Select.AllNations;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.VERTICAL.COMBOBOX
@@ -34,6 +33,11 @@ namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.VERTICAL.COMBOBOX
 			{
 				_Control.Items.Add( ( NATION_ROW )row.Value );
 			}
+		}
+		//___________________________________________________________________________________________________________________________________________
+		public NATION_ROW SelectedNation
+		{
+			get { return _Control.SelectedItem as NATION_ROW; }
 		}
 	}
 }
