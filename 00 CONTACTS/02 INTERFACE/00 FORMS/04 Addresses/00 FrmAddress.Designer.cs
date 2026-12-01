@@ -206,20 +206,22 @@
 			// tbx_VcfExtended
 			// 
 			tbx_VcfExtended.Font = new Font( "Microsoft Sans Serif", 12.75F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_VcfExtended.Location = new Point( 591, 391 );
+			tbx_VcfExtended.Location = new Point( 509, 339 );
 			tbx_VcfExtended.Name = "tbx_VcfExtended";
-			tbx_VcfExtended.Size = new Size( 385, 27 );
+			tbx_VcfExtended.Size = new Size( 56, 27 );
 			tbx_VcfExtended.TabIndex = 5;
 			tbx_VcfExtended.Tag = "";
+			tbx_VcfExtended.Visible = false;
 			tbx_VcfExtended.TextChanged +=  tbx_ExtendedPattern_TextChanged ;
 			// 
 			// tbx_VcfPostal
 			// 
 			tbx_VcfPostal.Font = new Font( "Microsoft Sans Serif", 12.75F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_VcfPostal.Location = new Point( 591, 20 );
+			tbx_VcfPostal.Location = new Point( 508, 66 );
 			tbx_VcfPostal.Name = "tbx_VcfPostal";
-			tbx_VcfPostal.Size = new Size( 385, 27 );
+			tbx_VcfPostal.Size = new Size( 58, 27 );
 			tbx_VcfPostal.TabIndex = 1;
+			tbx_VcfPostal.Visible = false;
 			tbx_VcfPostal.TextChanged +=  tbx_PostalPattern_TextChanged ;
 			// 
 			// lbl_PostalCode
@@ -236,11 +238,12 @@
 			// tbx_VcfPhysical
 			// 
 			tbx_VcfPhysical.Font = new Font( "Microsoft Sans Serif", 12.75F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_VcfPhysical.Location = new Point( 591, 202 );
+			tbx_VcfPhysical.Location = new Point( 508, 197 );
 			tbx_VcfPhysical.Name = "tbx_VcfPhysical";
-			tbx_VcfPhysical.Size = new Size( 385, 27 );
+			tbx_VcfPhysical.Size = new Size( 58, 27 );
 			tbx_VcfPhysical.TabIndex = 3;
 			tbx_VcfPhysical.Tag = "";
+			tbx_VcfPhysical.Visible = false;
 			tbx_VcfPhysical.TextChanged +=  tbx_PhysicalPattern_TextChanged ;
 			// 
 			// tbx_ShortIsoCode
@@ -648,7 +651,7 @@
 			// btn_DefaultExtendedRule
 			// 
 			btn_DefaultExtendedRule.Font = new Font( "Microsoft Sans Serif", 8F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_DefaultExtendedRule.Location = new Point( 490, 391 );
+			btn_DefaultExtendedRule.Location = new Point( 490, 306 );
 			btn_DefaultExtendedRule.Name = "btn_DefaultExtendedRule";
 			btn_DefaultExtendedRule.Size = new Size( 97, 27 );
 			btn_DefaultExtendedRule.TabIndex = 4;
@@ -659,7 +662,7 @@
 			// btn_DefaultPhysicalRule
 			// 
 			btn_DefaultPhysicalRule.Font = new Font( "Microsoft Sans Serif", 8F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_DefaultPhysicalRule.Location = new Point( 490, 202 );
+			btn_DefaultPhysicalRule.Location = new Point( 491, 161 );
 			btn_DefaultPhysicalRule.Name = "btn_DefaultPhysicalRule";
 			btn_DefaultPhysicalRule.Size = new Size( 97, 27 );
 			btn_DefaultPhysicalRule.TabIndex = 2;
@@ -670,7 +673,7 @@
 			// btn_DefaultPostalRule
 			// 
 			btn_DefaultPostalRule.Font = new Font( "Microsoft Sans Serif", 8F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_DefaultPostalRule.Location = new Point( 490, 20 );
+			btn_DefaultPostalRule.Location = new Point( 491, 22 );
 			btn_DefaultPostalRule.Name = "btn_DefaultPostalRule";
 			btn_DefaultPostalRule.Size = new Size( 94, 27 );
 			btn_DefaultPostalRule.TabIndex = 0;
@@ -682,7 +685,7 @@
 			// 
 			tbx_PhysicalRealised.AcceptsReturn = true;
 			tbx_PhysicalRealised.Font = new Font( "Microsoft Sans Serif", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_PhysicalRealised.Location = new Point( 591, 235 );
+			tbx_PhysicalRealised.Location = new Point( 591, 159 );
 			tbx_PhysicalRealised.Multiline = true;
 			tbx_PhysicalRealised.Name = "tbx_PhysicalRealised";
 			tbx_PhysicalRealised.Size = new Size( 385, 134 );
@@ -693,7 +696,7 @@
 			// 
 			tbx_ExtendedRealised.AcceptsReturn = true;
 			tbx_ExtendedRealised.Font = new Font( "Microsoft Sans Serif", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_ExtendedRealised.Location = new Point( 591, 424 );
+			tbx_ExtendedRealised.Location = new Point( 590, 306 );
 			tbx_ExtendedRealised.Multiline = true;
 			tbx_ExtendedRealised.Name = "tbx_ExtendedRealised";
 			tbx_ExtendedRealised.Size = new Size( 385, 119 );
@@ -704,7 +707,7 @@
 			// 
 			tbx_PostalRealised.AcceptsReturn = true;
 			tbx_PostalRealised.Font = new Font( "Microsoft Sans Serif", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_PostalRealised.Location = new Point( 591, 53 );
+			tbx_PostalRealised.Location = new Point( 591, 22 );
 			tbx_PostalRealised.Multiline = true;
 			tbx_PostalRealised.Name = "tbx_PostalRealised";
 			tbx_PostalRealised.Size = new Size( 385, 125 );
@@ -1068,14 +1071,14 @@
 			// 
 			ctx_X_Primaries.Items.AddRange( new ToolStripItem[] { mnu_Person, mnu_Group, mnu_Family } );
 			ctx_X_Primaries.Name = "ctx_X_Primaries";
-			ctx_X_Primaries.Size = new Size( 181, 92 );
+			ctx_X_Primaries.Size = new Size( 120, 70 );
 			// 
 			// mnu_Person
 			// 
 			mnu_Person.Font = new Font( "Microsoft Sans Serif", 9F, FontStyle.Bold, GraphicsUnit.Point );
 			mnu_Person.ForeColor = Color.Maroon;
 			mnu_Person.Name = "mnu_Person";
-			mnu_Person.Size = new Size( 180, 22 );
+			mnu_Person.Size = new Size( 119, 22 );
 			mnu_Person.Text = "Person";
 			mnu_Person.Click +=  mnu_Person_Click ;
 			// 
@@ -1085,7 +1088,7 @@
 			mnu_Group.Font = new Font( "Microsoft Sans Serif", 9F, FontStyle.Bold, GraphicsUnit.Point );
 			mnu_Group.ForeColor = Color.Maroon;
 			mnu_Group.Name = "mnu_Group";
-			mnu_Group.Size = new Size( 180, 22 );
+			mnu_Group.Size = new Size( 119, 22 );
 			mnu_Group.Text = "Group";
 			mnu_Group.Click +=  mnu_Group_Click ;
 			// 
@@ -1095,7 +1098,7 @@
 			mnu_Family.Font = new Font( "Microsoft Sans Serif", 9F, FontStyle.Bold, GraphicsUnit.Point );
 			mnu_Family.ForeColor = Color.Maroon;
 			mnu_Family.Name = "mnu_Family";
-			mnu_Family.Size = new Size( 180, 22 );
+			mnu_Family.Size = new Size( 119, 22 );
 			mnu_Family.Text = "Family";
 			mnu_Family.Click +=  mnu_Family_Click ;
 			// 

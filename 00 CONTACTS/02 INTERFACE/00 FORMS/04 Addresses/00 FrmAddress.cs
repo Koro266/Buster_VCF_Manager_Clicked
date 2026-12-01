@@ -1,20 +1,22 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
-using GLOBAL_DB			= CONTACTS.GLOBAL.DATABASE.CONNECTION.DbConnector;
-using MESSENGER			= CONTACTS.GLOBAL.TOOLS.Messenger;
-using TXT_GATHER		= CONTACTS.GLOBAL.TOOLS.TextAccumulator;
-using EVENT_STATE		= CONTACTS.GLOBAL.TOOLS.EventState;
+using CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.HORIZONTAL.VCF;
 //LOCAL
 using ADDRESS			= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
-using ADDRESSES			= CONTACTS.LOCAL.TERTIARY.ADDRESS.Table;
-using RECON				= CONTACTS.LOCAL.TERTIARY.ADDRESS.Constants.Reconstruction;
-using COUNT				= CONTACTS.LOCAL.TERTIARY.ADDRESS.Database.Count;
-using NATION			= CONTACTS.LOCAL.TERTIARY.NATION.Row;
-using NATIONS			= CONTACTS.LOCAL.TERTIARY.NATION.Table;
 //FORMS
 using ADDRESS_FINDER	= CONTACTS.INTERFACE.DIALOGS.DlgFindAddress;
+using ADDRESSES			= CONTACTS.LOCAL.TERTIARY.ADDRESS.Table;
 //CONNECTIONS
 using CONNECT_PERSON	= CONTACTS.INTERFACE.CONNECTORS.Person_X_Address;
+using COUNT				= CONTACTS.LOCAL.TERTIARY.ADDRESS.Database.Count;
+using EVENT_STATE		= CONTACTS.GLOBAL.TOOLS.EventState;
+using GLOBAL_DB			= CONTACTS.GLOBAL.DATABASE.CONNECTION.DbConnector;
+using MESSENGER			= CONTACTS.GLOBAL.TOOLS.Messenger;
+using NATION			= CONTACTS.LOCAL.TERTIARY.NATION.Row;
+using NATIONS			= CONTACTS.LOCAL.TERTIARY.NATION.Table;
+using RECON				= CONTACTS.LOCAL.TERTIARY.ADDRESS.Constants.Reconstruction;
+using TXT_GATHER		= CONTACTS.GLOBAL.TOOLS.TextAccumulator;
+using VCF_ADDRESS		= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.HORIZONTAL.VCF.VcfAddress;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.FORMS
@@ -35,6 +37,7 @@ namespace CONTACTS.INTERFACE.FORMS
 		private static EVENT_STATE _EventState;
 		private static MESSENGER _Messenger;
 		private TXT_GATHER txt_Accumulator;
+		VCF_ADDRESS vcf_address;
 		#endregion
 
 
@@ -98,7 +101,8 @@ namespace CONTACTS.INTERFACE.FORMS
 			this.tbx_ExcelPattern.Text = ExcelPattern;
 			this.chk_Christmas.Checked = IsChristmas;
 
-			//this.tbx_PostalRealised.Lines = one_Address.VcfPostal.;
+			vcf_address = new VCF_ADDRESS( Address );
+			this.tbx_PostalRealised.Text = vcf_address.RealiseAddressRule;
 			//this.tbx_PhysicalRealised.Lines = one_Address.RealisePhysicalRule();
 			//this.tbx_ExtendedRealised.Lines = one_Address.RealiseExtendedRule();
 			//this.tbx_XL_RowRealised.Lines = one_Address.RealiseExcelRule();
@@ -959,8 +963,8 @@ namespace CONTACTS.INTERFACE.FORMS
 			using ( ADDRESS_FINDER find_address = new ADDRESS_FINDER() )
 			{
 				find_address.ShowDialog();
-				//if ( find_address.DialogResult == DialogResult.OK )
-				//	Address = find_address.SelectedAddress;
+				if ( find_address.DialogResult == DialogResult.OK )
+					Address = find_address.SelectedAddress;
 			}
 		}
 		//___________________________________________________________________________________________________________________________________________
