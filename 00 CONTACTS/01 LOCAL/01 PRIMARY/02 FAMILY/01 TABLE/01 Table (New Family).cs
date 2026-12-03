@@ -38,11 +38,13 @@ namespace CONTACTS.LOCAL.PRIMARY.FAMILY
 				new_family.Append( new FIELD.ST_Notes 					( null_text ) );
 				new_family.Append( new FIELD.DT_WeddingDate 			( null_date ) );
 				new_family.Append( new FIELD.DT_CurrencyDate 			( DateTime.Now ) );
+
 				new_family.Append( new FIELD.IS_Christmas 				( null_bool ) );
 				new_family.Append( new FIELD.IS_Dissolved 				( null_bool ) );
 				new_family.Append( new FIELD.IS_CorlettRd 				( null_bool ) );
 				new_family.Append( new FIELD.IS_StTheresa 				( null_bool ) );
 				new_family.Append( new FIELD.IS_DefaultRow 				( null_bool ) );
+
 				new_family.Append( new FIELD.ST_LeftUpperSurname 		( null_text ) );
 				new_family.Append( new FIELD.ST_LeftProperSurname 		( null_text ) );
 				new_family.Append( new FIELD.ST_LeftGivenName 			( null_text ) );
