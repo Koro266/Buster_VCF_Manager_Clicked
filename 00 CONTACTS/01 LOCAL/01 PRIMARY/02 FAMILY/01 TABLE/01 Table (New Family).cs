@@ -26,6 +26,7 @@ namespace CONTACTS.LOCAL.PRIMARY.FAMILY
 
 				new_family.Append( new FIELD.PK_Family 					( -1 ) );
 				//TODO: Put these constants in the constants and make it clear which is which.
+				//TODO: This does NOT match the actual structure of TDF_Families. Fix it!
 				new_family.Append( new FIELD.FK_LeftPerson 				( 1482 ) );
 				new_family.Append( new FIELD.FK_RightPerson 			( 1436 ) );
 				new_family.Append( new FIELD.ST_FamilyType 				( null_text ) );

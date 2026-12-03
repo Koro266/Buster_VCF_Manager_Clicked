@@ -26,7 +26,7 @@ namespace CONTACTS.LOCAL.PRIMARY.PERSON
 					FROM 
 						TDF_Persons  
 					WHERE
-						(((TDF_Persons.dt_CurrencyDate)>=@currency_date));
+						(((TDF_Persons.dt_CurrencyDate)>=@dt_currencydate));
 				";
 
 				//_______________________________________________________________________________________________________________________________

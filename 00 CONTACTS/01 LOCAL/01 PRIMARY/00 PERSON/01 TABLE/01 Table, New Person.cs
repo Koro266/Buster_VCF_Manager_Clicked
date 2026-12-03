@@ -45,7 +45,7 @@ namespace CONTACTS.LOCAL.PRIMARY.PERSON
 
 				new_person.Append( new FIELD.IS_Selected		( false ) );
 				new_person.Append( new FIELD.IS_DefaultRow		( false ) );
-				new_person.Append( new FIELD.IS_Export			( false ) );
+				new_person.Append( new FIELD.IS_Export			( true	) );
 				new_person.Append( new FIELD.IS_Blocked			( false ) );
 				new_person.Append( new FIELD.IS_Inactive		( false ) );
 				new_person.Append( new FIELD.IS_NewLeftPerson	( false ) );

@@ -89,6 +89,12 @@ namespace CONTACTS.INTERFACE.FORMS
 		{
 			ExportAllPersons();
 		}
+		//___________________________________________________________________________________________________________________________________________
+		private void btn_Connector_Click( object sender, EventArgs e )
+		{
+			X_MANAGER x_manager = new X_MANAGER();
+			x_manager.ShowDialog();
+		}
 		#endregion
 
 
@@ -213,11 +219,5 @@ namespace CONTACTS.INTERFACE.FORMS
 			List<string> s = extract_txt.ExtractAllMessages();
 		}
 		#endregion
-
-		private void btn_Connector_Click( object sender, EventArgs e )
-		{
-			X_MANAGER x_manager = new X_MANAGER();
-			x_manager.ShowDialog();
-		}
 	}
 }
