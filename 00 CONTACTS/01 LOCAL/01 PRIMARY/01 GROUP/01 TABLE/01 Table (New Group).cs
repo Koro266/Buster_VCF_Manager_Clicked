@@ -27,7 +27,7 @@ namespace CONTACTS.LOCAL.PRIMARY.GROUP
 
 				new_group.Append( new FIELD.IS_Selected		( false ) );
 				new_group.Append( new FIELD.IS_DefaultRow	( false ) );
-				new_group.Append( new FIELD.IS_Export		( true  ) ); //Changed to 'true' to match the default value setting.
+				new_group.Append( new FIELD.IS_Export		( true  ) );  //Matches the default value setting.
 				new_group.Append( new FIELD.IS_Blocked		( false ) );
 				new_group.Append( new FIELD.IS_Inactive		( false ) );
 				new_group.Append( new FIELD.IS_StTheresa	( false ) );

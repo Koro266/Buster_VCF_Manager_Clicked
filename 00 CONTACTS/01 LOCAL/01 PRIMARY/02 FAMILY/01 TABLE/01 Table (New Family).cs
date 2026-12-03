@@ -24,9 +24,9 @@ namespace CONTACTS.LOCAL.PRIMARY.FAMILY
 
 				FAMILY_ROW new_family = new FAMILY_ROW();
 
+				//TODO: This does NOT match the actual structure of TDF_Families. Fix it!
 				new_family.Append( new FIELD.PK_Family 					( -1 ) );
 				//TODO: Put these constants in the constants and make it clear which is which.
-				//TODO: This does NOT match the actual structure of TDF_Families. Fix it!
 				new_family.Append( new FIELD.FK_LeftPerson 				( 1482 ) );
 				new_family.Append( new FIELD.FK_RightPerson 			( 1436 ) );
 				new_family.Append( new FIELD.ST_FamilyType 				( null_text ) );
@@ -39,11 +39,15 @@ namespace CONTACTS.LOCAL.PRIMARY.FAMILY
 				new_family.Append( new FIELD.DT_WeddingDate 			( null_date ) );
 				new_family.Append( new FIELD.DT_CurrencyDate 			( DateTime.Now ) );
 
-				new_family.Append( new FIELD.IS_Christmas 				( null_bool ) );
-				new_family.Append( new FIELD.IS_Dissolved 				( null_bool ) );
-				new_family.Append( new FIELD.IS_CorlettRd 				( null_bool ) );
-				new_family.Append( new FIELD.IS_StTheresa 				( null_bool ) );
-				new_family.Append( new FIELD.IS_DefaultRow 				( null_bool ) );
+				new_family.Append( new FIELD.IS_Selected 				( false  ) );
+				new_family.Append( new FIELD.IS_DefaultRow 				( false  ) );
+				new_family.Append( new FIELD.IS_Export					( true   ) );   //Matches the default value setting.
+				new_family.Append( new FIELD.IS_Blocked 				( false  ) );
+				new_family.Append( new FIELD.IS_Christmas 				( false  ) );
+				new_family.Append( new FIELD.IS_ExChristmas 			( false  ) );
+				new_family.Append( new FIELD.IS_Dissolved 				( false  ) );
+				new_family.Append( new FIELD.IS_CorlettRd 				( false  ) );
+				new_family.Append( new FIELD.IS_StTheresa 				( false  ) );
 
 				new_family.Append( new FIELD.ST_LeftUpperSurname 		( null_text ) );
 				new_family.Append( new FIELD.ST_LeftProperSurname 		( null_text ) );

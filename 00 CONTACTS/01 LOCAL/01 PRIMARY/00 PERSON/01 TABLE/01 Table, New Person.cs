@@ -23,6 +23,7 @@ namespace CONTACTS.LOCAL.PRIMARY.PERSON
 				NULL_INT null_int = new NULL_INT();
 
 				PERSON_ROW new_person = new PERSON_ROW();
+
 				new_person.Append( new FIELD.PK_Person			( -1 ) );
 				new_person.Append( new FIELD.ST_SortableName	( null_text ) );
 				new_person.Append( new FIELD.ST_NaturalName		( null_text ) );
@@ -41,11 +42,12 @@ namespace CONTACTS.LOCAL.PRIMARY.PERSON
 				new_person.Append( new FIELD.DT_DeathDate		( null_date ) );
 				new_person.Append( new FIELD.DT_WeddingDate		( null_date ) );
 				new_person.Append( new FIELD.DT_CurrencyDate	( DateTime.Now ) );
+
 				new_person.Append( new FIELD.LI_EHS_Order		( null_int ) );
 
 				new_person.Append( new FIELD.IS_Selected		( false ) );
 				new_person.Append( new FIELD.IS_DefaultRow		( false ) );
-				new_person.Append( new FIELD.IS_Export			( true	) ); //Changed to 'true' to match the default value setting.
+				new_person.Append( new FIELD.IS_Export			( true	) ); //Matches the default value setting.
 				new_person.Append( new FIELD.IS_Blocked			( false ) );
 				new_person.Append( new FIELD.IS_Inactive		( false ) );
 				new_person.Append( new FIELD.IS_NewLeftPerson	( false ) );
