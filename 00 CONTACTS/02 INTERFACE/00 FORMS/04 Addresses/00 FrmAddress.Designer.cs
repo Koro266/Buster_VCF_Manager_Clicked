@@ -28,19 +28,14 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
-			components = new System.ComponentModel.Container();
 			cbx_PostalCode = new ComboBox();
 			tbx_LongIsoCode = new TextBox();
 			cbx_ProvinceName = new ComboBox();
 			cbx_Country = new ComboBox();
 			tbx_CountryCode = new TextBox();
 			lbl_CountryCode = new Label();
-			tbx_ExcelPattern = new TextBox();
 			lbl_Metropolitan = new Label();
-			tbx_VcfExtended = new TextBox();
-			tbx_VcfPostal = new TextBox();
 			lbl_PostalCode = new Label();
-			tbx_VcfPhysical = new TextBox();
 			tbx_ShortIsoCode = new TextBox();
 			tbx_ProvinceName = new TextBox();
 			tbx_PostalCode = new TextBox();
@@ -78,13 +73,6 @@
 			lbl_POBox = new Label();
 			tbx_Unit = new TextBox();
 			lbl_Unit = new Label();
-			btn_DefaultExtendedRule = new Button();
-			btn_DefaultPhysicalRule = new Button();
-			btn_DefaultPostalRule = new Button();
-			tbx_PhysicalRealised = new TextBox();
-			tbx_ExtendedRealised = new TextBox();
-			tbx_PostalRealised = new TextBox();
-			tbx_XL_RowRealised = new TextBox();
 			lbl_N = new Label();
 			lbl_One = new Label();
 			btn_FindAddress = new Button();
@@ -103,7 +91,6 @@
 			lbl_Country = new Label();
 			chk_Christmas = new CheckBox();
 			tbx_FkCountry = new TextBox();
-			btn_DefaultExcelRule = new Button();
 			cbx_ProvinceCode = new ComboBox();
 			cbx_Metropolitan = new ComboBox();
 			tbx_Messages = new TextBox();
@@ -114,11 +101,6 @@
 			chk_Selected = new CheckBox();
 			chk_Unattached = new CheckBox();
 			btn_NewAddress = new Button();
-			ctx_X_Primaries = new ContextMenuStrip( components );
-			mnu_Person = new ToolStripMenuItem();
-			mnu_Group = new ToolStripMenuItem();
-			mnu_Family = new ToolStripMenuItem();
-			ctx_X_Primaries.SuspendLayout();
 			SuspendLayout();
 			// 
 			// cbx_PostalCode
@@ -183,15 +165,6 @@
 			lbl_CountryCode.TabIndex = 62;
 			lbl_CountryCode.Text = "Country Code: cd";
 			// 
-			// tbx_ExcelPattern
-			// 
-			tbx_ExcelPattern.Font = new Font( "Microsoft Sans Serif", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_ExcelPattern.Location = new Point( 590, 569 );
-			tbx_ExcelPattern.Name = "tbx_ExcelPattern";
-			tbx_ExcelPattern.Size = new Size( 561, 22 );
-			tbx_ExcelPattern.TabIndex = 1;
-			tbx_ExcelPattern.TextChanged +=  tbx_XL_RowPattern_TextChanged ;
-			// 
 			// lbl_Metropolitan
 			// 
 			lbl_Metropolitan.AutoSize = true;
@@ -203,27 +176,6 @@
 			lbl_Metropolitan.TabIndex = 40;
 			lbl_Metropolitan.Text = "Metropolitan: mt";
 			// 
-			// tbx_VcfExtended
-			// 
-			tbx_VcfExtended.Font = new Font( "Microsoft Sans Serif", 12.75F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_VcfExtended.Location = new Point( 509, 339 );
-			tbx_VcfExtended.Name = "tbx_VcfExtended";
-			tbx_VcfExtended.Size = new Size( 56, 27 );
-			tbx_VcfExtended.TabIndex = 5;
-			tbx_VcfExtended.Tag = "";
-			tbx_VcfExtended.Visible = false;
-			tbx_VcfExtended.TextChanged +=  tbx_ExtendedPattern_TextChanged ;
-			// 
-			// tbx_VcfPostal
-			// 
-			tbx_VcfPostal.Font = new Font( "Microsoft Sans Serif", 12.75F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_VcfPostal.Location = new Point( 508, 66 );
-			tbx_VcfPostal.Name = "tbx_VcfPostal";
-			tbx_VcfPostal.Size = new Size( 58, 27 );
-			tbx_VcfPostal.TabIndex = 1;
-			tbx_VcfPostal.Visible = false;
-			tbx_VcfPostal.TextChanged +=  tbx_PostalPattern_TextChanged ;
-			// 
 			// lbl_PostalCode
 			// 
 			lbl_PostalCode.AutoSize = true;
@@ -234,17 +186,6 @@
 			lbl_PostalCode.Size = new Size( 113, 19 );
 			lbl_PostalCode.TabIndex = 50;
 			lbl_PostalCode.Text = "Postal Code: pc";
-			// 
-			// tbx_VcfPhysical
-			// 
-			tbx_VcfPhysical.Font = new Font( "Microsoft Sans Serif", 12.75F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_VcfPhysical.Location = new Point( 508, 197 );
-			tbx_VcfPhysical.Name = "tbx_VcfPhysical";
-			tbx_VcfPhysical.Size = new Size( 58, 27 );
-			tbx_VcfPhysical.TabIndex = 3;
-			tbx_VcfPhysical.Tag = "";
-			tbx_VcfPhysical.Visible = false;
-			tbx_VcfPhysical.TextChanged +=  tbx_PhysicalPattern_TextChanged ;
 			// 
 			// tbx_ShortIsoCode
 			// 
@@ -648,85 +589,10 @@
 			lbl_Unit.TabIndex = 12;
 			lbl_Unit.Text = "Unit: un";
 			// 
-			// btn_DefaultExtendedRule
-			// 
-			btn_DefaultExtendedRule.Font = new Font( "Microsoft Sans Serif", 8F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_DefaultExtendedRule.Location = new Point( 490, 306 );
-			btn_DefaultExtendedRule.Name = "btn_DefaultExtendedRule";
-			btn_DefaultExtendedRule.Size = new Size( 97, 27 );
-			btn_DefaultExtendedRule.TabIndex = 4;
-			btn_DefaultExtendedRule.Text = "Extentions";
-			btn_DefaultExtendedRule.UseVisualStyleBackColor = true;
-			btn_DefaultExtendedRule.Click +=  btn_DefaultExtendedRule_Click ;
-			// 
-			// btn_DefaultPhysicalRule
-			// 
-			btn_DefaultPhysicalRule.Font = new Font( "Microsoft Sans Serif", 8F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_DefaultPhysicalRule.Location = new Point( 491, 161 );
-			btn_DefaultPhysicalRule.Name = "btn_DefaultPhysicalRule";
-			btn_DefaultPhysicalRule.Size = new Size( 97, 27 );
-			btn_DefaultPhysicalRule.TabIndex = 2;
-			btn_DefaultPhysicalRule.Text = "Physical";
-			btn_DefaultPhysicalRule.UseVisualStyleBackColor = true;
-			btn_DefaultPhysicalRule.Click +=  btn_DefaultPhysicalRule_Click ;
-			// 
-			// btn_DefaultPostalRule
-			// 
-			btn_DefaultPostalRule.Font = new Font( "Microsoft Sans Serif", 8F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_DefaultPostalRule.Location = new Point( 491, 22 );
-			btn_DefaultPostalRule.Name = "btn_DefaultPostalRule";
-			btn_DefaultPostalRule.Size = new Size( 94, 27 );
-			btn_DefaultPostalRule.TabIndex = 0;
-			btn_DefaultPostalRule.Text = "Postal";
-			btn_DefaultPostalRule.UseVisualStyleBackColor = true;
-			btn_DefaultPostalRule.Click +=  btn_DefaultPostalRule_Click ;
-			// 
-			// tbx_PhysicalRealised
-			// 
-			tbx_PhysicalRealised.AcceptsReturn = true;
-			tbx_PhysicalRealised.Font = new Font( "Microsoft Sans Serif", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_PhysicalRealised.Location = new Point( 591, 159 );
-			tbx_PhysicalRealised.Multiline = true;
-			tbx_PhysicalRealised.Name = "tbx_PhysicalRealised";
-			tbx_PhysicalRealised.Size = new Size( 385, 134 );
-			tbx_PhysicalRealised.TabIndex = 5;
-			tbx_PhysicalRealised.TabStop = false;
-			// 
-			// tbx_ExtendedRealised
-			// 
-			tbx_ExtendedRealised.AcceptsReturn = true;
-			tbx_ExtendedRealised.Font = new Font( "Microsoft Sans Serif", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_ExtendedRealised.Location = new Point( 590, 306 );
-			tbx_ExtendedRealised.Multiline = true;
-			tbx_ExtendedRealised.Name = "tbx_ExtendedRealised";
-			tbx_ExtendedRealised.Size = new Size( 385, 119 );
-			tbx_ExtendedRealised.TabIndex = 9;
-			tbx_ExtendedRealised.TabStop = false;
-			// 
-			// tbx_PostalRealised
-			// 
-			tbx_PostalRealised.AcceptsReturn = true;
-			tbx_PostalRealised.Font = new Font( "Microsoft Sans Serif", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_PostalRealised.Location = new Point( 591, 22 );
-			tbx_PostalRealised.Multiline = true;
-			tbx_PostalRealised.Name = "tbx_PostalRealised";
-			tbx_PostalRealised.Size = new Size( 385, 125 );
-			tbx_PostalRealised.TabIndex = 1;
-			tbx_PostalRealised.TabStop = false;
-			// 
-			// tbx_XL_RowRealised
-			// 
-			tbx_XL_RowRealised.Font = new Font( "Microsoft Sans Serif", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_XL_RowRealised.Location = new Point( 491, 600 );
-			tbx_XL_RowRealised.Name = "tbx_XL_RowRealised";
-			tbx_XL_RowRealised.Size = new Size( 660, 22 );
-			tbx_XL_RowRealised.TabIndex = 2;
-			tbx_XL_RowRealised.TabStop = false;
-			// 
 			// lbl_N
 			// 
 			lbl_N.AutoSize = true;
-			lbl_N.Location = new Point( 1112, 127 );
+			lbl_N.Location = new Point( 630, 128 );
 			lbl_N.Name = "lbl_N";
 			lbl_N.Size = new Size( 14, 15 );
 			lbl_N.TabIndex = 13;
@@ -735,7 +601,7 @@
 			// lbl_One
 			// 
 			lbl_One.AutoSize = true;
-			lbl_One.Location = new Point( 1019, 127 );
+			lbl_One.Location = new Point( 537, 128 );
 			lbl_One.Name = "lbl_One";
 			lbl_One.Size = new Size( 14, 15 );
 			lbl_One.TabIndex = 12;
@@ -747,7 +613,7 @@
 			btn_FindAddress.FlatStyle = FlatStyle.Popup;
 			btn_FindAddress.Font = new Font( "Rockwell", 11F, FontStyle.Bold, GraphicsUnit.Point );
 			btn_FindAddress.ForeColor = Color.Maroon;
-			btn_FindAddress.Location = new Point( 1013, 263 );
+			btn_FindAddress.Location = new Point( 531, 264 );
 			btn_FindAddress.Name = "btn_FindAddress";
 			btn_FindAddress.Size = new Size( 135, 35 );
 			btn_FindAddress.TabIndex = 5;
@@ -758,7 +624,7 @@
 			// btn_FirstAddress
 			// 
 			btn_FirstAddress.Font = new Font( "Microsoft Sans Serif", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_FirstAddress.Location = new Point( 1013, 91 );
+			btn_FirstAddress.Location = new Point( 531, 92 );
 			btn_FirstAddress.Name = "btn_FirstAddress";
 			btn_FirstAddress.Size = new Size( 32, 35 );
 			btn_FirstAddress.TabIndex = 1;
@@ -771,7 +637,7 @@
 			btn_InsertAddress.BackColor = Color.FromArgb(     224,     224,     224 );
 			btn_InsertAddress.Font = new Font( "Rockwell", 11F, FontStyle.Bold, GraphicsUnit.Point );
 			btn_InsertAddress.ForeColor = Color.Maroon;
-			btn_InsertAddress.Location = new Point( 1013, 185 );
+			btn_InsertAddress.Location = new Point( 531, 186 );
 			btn_InsertAddress.Name = "btn_InsertAddress";
 			btn_InsertAddress.Size = new Size( 135, 35 );
 			btn_InsertAddress.TabIndex = 6;
@@ -782,7 +648,7 @@
 			// btn_PreviousAddress
 			// 
 			btn_PreviousAddress.Font = new Font( "Microsoft Sans Serif", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_PreviousAddress.Location = new Point( 1048, 91 );
+			btn_PreviousAddress.Location = new Point( 566, 92 );
 			btn_PreviousAddress.Name = "btn_PreviousAddress";
 			btn_PreviousAddress.Size = new Size( 27, 35 );
 			btn_PreviousAddress.TabIndex = 2;
@@ -795,7 +661,7 @@
 			btn_CloseForm.BackColor = Color.FromArgb(     224,     224,     224 );
 			btn_CloseForm.Font = new Font( "Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point );
 			btn_CloseForm.ForeColor = Color.Maroon;
-			btn_CloseForm.Location = new Point( 1013, 508 );
+			btn_CloseForm.Location = new Point( 531, 623 );
 			btn_CloseForm.Name = "btn_CloseForm";
 			btn_CloseForm.Size = new Size( 135, 35 );
 			btn_CloseForm.TabIndex = 8;
@@ -806,7 +672,7 @@
 			// btn_LastAddress
 			// 
 			btn_LastAddress.Font = new Font( "Microsoft Sans Serif", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_LastAddress.Location = new Point( 1108, 91 );
+			btn_LastAddress.Location = new Point( 626, 92 );
 			btn_LastAddress.Name = "btn_LastAddress";
 			btn_LastAddress.Size = new Size( 27, 35 );
 			btn_LastAddress.TabIndex = 4;
@@ -819,7 +685,7 @@
 			btn_UpdateAddress.BackColor = Color.FromArgb(     224,     224,     224 );
 			btn_UpdateAddress.Font = new Font( "Rockwell", 11F, FontStyle.Bold, GraphicsUnit.Point );
 			btn_UpdateAddress.ForeColor = Color.Maroon;
-			btn_UpdateAddress.Location = new Point( 1013, 224 );
+			btn_UpdateAddress.Location = new Point( 531, 225 );
 			btn_UpdateAddress.Name = "btn_UpdateAddress";
 			btn_UpdateAddress.Size = new Size( 135, 35 );
 			btn_UpdateAddress.TabIndex = 7;
@@ -830,7 +696,7 @@
 			// btn_NextAddress
 			// 
 			btn_NextAddress.Font = new Font( "Microsoft Sans Serif", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_NextAddress.Location = new Point( 1078, 91 );
+			btn_NextAddress.Location = new Point( 596, 92 );
 			btn_NextAddress.Name = "btn_NextAddress";
 			btn_NextAddress.Size = new Size( 27, 35 );
 			btn_NextAddress.TabIndex = 3;
@@ -843,7 +709,7 @@
 			lbl_PkAddress.AutoSize = true;
 			lbl_PkAddress.Font = new Font( "Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point );
 			lbl_PkAddress.ForeColor = Color.FromArgb(     192,     0,     0 );
-			lbl_PkAddress.Location = new Point( 1027, 26 );
+			lbl_PkAddress.Location = new Point( 545, 27 );
 			lbl_PkAddress.Name = "lbl_PkAddress";
 			lbl_PkAddress.Size = new Size( 30, 21 );
 			lbl_PkAddress.TabIndex = 4;
@@ -853,7 +719,7 @@
 			// 
 			tbx_Filter.BackColor = Color.FromArgb(     255,     192,     192 );
 			tbx_Filter.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_Filter.Location = new Point( 1060, 61 );
+			tbx_Filter.Location = new Point( 578, 62 );
 			tbx_Filter.MaxLength = 6;
 			tbx_Filter.Name = "tbx_Filter";
 			tbx_Filter.Size = new Size( 73, 25 );
@@ -867,7 +733,7 @@
 			tbx_PkAddress.BackColor = Color.FromArgb(     192,     192,     255 );
 			tbx_PkAddress.Enabled = false;
 			tbx_PkAddress.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_PkAddress.Location = new Point( 1060, 24 );
+			tbx_PkAddress.Location = new Point( 578, 25 );
 			tbx_PkAddress.Name = "tbx_PkAddress";
 			tbx_PkAddress.PlaceholderText = "PK";
 			tbx_PkAddress.ReadOnly = true;
@@ -881,7 +747,7 @@
 			lbl_Move.Font = new Font( "Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point );
 			lbl_Move.ForeColor = Color.FromArgb(     192,     0,     0 );
 			lbl_Move.ImageAlign = ContentAlignment.MiddleRight;
-			lbl_Move.Location = new Point( 1006, 63 );
+			lbl_Move.Location = new Point( 524, 64 );
 			lbl_Move.Name = "lbl_Move";
 			lbl_Move.Size = new Size( 53, 21 );
 			lbl_Move.TabIndex = 0;
@@ -915,7 +781,7 @@
 			chk_Christmas.AutoSize = true;
 			chk_Christmas.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_Christmas.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_Christmas.Location = new Point( 1013, 466 );
+			chk_Christmas.Location = new Point( 531, 467 );
 			chk_Christmas.Name = "chk_Christmas";
 			chk_Christmas.Size = new Size( 99, 23 );
 			chk_Christmas.TabIndex = 2;
@@ -931,17 +797,6 @@
 			tbx_FkCountry.Size = new Size( 51, 22 );
 			tbx_FkCountry.TabIndex = 1;
 			tbx_FkCountry.TabStop = false;
-			// 
-			// btn_DefaultExcelRule
-			// 
-			btn_DefaultExcelRule.Font = new Font( "Microsoft Sans Serif", 8F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_DefaultExcelRule.Location = new Point( 491, 569 );
-			btn_DefaultExcelRule.Name = "btn_DefaultExcelRule";
-			btn_DefaultExcelRule.Size = new Size( 93, 23 );
-			btn_DefaultExcelRule.TabIndex = 0;
-			btn_DefaultExcelRule.Text = "Excel";
-			btn_DefaultExcelRule.UseVisualStyleBackColor = true;
-			btn_DefaultExcelRule.Click +=  btn_DefaultExcelRule_Click ;
 			// 
 			// cbx_ProvinceCode
 			// 
@@ -970,9 +825,9 @@
 			tbx_Messages.BackColor = Color.FromArgb(     255,     255,     192 );
 			tbx_Messages.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
 			tbx_Messages.ForeColor = Color.ForestGreen;
-			tbx_Messages.Location = new Point( 491, 635 );
+			tbx_Messages.Location = new Point( 148, 665 );
 			tbx_Messages.Name = "tbx_Messages";
-			tbx_Messages.Size = new Size( 660, 23 );
+			tbx_Messages.Size = new Size( 518, 23 );
 			tbx_Messages.TabIndex = 147;
 			tbx_Messages.TabStop = false;
 			// 
@@ -981,7 +836,7 @@
 			chk_X_Person.AutoSize = true;
 			chk_X_Person.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_X_Person.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_X_Person.Location = new Point( 1013, 391 );
+			chk_X_Person.Location = new Point( 531, 392 );
 			chk_X_Person.Name = "chk_X_Person";
 			chk_X_Person.Size = new Size( 89, 21 );
 			chk_X_Person.TabIndex = 153;
@@ -994,7 +849,7 @@
 			chk_DefaultRow.AutoSize = true;
 			chk_DefaultRow.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_DefaultRow.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_DefaultRow.Location = new Point( 1013, 341 );
+			chk_DefaultRow.Location = new Point( 531, 342 );
 			chk_DefaultRow.Name = "chk_DefaultRow";
 			chk_DefaultRow.Size = new Size( 109, 21 );
 			chk_DefaultRow.TabIndex = 151;
@@ -1007,7 +862,7 @@
 			chk_X_Family.AutoSize = true;
 			chk_X_Family.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_X_Family.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_X_Family.Location = new Point( 1013, 441 );
+			chk_X_Family.Location = new Point( 531, 442 );
 			chk_X_Family.Name = "chk_X_Family";
 			chk_X_Family.Size = new Size( 88, 21 );
 			chk_X_Family.TabIndex = 150;
@@ -1020,7 +875,7 @@
 			chk_X_Group.AutoSize = true;
 			chk_X_Group.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_X_Group.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_X_Group.Location = new Point( 1013, 416 );
+			chk_X_Group.Location = new Point( 531, 417 );
 			chk_X_Group.Name = "chk_X_Group";
 			chk_X_Group.Size = new Size( 85, 21 );
 			chk_X_Group.TabIndex = 149;
@@ -1033,7 +888,7 @@
 			chk_Selected.AutoSize = true;
 			chk_Selected.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_Selected.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_Selected.Location = new Point( 1013, 316 );
+			chk_Selected.Location = new Point( 531, 317 );
 			chk_Selected.Name = "chk_Selected";
 			chk_Selected.Size = new Size( 84, 21 );
 			chk_Selected.TabIndex = 148;
@@ -1046,7 +901,7 @@
 			chk_Unattached.AutoSize = true;
 			chk_Unattached.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_Unattached.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_Unattached.Location = new Point( 1013, 366 );
+			chk_Unattached.Location = new Point( 531, 367 );
 			chk_Unattached.Name = "chk_Unattached";
 			chk_Unattached.Size = new Size( 103, 21 );
 			chk_Unattached.TabIndex = 154;
@@ -1059,7 +914,7 @@
 			btn_NewAddress.BackColor = Color.FromArgb(     224,     224,     224 );
 			btn_NewAddress.Font = new Font( "Rockwell", 11F, FontStyle.Bold, GraphicsUnit.Point );
 			btn_NewAddress.ForeColor = Color.Maroon;
-			btn_NewAddress.Location = new Point( 1013, 146 );
+			btn_NewAddress.Location = new Point( 531, 147 );
 			btn_NewAddress.Name = "btn_NewAddress";
 			btn_NewAddress.Size = new Size( 135, 35 );
 			btn_NewAddress.TabIndex = 155;
@@ -1067,49 +922,13 @@
 			btn_NewAddress.UseVisualStyleBackColor = false;
 			btn_NewAddress.Click +=  btn_NewAddress_Click ;
 			// 
-			// ctx_X_Primaries
-			// 
-			ctx_X_Primaries.Items.AddRange( new ToolStripItem[] { mnu_Person, mnu_Group, mnu_Family } );
-			ctx_X_Primaries.Name = "ctx_X_Primaries";
-			ctx_X_Primaries.Size = new Size( 120, 70 );
-			// 
-			// mnu_Person
-			// 
-			mnu_Person.Font = new Font( "Microsoft Sans Serif", 9F, FontStyle.Bold, GraphicsUnit.Point );
-			mnu_Person.ForeColor = Color.Maroon;
-			mnu_Person.Name = "mnu_Person";
-			mnu_Person.Size = new Size( 119, 22 );
-			mnu_Person.Text = "Person";
-			mnu_Person.Click +=  mnu_Person_Click ;
-			// 
-			// mnu_Group
-			// 
-			mnu_Group.Enabled = false;
-			mnu_Group.Font = new Font( "Microsoft Sans Serif", 9F, FontStyle.Bold, GraphicsUnit.Point );
-			mnu_Group.ForeColor = Color.Maroon;
-			mnu_Group.Name = "mnu_Group";
-			mnu_Group.Size = new Size( 119, 22 );
-			mnu_Group.Text = "Group";
-			mnu_Group.Click +=  mnu_Group_Click ;
-			// 
-			// mnu_Family
-			// 
-			mnu_Family.Enabled = false;
-			mnu_Family.Font = new Font( "Microsoft Sans Serif", 9F, FontStyle.Bold, GraphicsUnit.Point );
-			mnu_Family.ForeColor = Color.Maroon;
-			mnu_Family.Name = "mnu_Family";
-			mnu_Family.Size = new Size( 119, 22 );
-			mnu_Family.Text = "Family";
-			mnu_Family.Click +=  mnu_Family_Click ;
-			// 
 			// FrmAddress
 			// 
 			AutoScaleDimensions = new SizeF( 7F, 15F );
 			AutoScaleMode = AutoScaleMode.Font;
 			BackColor = Color.FromArgb(     255,     224,     192 );
 			CancelButton = btn_CloseForm;
-			ClientSize = new Size( 1170, 692 );
-			ContextMenuStrip = ctx_X_Primaries;
+			ClientSize = new Size( 703, 717 );
 			Controls.Add( btn_NewAddress );
 			Controls.Add( chk_Unattached );
 			Controls.Add( chk_X_Person );
@@ -1142,47 +961,35 @@
 			Controls.Add( tbx_Level );
 			Controls.Add( cbx_Metropolitan );
 			Controls.Add( lbl_Assemblage );
-			Controls.Add( btn_DefaultExcelRule );
 			Controls.Add( lbl_Extention );
 			Controls.Add( tbx_Extension );
 			Controls.Add( cbx_Suburb );
 			Controls.Add( cbx_PostalCode );
 			Controls.Add( tbx_PostalCode );
-			Controls.Add( tbx_XL_RowRealised );
 			Controls.Add( lbl_PostalCode );
 			Controls.Add( cbx_StreetName );
 			Controls.Add( lbl_Province );
-			Controls.Add( btn_DefaultExtendedRule );
 			Controls.Add( tbx_Metropolitan );
 			Controls.Add( tbx_ProvinceCode );
 			Controls.Add( cbx_ProvinceName );
-			Controls.Add( tbx_ExcelPattern );
 			Controls.Add( lbl_ProvinceCode );
 			Controls.Add( tbx_ProvinceName );
 			Controls.Add( lbl_N );
 			Controls.Add( lbl_Metropolitan );
-			Controls.Add( btn_DefaultPhysicalRule );
 			Controls.Add( tbx_HouseNumber );
 			Controls.Add( tbx_Suburb );
-			Controls.Add( btn_DefaultPostalRule );
 			Controls.Add( lbl_HouseNumber );
 			Controls.Add( lbl_One );
 			Controls.Add( cbx_City );
-			Controls.Add( tbx_PhysicalRealised );
 			Controls.Add( cbx_StreetType );
-			Controls.Add( tbx_ExtendedRealised );
 			Controls.Add( lbl_Suburb );
 			Controls.Add( btn_FindAddress );
 			Controls.Add( lbl_StreetName );
-			Controls.Add( tbx_VcfExtended );
 			Controls.Add( lbl_Compass );
-			Controls.Add( tbx_VcfPostal );
 			Controls.Add( lbl_City );
-			Controls.Add( tbx_PostalRealised );
 			Controls.Add( tbx_Compass );
 			Controls.Add( btn_FirstAddress );
 			Controls.Add( tbx_StreetType );
-			Controls.Add( tbx_VcfPhysical );
 			Controls.Add( tbx_City );
 			Controls.Add( lbl_StreetType );
 			Controls.Add( btn_InsertAddress );
@@ -1200,7 +1007,6 @@
 			StartPosition = FormStartPosition.CenterScreen;
 			Text = "Addresses";
 			Load +=  FrmAddress_Load ;
-			ctx_X_Primaries.ResumeLayout( false );
 			ResumeLayout( false );
 			PerformLayout();
 
@@ -1208,10 +1014,6 @@
 
 		#endregion
 		private Button btn_CloseForm;
-		private Button btn_DefaultExcelRule;
-		private Button btn_DefaultExtendedRule;
-		private Button btn_DefaultPhysicalRule;
-		private Button btn_DefaultPostalRule;
 		private Button btn_FindAddress;
 		private Button btn_FirstAddress;
 		private Button btn_InsertAddress;
@@ -1258,8 +1060,6 @@
 		private TextBox tbx_Compass;
 		private TextBox tbx_CountryCode;
 		private TextBox tbx_CountryName;
-		private TextBox tbx_ExcelPattern;
-		private TextBox tbx_ExtendedRealised;
 		private TextBox tbx_Extension;
 		private TextBox tbx_Filter;
 		private TextBox tbx_FkCountry;
@@ -1267,10 +1067,8 @@
 		private TextBox tbx_Level;
 		private TextBox tbx_LongIsoCode;
 		private TextBox tbx_Metropolitan;
-		private TextBox tbx_PhysicalRealised;
 		private TextBox tbx_PkAddress;
 		private TextBox tbx_PostalCode;
-		private TextBox tbx_PostalRealised;
 		private TextBox tbx_ProvinceCode;
 		private TextBox tbx_ProvinceName;
 		private TextBox tbx_RuralDelivery;
@@ -1279,10 +1077,6 @@
 		private TextBox tbx_StreetType;
 		private TextBox tbx_Suburb;
 		private TextBox tbx_Unit;
-		private TextBox tbx_VcfExtended;
-		private TextBox tbx_VcfPhysical;
-		private TextBox tbx_VcfPostal;
-		private TextBox tbx_XL_RowRealised;
 		private TextBox tbx_Messages;
 		private CheckBox chk_Selected;
 		private CheckBox chk_DefaultRow;
@@ -1292,9 +1086,5 @@
 		private CheckBox chk_X_Family;
 		private CheckBox chk_Christmas;
 		private Button btn_NewAddress;
-		private ContextMenuStrip ctx_X_Primaries;
-		private ToolStripMenuItem mnu_Person;
-		private ToolStripMenuItem mnu_Group;
-		private ToolStripMenuItem mnu_Family;
 	}
 }

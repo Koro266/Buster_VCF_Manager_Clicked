@@ -1,9 +1,9 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
-using BASE_ROW = CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
+using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 //LOCAL
-using DEVICE_ROW = CONTACTS.LOCAL.TERTIARY.DEVICE.Row;
-using LIKE = CONTACTS.LOCAL.TERTIARY.DEVICE.Database.Like;
+using ADDRESS_ROW	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
+using STREET_NAMES	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Database.Select.Unique.StreetNames;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.COMBOBOX
@@ -25,12 +25,11 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.COMBOBOX
 			_Control.Items.Clear();
 		}
 		//___________________________________________________________________________________________________________________________________________
-		public string SoughtAfterText
+		public string[] SoughtAfterText
 		{
-			set
+			get
 			{
-				Dictionary<int, BASE_ROW> base_rows = new LIKE.PreFindList( value ).Execute;
-				this.DisplayItems( base_rows );
+				return new STREET_NAMES().AsStringArray;
 			}
 		}
 		//___________________________________________________________________________________________________________________________________________
@@ -40,8 +39,8 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.COMBOBOX
 
 			foreach ( KeyValuePair<int, BASE_ROW> row in base_rows )
 			{
-				DEVICE_ROW device_row = ( DEVICE_ROW )row.Value;
-				_Control.Items.Add( device_row.PickerNumber.Value );
+				ADDRESS_ROW address_row = ( ADDRESS_ROW )row.Value;
+				_Control.Items.Add( address_row.StreetName.Value );
 			}
 		}
 	}

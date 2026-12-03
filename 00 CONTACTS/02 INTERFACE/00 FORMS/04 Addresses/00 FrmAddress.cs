@@ -1,22 +1,20 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
-using CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.HORIZONTAL.VCF;
-//LOCAL
-using ADDRESS			= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
-//FORMS
-using ADDRESS_FINDER	= CONTACTS.INTERFACE.DIALOGS.DlgFindAddress;
-using ADDRESSES			= CONTACTS.LOCAL.TERTIARY.ADDRESS.Table;
-//CONNECTIONS
-using CONNECT_PERSON	= CONTACTS.INTERFACE.CONNECTORS.Person_X_Address;
-using COUNT				= CONTACTS.LOCAL.TERTIARY.ADDRESS.Database.Count;
-using EVENT_STATE		= CONTACTS.GLOBAL.TOOLS.EventState;
 using GLOBAL_DB			= CONTACTS.GLOBAL.DATABASE.CONNECTION.DbConnector;
 using MESSENGER			= CONTACTS.GLOBAL.TOOLS.Messenger;
+using EVENT_STATE		= CONTACTS.GLOBAL.TOOLS.EventState;
+using TXT_GATHER		= CONTACTS.GLOBAL.TOOLS.TextAccumulator;
+//LOCAL
+using ADDRESSES			= CONTACTS.LOCAL.TERTIARY.ADDRESS.Table;
+using ADDRESS			= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
+using COUNT				= CONTACTS.LOCAL.TERTIARY.ADDRESS.Database.Count;
+using RECON				= CONTACTS.LOCAL.TERTIARY.ADDRESS.Constants.Reconstruction;
+//using VCF_ADDRESS		= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.HORIZONTAL.VCF.VcfAddress;
 using NATION			= CONTACTS.LOCAL.TERTIARY.NATION.Row;
 using NATIONS			= CONTACTS.LOCAL.TERTIARY.NATION.Table;
-using RECON				= CONTACTS.LOCAL.TERTIARY.ADDRESS.Constants.Reconstruction;
-using TXT_GATHER		= CONTACTS.GLOBAL.TOOLS.TextAccumulator;
-using VCF_ADDRESS		= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.HORIZONTAL.VCF.VcfAddress;
+//FORMS
+using ADDRESS_FINDER	= CONTACTS.INTERFACE.DIALOGS.DlgFindAddress;
+using CONNECT_PERSON	= CONTACTS.INTERFACE.CONNECTORS.Person_X_Address;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.FORMS
@@ -24,7 +22,6 @@ namespace CONTACTS.INTERFACE.FORMS
 	//_______________________________________________________________________________________________________________________________________________
 	public partial class FrmAddress : Form
 	{
-		//TODO: Need Address_X function in the form.
 		#region DECLARATIONS
 		private static ADDRESSES all_Addresses = new ADDRESSES();
 		private static NATIONS all_Nations = new NATIONS();
@@ -37,7 +34,7 @@ namespace CONTACTS.INTERFACE.FORMS
 		private static EVENT_STATE _EventState;
 		private static MESSENGER _Messenger;
 		private TXT_GATHER txt_Accumulator;
-		VCF_ADDRESS vcf_address;
+		//private VCF_ADDRESS vcf_address;
 		#endregion
 
 
@@ -95,15 +92,15 @@ namespace CONTACTS.INTERFACE.FORMS
 			this.tbx_Metropolitan.Text = Metropolitan;
 			this.tbx_ProvinceName.Text = ProvinceName;
 			this.tbx_ProvinceCode.Text = ProvinceCode;
-			this.tbx_VcfPostal.Text = VcfPostal;
-			this.tbx_VcfPhysical.Text = VcfPhysical;
-			this.tbx_VcfExtended.Text = VcfExtended;
-			this.tbx_ExcelPattern.Text = ExcelPattern;
+			//this.tbx_VcfPostal.Text = VcfPostal;
+			//this.tbx_VcfPhysical.Text = VcfPhysical;
+			//this.tbx_VcfExtended.Text = VcfExtended;
+			//this.tbx_ExcelPattern.Text = ExcelPattern;
 			this.chk_Christmas.Checked = IsChristmas;
 
-			vcf_address = new VCF_ADDRESS( Address );
-			this.tbx_PostalRealised.Text = vcf_address.RealiseAddressRule;
-			//this.tbx_PhysicalRealised.Lines = one_Address.RealisePhysicalRule();
+			//vcf_address = new VCF_ADDRESS( Address );
+			//this.tbx_PostalRealised.Text = vcf_address.RealiseAddressRule;
+			////this.tbx_PhysicalRealised.Lines = one_Address.RealisePhysicalRule();
 			//this.tbx_ExtendedRealised.Lines = one_Address.RealiseExtendedRule();
 			//this.tbx_XL_RowRealised.Lines = one_Address.RealiseExcelRule();
 
@@ -827,26 +824,26 @@ namespace CONTACTS.INTERFACE.FORMS
 		//___________________________________________________________________________________________________________________________________________
 		private void tbx_PostalPattern_TextChanged( object sender, EventArgs e )
 		{
-			if ( _EventState.IsEnabled )
-				VcfPostal = tbx_VcfPostal.Text;
+			//if ( _EventState.IsEnabled )
+			//	VcfPostal = tbx_VcfPostal.Text;
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void tbx_PhysicalPattern_TextChanged( object sender, EventArgs e )
 		{
-			if ( _EventState.IsEnabled )
-				VcfPhysical = tbx_VcfPhysical.Text;
+			//if ( _EventState.IsEnabled )
+			//	VcfPhysical = tbx_VcfPhysical.Text;
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void tbx_ExtendedPattern_TextChanged( object sender, EventArgs e )
 		{
-			if ( _EventState.IsEnabled )
-				VcfExtended = tbx_VcfExtended.Text;
+			//if ( _EventState.IsEnabled )
+			//	VcfExtended = tbx_VcfExtended.Text;
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void tbx_XL_RowPattern_TextChanged( object sender, EventArgs e )
 		{
-			if ( _EventState.IsEnabled )
-				ExcelPattern = tbx_ExcelPattern.Text;
+			//if ( _EventState.IsEnabled )
+			//	ExcelPattern = tbx_ExcelPattern.Text;
 		}
 		#endregion
 
@@ -1144,21 +1141,21 @@ namespace CONTACTS.INTERFACE.FORMS
 			tbx_ShortIsoCode.TabIndex = 28;
 			tbx_LongIsoCode.TabIndex = 29;
 
-			btn_DefaultPostalRule.TabIndex = 30;
-			tbx_VcfPostal.TabIndex = 31;
-			tbx_PostalRealised.TabIndex = 32;
+			//btn_DefaultPostalRule.TabIndex = 30;
+			//tbx_VcfPostal.TabIndex = 31;
+			//tbx_PostalRealised.TabIndex = 32;
 
-			btn_DefaultPhysicalRule.TabIndex = 33;
-			tbx_VcfPhysical.TabIndex = 34;
-			tbx_PhysicalRealised.TabIndex = 35;
+			//btn_DefaultPhysicalRule.TabIndex = 33;
+			//tbx_VcfPhysical.TabIndex = 34;
+			//tbx_PhysicalRealised.TabIndex = 35;
 
-			btn_DefaultExtendedRule.TabIndex = 36;
-			tbx_VcfExtended.TabIndex = 37;
-			tbx_ExtendedRealised.TabIndex = 38;
+			//btn_DefaultExtendedRule.TabIndex = 36;
+			//tbx_VcfExtended.TabIndex = 37;
+			//tbx_ExtendedRealised.TabIndex = 38;
 
-			btn_DefaultExcelRule.TabIndex = 39;
-			tbx_ExcelPattern.TabIndex = 40;
-			tbx_XL_RowRealised.TabIndex = 41;
+			//btn_DefaultExcelRule.TabIndex = 39;
+			//tbx_ExcelPattern.TabIndex = 40;
+			//tbx_XL_RowRealised.TabIndex = 41;
 
 			tbx_Filter.TabIndex = 42;
 			btn_FirstAddress.TabIndex = 43;
