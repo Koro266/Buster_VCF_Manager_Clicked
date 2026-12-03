@@ -25,7 +25,7 @@ namespace CONTACTS.LOCAL.PRIMARY.FAMILY
 
 			#region CONSTRUCTORS		
 			//_______________________________________________________________________________________________________________________________________		
-			public IS_Export( bool is_defaultrow ) : base( is_defaultrow )		
+			public IS_Export( bool is_export ) : base( is_export )		
 			{		
 			}
 			//_______________________________________________________________________________________________________________________________________

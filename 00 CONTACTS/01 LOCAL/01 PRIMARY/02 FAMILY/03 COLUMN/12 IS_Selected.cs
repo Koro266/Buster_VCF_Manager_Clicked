@@ -25,7 +25,7 @@ namespace CONTACTS.LOCAL.PRIMARY.FAMILY
 
 			#region CONSTRUCTORS		
 			//_______________________________________________________________________________________________________________________________________		
-			public IS_Selected( bool is_defaultrow ) : base( is_defaultrow )		
+			public IS_Selected( bool is_selected ) : base( is_selected )		
 			{		
 			}
 			//_______________________________________________________________________________________________________________________________________

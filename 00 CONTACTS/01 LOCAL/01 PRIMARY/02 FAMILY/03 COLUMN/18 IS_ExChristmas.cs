@@ -25,7 +25,7 @@ namespace CONTACTS.LOCAL.PRIMARY.FAMILY
 
 			#region CONSTRUCTORS		
 			//_______________________________________________________________________________________________________________________________________		
-			public IS_ExChristmas( bool is_defaultrow ) : base( is_defaultrow )		
+			public IS_ExChristmas( bool is_exchristmas ) : base( is_exchristmas )		
 			{		
 			}
 			//_______________________________________________________________________________________________________________________________________

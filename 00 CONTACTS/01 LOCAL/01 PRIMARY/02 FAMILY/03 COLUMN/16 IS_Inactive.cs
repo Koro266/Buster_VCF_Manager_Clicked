@@ -25,7 +25,7 @@ namespace CONTACTS.LOCAL.PRIMARY.FAMILY
 
 			#region CONSTRUCTORS		
 			//_______________________________________________________________________________________________________________________________________		
-			public IS_Inactive( bool is_defaultrow ) : base( is_defaultrow )		
+			public IS_Inactive( bool is_inactive ) : base( is_inactive )		
 			{		
 			}
 			//_______________________________________________________________________________________________________________________________________
