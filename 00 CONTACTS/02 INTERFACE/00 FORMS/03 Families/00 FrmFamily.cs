@@ -83,11 +83,16 @@ namespace CONTACTS.INTERFACE.FORMS
 			tbx_NaturalName.Text		= NaturalName;
 			tbx_PostalName.Text			= PostalName;
 
+			chk_IsSelected.Checked= Selected;
+			chk_IsDefaultFamily.Checked	= DefaultFamily;
+			chk_IsExport.Checked = Export;
+			chk_IsBlocked.Checked = Blocked;
+			chk_IsInactive.Checked=Inactive;
+			chk_IsChristmas.Checked		= Christmas;
+			chk_IsExChristmas.Checked= ExChristmas;
 			chk_IsDissolved.Checked		= Dissolved;
 			chk_IsCorlettRd.Checked		= CorlettRd;
 			chk_IsStTheresa.Checked		= StTheresa;
-			chk_IsChristmas.Checked		= Christmas;
-			chk_IsDefaultFamily.Checked	= DefaultFamily;
 
 			ValuateWeddingDateboxes();
 

@@ -182,7 +182,6 @@
 			// 
 			// btn_NewFamily
 			// 
-			btn_NewFamily.Enabled = false;
 			btn_NewFamily.Font = new Font( "Rockwell", 11F, FontStyle.Bold, GraphicsUnit.Point );
 			btn_NewFamily.ForeColor = Color.Maroon;
 			btn_NewFamily.Location = new Point( 924, 146 );

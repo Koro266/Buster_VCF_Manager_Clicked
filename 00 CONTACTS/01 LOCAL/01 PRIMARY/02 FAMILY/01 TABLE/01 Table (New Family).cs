@@ -42,6 +42,7 @@ namespace CONTACTS.LOCAL.PRIMARY.FAMILY
 				new_family.Append( new FIELD.IS_DefaultRow 				( false ) );
 				new_family.Append( new FIELD.IS_Export					( true  ) );   //Matches the default value setting.
 				new_family.Append( new FIELD.IS_Blocked 				( false ) );
+				new_family.Append( new FIELD.IS_Inactive 				( false ) );
 				new_family.Append( new FIELD.IS_Christmas 				( false ) );
 				new_family.Append( new FIELD.IS_ExChristmas 			( false ) );
 				new_family.Append( new FIELD.IS_Dissolved 				( false ) );
