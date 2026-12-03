@@ -9,11 +9,13 @@ namespace CONTACTS.LOCAL.PRIMARY.FAMILY
 	public class Constants
 	{
 		public const int ColumnCount = 28;
+		public const int PkPerson_NewLeft = 1482;
+		public const int PkPerson_NoRight = 1436;
 
 		public enum FamilyType { NO_TYPE, L_EQ_R, L_NE_R, NO_R };
 		public const string L_EQ_R	= "LEFT=RIGHT";		//Left and Right share a surname.
 		public const string L_NE_R	= "LEFT<>RIGHT";	//Left and Right do not share a surname.
-		public const string NO_R	= "NO_RIGHT";		//There is no Right person.
+		public const string NO_R	= "NO_RIGHT";       //There is no Right person.
 
 		#region LISTS
 		//_______________________________________________________________________________________________________________________________________
