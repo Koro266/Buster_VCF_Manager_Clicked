@@ -52,12 +52,12 @@
 			grp_Export = new GroupBox();
 			tbx_Export_Status = new TextBox();
 			grp_Add_Mod_Del = new GroupBox();
+			btn_Connector = new Button();
 			btn_Eddresses = new Button();
 			btn_Open_Group_Form = new Button();
 			btn_Open_Group_X_Form = new Button();
 			btn_Open_FamilyX_Form = new Button();
 			btn_CloseForm = new Button();
-			btn_Connector = new Button();
 			bx_Groups.SuspendLayout();
 			bx_Families.SuspendLayout();
 			bx_Persons.SuspendLayout();
@@ -221,10 +221,11 @@
 			bx_Groups.Controls.Add( _btn_Export_All_Persons );
 			bx_Groups.Controls.Add( _btn_Export_All_Families );
 			bx_Groups.Controls.Add( _btn_Export_All_Groups );
+			bx_Groups.Enabled = false;
 			bx_Groups.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
 			bx_Groups.Location = new Point( 32, 20 );
 			bx_Groups.Name = "bx_Groups";
-			bx_Groups.Size = new Size( 198, 213 );
+			bx_Groups.Size = new Size( 198, 199 );
 			bx_Groups.TabIndex = 0;
 			bx_Groups.TabStop = false;
 			bx_Groups.Text = "Export All";
@@ -250,10 +251,11 @@
 			bx_Families.Controls.Add( _btn_Export_Recent_Families );
 			bx_Families.Controls.Add( label1 );
 			bx_Families.Controls.Add( dt_date_picker );
+			bx_Families.Enabled = false;
 			bx_Families.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
 			bx_Families.Location = new Point( 236, 20 );
 			bx_Families.Name = "bx_Families";
-			bx_Families.Size = new Size( 197, 213 );
+			bx_Families.Size = new Size( 197, 199 );
 			bx_Families.TabIndex = 1;
 			bx_Families.TabStop = false;
 			bx_Families.Text = "Export Recently Updated";
@@ -266,10 +268,11 @@
 			bx_Persons.Controls.Add( _btn_Export_One_Family );
 			bx_Persons.Controls.Add( tbx_Primary_Key );
 			bx_Persons.Controls.Add( label2 );
+			bx_Persons.Enabled = false;
 			bx_Persons.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
 			bx_Persons.Location = new Point( 439, 20 );
 			bx_Persons.Name = "bx_Persons";
-			bx_Persons.Size = new Size( 199, 213 );
+			bx_Persons.Size = new Size( 199, 199 );
 			bx_Persons.TabIndex = 2;
 			bx_Persons.TabStop = false;
 			bx_Persons.Text = "Export Single Entity by PK";
@@ -344,11 +347,12 @@
 			// 
 			tbx_Export_Status.BackColor = Color.FromArgb(     255,     255,     192 );
 			tbx_Export_Status.ForeColor = Color.ForestGreen;
-			tbx_Export_Status.Location = new Point( 32, 239 );
+			tbx_Export_Status.Location = new Point( 32, 235 );
 			tbx_Export_Status.Name = "tbx_Export_Status";
 			tbx_Export_Status.Size = new Size( 606, 23 );
 			tbx_Export_Status.TabIndex = 4;
 			tbx_Export_Status.TabStop = false;
+			tbx_Export_Status.TextChanged +=  tbx_Export_Status_TextChanged ;
 			// 
 			// grp_Add_Mod_Del
 			// 
@@ -366,6 +370,17 @@
 			grp_Add_Mod_Del.TabIndex = 0;
 			grp_Add_Mod_Del.TabStop = false;
 			grp_Add_Mod_Del.Text = "Add, Modify, Delete";
+			// 
+			// btn_Connector
+			// 
+			btn_Connector.Font = new Font( "Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point );
+			btn_Connector.Location = new Point( 297, 66 );
+			btn_Connector.Name = "btn_Connector";
+			btn_Connector.Size = new Size( 50, 38 );
+			btn_Connector.TabIndex = 6;
+			btn_Connector.Text = "X";
+			btn_Connector.UseVisualStyleBackColor = true;
+			btn_Connector.Click +=  btn_Connector_Click ;
 			// 
 			// btn_Eddresses
 			// 
@@ -437,24 +452,13 @@
 			btn_CloseForm.UseVisualStyleBackColor = true;
 			btn_CloseForm.Click +=  btn_CloseForm_Click ;
 			// 
-			// btn_Connector
-			// 
-			btn_Connector.Font = new Font( "Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_Connector.Location = new Point( 297, 66 );
-			btn_Connector.Name = "btn_Connector";
-			btn_Connector.Size = new Size( 50, 38 );
-			btn_Connector.TabIndex = 6;
-			btn_Connector.Text = "X";
-			btn_Connector.UseVisualStyleBackColor = true;
-			btn_Connector.Click +=  btn_Connector_Click ;
-			// 
 			// FrmOverseer
 			// 
 			AutoScaleDimensions = new SizeF( 7F, 15F );
 			AutoScaleMode = AutoScaleMode.Font;
 			BackColor = Color.FromArgb(     255,     224,     192 );
 			CancelButton = btn_CloseForm;
-			ClientSize = new Size( 690, 517 );
+			ClientSize = new Size( 679, 513 );
 			Controls.Add( btn_Open_Group_X_Form );
 			Controls.Add( grp_Add_Mod_Del );
 			Controls.Add( btn_Open_FamilyX_Form );

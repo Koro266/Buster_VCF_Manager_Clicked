@@ -44,7 +44,7 @@ namespace CONTACTS.LOCAL.PRIMARY.FAMILY
 				new_family.Append( new FIELD.IS_Blocked 				( false ) );
 				new_family.Append( new FIELD.IS_Inactive 				( false ) );
 				new_family.Append( new FIELD.IS_Christmas 				( false ) );
-				new_family.Append( new FIELD.IS_ExChristmas 			( false ) );
+				new_family.Append( new FIELD.IS_ExChristmas 			( true  ) );
 				new_family.Append( new FIELD.IS_Dissolved 				( false ) );
 				new_family.Append( new FIELD.IS_CorlettRd 				( false ) );
 				new_family.Append( new FIELD.IS_StTheresa 				( false ) );

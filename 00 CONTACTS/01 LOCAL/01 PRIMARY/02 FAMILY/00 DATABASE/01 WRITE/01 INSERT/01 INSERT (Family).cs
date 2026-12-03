@@ -35,10 +35,17 @@ namespace CONTACTS.LOCAL.PRIMARY.FAMILY
 						st_Notes,
 						dt_WeddingDate,
 						dt_CurrencyDate,
-						is_Christmas,
-						is_Dissolved,
-						is_CorlettRd,
-						is_StTheresa
+
+						is_Selected,		
+						is_DefaultRow,	
+						is_Export,		
+						is_Blocked,		
+						is_Inactive,		
+						is_Christmas,		
+						is_ExChristmas,	
+						is_Dissolved,		
+						is_CorlettRd,		
+						is_StTheresa		
 					) 	
 					VALUES	
 					(	
@@ -53,7 +60,14 @@ namespace CONTACTS.LOCAL.PRIMARY.FAMILY
 						= @st_notes,
 						= @dt_weddingdate,
 						= @dt_currencydate,
+
+						= @is_selected,
+						= @is_defaultrow,
+						= @is_export,
+						= @is_blocked,
+						= @is_inactive,
 						= @is_christmas,
+						= @is_exchristmas,
 						= @is_dissolved,
 						= @is_corlettrd,
 						= @is_sttheresa
@@ -73,7 +87,13 @@ namespace CONTACTS.LOCAL.PRIMARY.FAMILY
 					base.DbCommand.Parameters.Add( family.Notes.DbParameter );
 					base.DbCommand.Parameters.Add( family.WeddingDate.DbParameter );
 					base.DbCommand.Parameters.Add( family.CurrencyDate.DbParameter );
+					base.DbCommand.Parameters.Add( family.Selected.DbParameter );
+					base.DbCommand.Parameters.Add( family.DefaultRow.DbParameter );
+					base.DbCommand.Parameters.Add( family.Export.DbParameter );
+					base.DbCommand.Parameters.Add( family.Blocked.DbParameter );
+					base.DbCommand.Parameters.Add( family.Inactive.DbParameter );
 					base.DbCommand.Parameters.Add( family.Christmas.DbParameter );
+					base.DbCommand.Parameters.Add( family.ExChristmas.DbParameter );
 					base.DbCommand.Parameters.Add( family.Dissolved.DbParameter );
 					base.DbCommand.Parameters.Add( family.CorlettRd.DbParameter );
 					base.DbCommand.Parameters.Add( family.StTheresa.DbParameter );

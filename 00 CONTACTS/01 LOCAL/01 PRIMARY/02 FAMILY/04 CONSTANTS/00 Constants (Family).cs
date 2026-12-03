@@ -101,6 +101,7 @@ namespace CONTACTS.LOCAL.PRIMARY.FAMILY
 			"@st_notes",
 			"@dt_weddingdate",
 			"@dt_currencydate",
+
 			"@is_selected",
 			"@is_defaultrow",
 			"@is_export",
@@ -111,6 +112,7 @@ namespace CONTACTS.LOCAL.PRIMARY.FAMILY
 			"@is_dissolved",
 			"@is_corlettrd",
 			"@is_sttheresa",
+
 			"@st_leftuppersurname",
 			"@st_leftpropersurname",
 			"@st_leftgivenname",

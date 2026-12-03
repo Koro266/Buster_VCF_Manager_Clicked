@@ -219,5 +219,10 @@ namespace CONTACTS.INTERFACE.FORMS
 			List<string> s = extract_txt.ExtractAllMessages();
 		}
 		#endregion
+
+		private void tbx_Export_Status_TextChanged( object sender, EventArgs e )
+		{
+
+		}
 	}
 }
