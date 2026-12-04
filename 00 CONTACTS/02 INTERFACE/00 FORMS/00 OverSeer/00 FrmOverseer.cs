@@ -1,5 +1,4 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
-using EXTRACT_TXT	= CONTACTS.GLOBAL.TOOLS.ExtractTextMessages;
 using DATE_TIME		= CONTACTS.GLOBAL.DATABASE.COLUMN.Date_Time;
 //___________________________________________________________________________________________________________________________________________________
 //GLOBAL
@@ -214,15 +213,10 @@ namespace CONTACTS.INTERFACE.FORMS
 		{
 			OpenPersonForm();
 		}
-		#endregion
-
-
-		#region TXT_MESSENGER
 		//___________________________________________________________________________________________________________________________________________
-		private void btn_Decode_Chat_Db_Click( object sender, EventArgs e )
+		private void mnu_EnableVcfExporters_Click( object sender, EventArgs e )
 		{
-			EXTRACT_TXT extract_txt = new EXTRACT_TXT();
-			List<string> s = extract_txt.ExtractAllMessages();
+			grp_Export.Enabled = true;
 		}
 		#endregion
 	}

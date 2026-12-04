@@ -61,6 +61,7 @@
 			mnu_EditPersons = new ToolStripMenuItem();
 			mnu_Editfamilies = new ToolStripMenuItem();
 			mnu_EditGroups = new ToolStripMenuItem();
+			mnu_EnableVcfExporters = new ToolStripMenuItem();
 			bx_Groups.SuspendLayout();
 			bx_Families.SuspendLayout();
 			bx_Persons.SuspendLayout();
@@ -435,7 +436,7 @@
 			// mnu_Edit
 			// 
 			mnu_Edit.DisplayStyle = ToolStripItemDisplayStyle.Text;
-			mnu_Edit.DropDownItems.AddRange( new ToolStripItem[] { mnu_EditPersons, mnu_Editfamilies, mnu_EditGroups } );
+			mnu_Edit.DropDownItems.AddRange( new ToolStripItem[] { mnu_EditPersons, mnu_Editfamilies, mnu_EditGroups, mnu_EnableVcfExporters } );
 			mnu_Edit.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
 			mnu_Edit.Name = "mnu_Edit";
 			mnu_Edit.Size = new Size( 40, 20 );
@@ -445,21 +446,28 @@
 			// 
 			mnu_EditPersons.ForeColor = Color.FromArgb(     192,     0,     0 );
 			mnu_EditPersons.Name = "mnu_EditPersons";
-			mnu_EditPersons.Size = new Size( 180, 22 );
+			mnu_EditPersons.Size = new Size( 191, 22 );
 			mnu_EditPersons.Text = "Persons";
 			mnu_EditPersons.Click +=  personsToolStripMenuItem_Click ;
 			// 
 			// mnu_Editfamilies
 			// 
 			mnu_Editfamilies.Name = "mnu_Editfamilies";
-			mnu_Editfamilies.Size = new Size( 180, 22 );
+			mnu_Editfamilies.Size = new Size( 191, 22 );
 			mnu_Editfamilies.Text = "Families";
 			// 
 			// mnu_EditGroups
 			// 
 			mnu_EditGroups.Name = "mnu_EditGroups";
-			mnu_EditGroups.Size = new Size( 180, 22 );
+			mnu_EditGroups.Size = new Size( 191, 22 );
 			mnu_EditGroups.Text = "Groups";
+			// 
+			// mnu_EnableVcfExporters
+			// 
+			mnu_EnableVcfExporters.Name = "mnu_EnableVcfExporters";
+			mnu_EnableVcfExporters.Size = new Size( 191, 22 );
+			mnu_EnableVcfExporters.Text = "Enable VCF Exporters";
+			mnu_EnableVcfExporters.Click +=  mnu_EnableVcfExporters_Click ;
 			// 
 			// FrmOverseer
 			// 
@@ -529,5 +537,6 @@
 		private ToolStripMenuItem mnu_EditPersons;
 		private ToolStripMenuItem mnu_Editfamilies;
 		private ToolStripMenuItem mnu_EditGroups;
+		private ToolStripMenuItem mnu_EnableVcfExporters;
 	}
 }
