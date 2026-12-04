@@ -114,8 +114,26 @@
 			btn_ClearWeddingDate = new Button();
 			btn_ClearDeathDate = new Button();
 			btn_ClearBirthDate = new Button();
+			mnu_Strip = new MenuStrip();
+			mnu_DbFunctions = new ToolStripMenuItem();
+			mnu_NewPerson = new ToolStripMenuItem();
+			mnu_InsertPerson = new ToolStripMenuItem();
+			mnu_UpdatePerson = new ToolStripMenuItem();
+			mnu_FindPerson = new ToolStripMenuItem();
+			mnu_ExportPerson = new ToolStripMenuItem();
+			mnu_ExportCurrentPerson = new ToolStripMenuItem();
+			mnu_ExportRecentPerson_1 = new ToolStripMenuItem();
+			mnu_ExportRecentPerson_7 = new ToolStripMenuItem();
+			mnu_ExportRecentPerson_30 = new ToolStripMenuItem();
+			mnu_ExportAllPersons = new ToolStripMenuItem();
+			mnu_FirstPerson = new ToolStripMenuItem();
+			mnu_NextPerson = new ToolStripMenuItem();
+			mnu_PreviousPerson = new ToolStripMenuItem();
+			mnu_LastPerson = new ToolStripMenuItem();
+			tbx_FindPk = new ToolStripTextBox();
 			ctx_X_Secondaries.SuspendLayout();
 			grp_PersonData.SuspendLayout();
+			mnu_Strip.SuspendLayout();
 			SuspendLayout();
 			// 
 			// lbl_PersonPK
@@ -829,7 +847,7 @@
 			grp_PersonData.Controls.Add( tbx_SortableName );
 			grp_PersonData.Controls.Add( tbx_NaturalName );
 			grp_PersonData.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
-			grp_PersonData.Location = new Point( 15, 12 );
+			grp_PersonData.Location = new Point( 10, 31 );
 			grp_PersonData.Name = "grp_PersonData";
 			grp_PersonData.Size = new Size( 1021, 617 );
 			grp_PersonData.TabIndex = 0;
@@ -1160,16 +1178,126 @@
 			btn_ClearBirthDate.UseVisualStyleBackColor = false;
 			btn_ClearBirthDate.Click +=  btn_ClearBirthDate_Click ;
 			// 
+			// mnu_Strip
+			// 
+			mnu_Strip.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
+			mnu_Strip.Items.AddRange( new ToolStripItem[] { mnu_DbFunctions, mnu_FindPerson, mnu_ExportPerson, mnu_FirstPerson, mnu_NextPerson, mnu_PreviousPerson, mnu_LastPerson, tbx_FindPk } );
+			mnu_Strip.Location = new Point( 0, 0 );
+			mnu_Strip.Name = "mnu_Strip";
+			mnu_Strip.Size = new Size( 1045, 27 );
+			mnu_Strip.TabIndex = 1;
+			mnu_Strip.Text = "menuStrip1";
+			// 
+			// mnu_DbFunctions
+			// 
+			mnu_DbFunctions.DropDownItems.AddRange( new ToolStripItem[] { mnu_NewPerson, mnu_InsertPerson, mnu_UpdatePerson } );
+			mnu_DbFunctions.Name = "mnu_DbFunctions";
+			mnu_DbFunctions.Size = new Size( 36, 23 );
+			mnu_DbFunctions.Text = "DB";
+			// 
+			// mnu_NewPerson
+			// 
+			mnu_NewPerson.Name = "mnu_NewPerson";
+			mnu_NewPerson.Size = new Size( 160, 22 );
+			mnu_NewPerson.Text = "New Person";
+			// 
+			// mnu_InsertPerson
+			// 
+			mnu_InsertPerson.Name = "mnu_InsertPerson";
+			mnu_InsertPerson.Size = new Size( 160, 22 );
+			mnu_InsertPerson.Text = "INSERT Person";
+			// 
+			// mnu_UpdatePerson
+			// 
+			mnu_UpdatePerson.Name = "mnu_UpdatePerson";
+			mnu_UpdatePerson.Size = new Size( 160, 22 );
+			mnu_UpdatePerson.Text = "UPDATE Person";
+			// 
+			// mnu_FindPerson
+			// 
+			mnu_FindPerson.Name = "mnu_FindPerson";
+			mnu_FindPerson.Size = new Size( 83, 23 );
+			mnu_FindPerson.Text = "Find Person";
+			// 
+			// mnu_ExportPerson
+			// 
+			mnu_ExportPerson.DropDownItems.AddRange( new ToolStripItem[] { mnu_ExportCurrentPerson, mnu_ExportRecentPerson_1, mnu_ExportRecentPerson_7, mnu_ExportRecentPerson_30, mnu_ExportAllPersons } );
+			mnu_ExportPerson.Name = "mnu_ExportPerson";
+			mnu_ExportPerson.Size = new Size( 97, 23 );
+			mnu_ExportPerson.Text = "Export Person";
+			// 
+			// mnu_ExportCurrentPerson
+			// 
+			mnu_ExportCurrentPerson.Name = "mnu_ExportCurrentPerson";
+			mnu_ExportCurrentPerson.Size = new Size( 209, 22 );
+			mnu_ExportCurrentPerson.Text = "Export Current Person";
+			// 
+			// mnu_ExportRecentPerson_1
+			// 
+			mnu_ExportRecentPerson_1.Name = "mnu_ExportRecentPerson_1";
+			mnu_ExportRecentPerson_1.Size = new Size( 209, 22 );
+			mnu_ExportRecentPerson_1.Text = "Export Updated, 1 day";
+			// 
+			// mnu_ExportRecentPerson_7
+			// 
+			mnu_ExportRecentPerson_7.Name = "mnu_ExportRecentPerson_7";
+			mnu_ExportRecentPerson_7.Size = new Size( 209, 22 );
+			mnu_ExportRecentPerson_7.Text = "Export Updated, 7 days";
+			// 
+			// mnu_ExportRecentPerson_30
+			// 
+			mnu_ExportRecentPerson_30.Name = "mnu_ExportRecentPerson_30";
+			mnu_ExportRecentPerson_30.Size = new Size( 209, 22 );
+			mnu_ExportRecentPerson_30.Text = "Export Updated, 30 days";
+			// 
+			// mnu_ExportAllPersons
+			// 
+			mnu_ExportAllPersons.Name = "mnu_ExportAllPersons";
+			mnu_ExportAllPersons.Size = new Size( 209, 22 );
+			mnu_ExportAllPersons.Text = "Export All Perons";
+			// 
+			// mnu_FirstPerson
+			// 
+			mnu_FirstPerson.Name = "mnu_FirstPerson";
+			mnu_FirstPerson.Size = new Size( 77, 23 );
+			mnu_FirstPerson.Text = "1st Person";
+			// 
+			// mnu_NextPerson
+			// 
+			mnu_NextPerson.Name = "mnu_NextPerson";
+			mnu_NextPerson.Size = new Size( 88, 23 );
+			mnu_NextPerson.Text = "Next Person";
+			// 
+			// mnu_PreviousPerson
+			// 
+			mnu_PreviousPerson.Name = "mnu_PreviousPerson";
+			mnu_PreviousPerson.Size = new Size( 108, 23 );
+			mnu_PreviousPerson.Text = "Previous Person";
+			// 
+			// mnu_LastPerson
+			// 
+			mnu_LastPerson.Name = "mnu_LastPerson";
+			mnu_LastPerson.Size = new Size( 82, 23 );
+			mnu_LastPerson.Text = "Last Person";
+			// 
+			// tbx_FindPk
+			// 
+			tbx_FindPk.BorderStyle = BorderStyle.FixedSingle;
+			tbx_FindPk.Name = "tbx_FindPk";
+			tbx_FindPk.Size = new Size( 100, 23 );
+			// 
 			// FrmPerson
 			// 
 			AutoScaleDimensions = new SizeF( 7F, 15F );
 			AutoScaleMode = AutoScaleMode.Font;
 			BackColor = Color.FromArgb(     255,     224,     192 );
 			CancelButton = btn_Close;
-			ClientSize = new Size( 1045, 635 );
+			ClientSize = new Size( 1045, 672 );
 			ContextMenuStrip = ctx_X_Secondaries;
+			Controls.Add( mnu_Strip );
 			Controls.Add( grp_PersonData );
 			FormBorderStyle = FormBorderStyle.Fixed3D;
+			MainMenuStrip = mnu_Strip;
 			Name = "FrmPerson";
 			SizeGripStyle = SizeGripStyle.Hide;
 			StartPosition = FormStartPosition.CenterScreen;
@@ -1177,7 +1305,10 @@
 			ctx_X_Secondaries.ResumeLayout( false );
 			grp_PersonData.ResumeLayout( false );
 			grp_PersonData.PerformLayout();
+			mnu_Strip.ResumeLayout( false );
+			mnu_Strip.PerformLayout();
 			ResumeLayout( false );
+			PerformLayout();
 
 		}
 
@@ -1269,5 +1400,23 @@
 		private ToolStripMenuItem mnu_X_Tags;
 		private ToolStripMenuItem mnu_X_Notes;
 		private ToolStripMenuItem mnu_X_Websites;
+		private MenuStrip mnu_Strip;
+		private ToolStripMenuItem mnu_DbFunctions;
+		private ToolStripMenuItem mnu_NewPerson;
+		private ToolStripMenuItem mnu_InsertPerson;
+		private ToolStripMenuItem mnu_UpdatePerson;
+		protected ToolStripMenuItem mnu_FindPerson;
+		private ToolStripMenuItem mnu_ExportPerson;
+		private ToolStripMenuItem mnu_FirstPerson;
+		private ToolStripMenuItem mnu_NextPerson;
+		private ToolStripMenuItem mnu_PreviousPerson;
+		private ToolStripMenuItem mnu_LastPerson;
+		private ToolStripMenuItem mnu_ExportCurrentPerson;
+		private ToolStripMenuItem mnu_ExportRecentPerson_1;
+		private ToolStripMenuItem mnu_ExportRecentPerson_7;
+		private ToolStripMenuItem mnu_ExportRecentPerson_30;
+		private ToolStripMenuItem mnu_ExportAllPersons;
+		private ToolStripTextBox toolStripTextBox1;
+		private ToolStripTextBox tbx_FindPk;
 	}
 }
