@@ -35,7 +35,6 @@ namespace CONTACTS.LOCAL.PRIMARY.FAMILY
 						st_Notes,
 						dt_WeddingDate,
 						dt_CurrencyDate,
-
 						is_Selected,		
 						is_DefaultRow,	
 						is_Export,		
@@ -60,7 +59,6 @@ namespace CONTACTS.LOCAL.PRIMARY.FAMILY
 						= @st_notes,
 						= @dt_weddingdate,
 						= @dt_currencydate,
-
 						= @is_selected,
 						= @is_defaultrow,
 						= @is_export,
@@ -74,29 +72,29 @@ namespace CONTACTS.LOCAL.PRIMARY.FAMILY
 					);	
 				";
 				//_______________________________________________________________________________________________________________________________
-				public Family( FAMILY_ROW family ) : base( sql_text )
+				public Family( FAMILY_ROW family_row ) : base( sql_text )
 				{
-					base.DbCommand.Parameters.Add( family.FkLeftPerson.DbParameter );
-					base.DbCommand.Parameters.Add( family.FkRightPerson.DbParameter );
-					base.DbCommand.Parameters.Add( family.FamilyType.DbParameter );
-					base.DbCommand.Parameters.Add( family.FamilyName.DbParameter );
-					base.DbCommand.Parameters.Add( family.SortableName.DbParameter );
-					base.DbCommand.Parameters.Add( family.JointName.DbParameter );
-					base.DbCommand.Parameters.Add( family.NaturalName.DbParameter );
-					base.DbCommand.Parameters.Add( family.PostalName.DbParameter );
-					base.DbCommand.Parameters.Add( family.Notes.DbParameter );
-					base.DbCommand.Parameters.Add( family.WeddingDate.DbParameter );
-					base.DbCommand.Parameters.Add( family.CurrencyDate.DbParameter );
-					base.DbCommand.Parameters.Add( family.Selected.DbParameter );
-					base.DbCommand.Parameters.Add( family.DefaultRow.DbParameter );
-					base.DbCommand.Parameters.Add( family.Export.DbParameter );
-					base.DbCommand.Parameters.Add( family.Blocked.DbParameter );
-					base.DbCommand.Parameters.Add( family.Inactive.DbParameter );
-					base.DbCommand.Parameters.Add( family.Christmas.DbParameter );
-					base.DbCommand.Parameters.Add( family.ExChristmas.DbParameter );
-					base.DbCommand.Parameters.Add( family.Dissolved.DbParameter );
-					base.DbCommand.Parameters.Add( family.CorlettRd.DbParameter );
-					base.DbCommand.Parameters.Add( family.StTheresa.DbParameter );
+					base.DbCommand.Parameters.Add( family_row.FkLeftPerson.DbParameter );
+					base.DbCommand.Parameters.Add( family_row.FkRightPerson.DbParameter );
+					base.DbCommand.Parameters.Add( family_row.FamilyType.DbParameter );
+					base.DbCommand.Parameters.Add( family_row.FamilyName.DbParameter );
+					base.DbCommand.Parameters.Add( family_row.SortableName.DbParameter );
+					base.DbCommand.Parameters.Add( family_row.JointName.DbParameter );
+					base.DbCommand.Parameters.Add( family_row.NaturalName.DbParameter );
+					base.DbCommand.Parameters.Add( family_row.PostalName.DbParameter );
+					base.DbCommand.Parameters.Add( family_row.Notes.DbParameter );
+					base.DbCommand.Parameters.Add( family_row.WeddingDate.DbParameter );
+					base.DbCommand.Parameters.Add( family_row.CurrencyDate.DbParameter );
+					base.DbCommand.Parameters.Add( family_row.Selected.DbParameter );
+					base.DbCommand.Parameters.Add( family_row.DefaultRow.DbParameter );
+					base.DbCommand.Parameters.Add( family_row.Export.DbParameter );
+					base.DbCommand.Parameters.Add( family_row.Blocked.DbParameter );
+					base.DbCommand.Parameters.Add( family_row.Inactive.DbParameter );
+					base.DbCommand.Parameters.Add( family_row.Christmas.DbParameter );
+					base.DbCommand.Parameters.Add( family_row.ExChristmas.DbParameter );
+					base.DbCommand.Parameters.Add( family_row.Dissolved.DbParameter );
+					base.DbCommand.Parameters.Add( family_row.CorlettRd.DbParameter );
+					base.DbCommand.Parameters.Add( family_row.StTheresa.DbParameter );
 				}
 				//_______________________________________________________________________________________________________________________________
 				/// <summary>
@@ -115,7 +113,6 @@ namespace CONTACTS.LOCAL.PRIMARY.FAMILY
 						}
 						catch ( Exception e )
 						{
-							//exception
 							Connection.Close();
 							return PRESET.MINUS_ONE;
 						}

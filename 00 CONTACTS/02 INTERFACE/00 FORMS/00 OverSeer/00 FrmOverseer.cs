@@ -220,9 +220,10 @@ namespace CONTACTS.INTERFACE.FORMS
 		}
 		#endregion
 
-		private void tbx_Export_Status_TextChanged( object sender, EventArgs e )
+		//___________________________________________________________________________________________________________________________________________
+		private void btn_EnableVcfExporters_Click( object sender, EventArgs e )
 		{
-
+			grp_Export.Enabled = true;
 		}
 	}
 }
