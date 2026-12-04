@@ -152,14 +152,6 @@ namespace CONTACTS.INTERFACE.FORMS
 		{
 			ExportAllFamilys();
 		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_DoTheLot_Click( object sender, EventArgs e )
-		{
-			// TODO: This fails ... fix it.
-			ExportAllGroups();
-			ExportAllFamilys();
-			ExportAllPersons();
-		}
 		#endregion
 
 
@@ -208,6 +200,20 @@ namespace CONTACTS.INTERFACE.FORMS
 		{
 			this.Close();
 		}
+		//___________________________________________________________________________________________________________________________________________
+		private void btn_EnableVcfExporters_Click( object sender, EventArgs e )
+		{
+			grp_Export.Enabled = true;
+		}
+		#endregion
+
+
+		#region MENU RESPONDERS
+		//___________________________________________________________________________________________________________________________________________
+		private void personsToolStripMenuItem_Click( object sender, EventArgs e )
+		{
+			OpenPersonForm();
+		}
 		#endregion
 
 
@@ -219,11 +225,5 @@ namespace CONTACTS.INTERFACE.FORMS
 			List<string> s = extract_txt.ExtractAllMessages();
 		}
 		#endregion
-
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_EnableVcfExporters_Click( object sender, EventArgs e )
-		{
-			grp_Export.Enabled = true;
-		}
 	}
 }

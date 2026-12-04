@@ -42,7 +42,6 @@
 			_btn_Export_All_Families = new Button();
 			_btn_Export_All_Persons = new Button();
 			bx_Groups = new GroupBox();
-			btn_DoTheLot = new Button();
 			bx_Families = new GroupBox();
 			bx_Persons = new GroupBox();
 			btn_OpenFamilyForm = new Button();
@@ -53,15 +52,21 @@
 			tbx_Export_Status = new TextBox();
 			grp_Add_Mod_Del = new GroupBox();
 			btn_Connector = new Button();
-			btn_EnableVcfExporters = new Button();
 			btn_Eddresses = new Button();
 			btn_Open_Group_Form = new Button();
+			btn_EnableVcfExporters = new Button();
 			btn_CloseForm = new Button();
+			mnu_Strip = new MenuStrip();
+			mnu_Edit = new ToolStripMenuItem();
+			mnu_EditPersons = new ToolStripMenuItem();
+			mnu_Editfamilies = new ToolStripMenuItem();
+			mnu_EditGroups = new ToolStripMenuItem();
 			bx_Groups.SuspendLayout();
 			bx_Families.SuspendLayout();
 			bx_Persons.SuspendLayout();
 			grp_Export.SuspendLayout();
 			grp_Add_Mod_Del.SuspendLayout();
+			mnu_Strip.SuspendLayout();
 			SuspendLayout();
 			// 
 			// label2
@@ -216,7 +221,6 @@
 			// bx_Groups
 			// 
 			bx_Groups.BackColor = Color.Moccasin;
-			bx_Groups.Controls.Add( btn_DoTheLot );
 			bx_Groups.Controls.Add( _btn_Export_All_Persons );
 			bx_Groups.Controls.Add( _btn_Export_All_Families );
 			bx_Groups.Controls.Add( _btn_Export_All_Groups );
@@ -227,19 +231,6 @@
 			bx_Groups.TabIndex = 0;
 			bx_Groups.TabStop = false;
 			bx_Groups.Text = "Export All";
-			// 
-			// btn_DoTheLot
-			// 
-			btn_DoTheLot.Enabled = false;
-			btn_DoTheLot.Font = new Font( "Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_DoTheLot.ForeColor = Color.Maroon;
-			btn_DoTheLot.Location = new Point( 19, 146 );
-			btn_DoTheLot.Name = "btn_DoTheLot";
-			btn_DoTheLot.Size = new Size( 155, 35 );
-			btn_DoTheLot.TabIndex = 3;
-			btn_DoTheLot.Text = "The Lot ...";
-			btn_DoTheLot.UseVisualStyleBackColor = true;
-			btn_DoTheLot.Click +=  btn_DoTheLot_Click ;
 			// 
 			// bx_Families
 			// 
@@ -332,7 +323,7 @@
 			grp_Export.Controls.Add( bx_Families );
 			grp_Export.Controls.Add( bx_Persons );
 			grp_Export.Enabled = false;
-			grp_Export.Location = new Point( 12, 192 );
+			grp_Export.Location = new Point( 15, 232 );
 			grp_Export.Name = "grp_Export";
 			grp_Export.Size = new Size( 654, 229 );
 			grp_Export.TabIndex = 2;
@@ -343,7 +334,7 @@
 			// 
 			tbx_Export_Status.BackColor = Color.FromArgb(     255,     255,     192 );
 			tbx_Export_Status.ForeColor = Color.ForestGreen;
-			tbx_Export_Status.Location = new Point( 12, 433 );
+			tbx_Export_Status.Location = new Point( 15, 473 );
 			tbx_Export_Status.Name = "tbx_Export_Status";
 			tbx_Export_Status.Size = new Size( 654, 23 );
 			tbx_Export_Status.TabIndex = 4;
@@ -353,14 +344,13 @@
 			// 
 			grp_Add_Mod_Del.BackColor = Color.PeachPuff;
 			grp_Add_Mod_Del.Controls.Add( btn_Connector );
-			grp_Add_Mod_Del.Controls.Add( btn_EnableVcfExporters );
 			grp_Add_Mod_Del.Controls.Add( btn_Eddresses );
 			grp_Add_Mod_Del.Controls.Add( btn_Open_Group_Form );
 			grp_Add_Mod_Del.Controls.Add( btn_Devices );
 			grp_Add_Mod_Del.Controls.Add( btn_Open_Person_Form );
 			grp_Add_Mod_Del.Controls.Add( btn_OpenFamilyForm );
 			grp_Add_Mod_Del.Controls.Add( btn_OpenAddressForm );
-			grp_Add_Mod_Del.Location = new Point( 12, 12 );
+			grp_Add_Mod_Del.Location = new Point( 15, 52 );
 			grp_Add_Mod_Del.Name = "grp_Add_Mod_Del";
 			grp_Add_Mod_Del.Size = new Size( 654, 162 );
 			grp_Add_Mod_Del.TabIndex = 0;
@@ -377,21 +367,6 @@
 			btn_Connector.Text = "X";
 			btn_Connector.UseVisualStyleBackColor = true;
 			btn_Connector.Click +=  btn_Connector_Click ;
-			// 
-			// btn_EnableVcfExporters
-			// 
-			btn_EnableVcfExporters.BackColor = Color.FromArgb(     255,     255,     192 );
-			btn_EnableVcfExporters.FlatStyle = FlatStyle.Popup;
-			btn_EnableVcfExporters.Font = new Font( "Rockwell", 9F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_EnableVcfExporters.ForeColor = Color.Maroon;
-			btn_EnableVcfExporters.ImageAlign = ContentAlignment.BottomCenter;
-			btn_EnableVcfExporters.Location = new Point( 458, 29 );
-			btn_EnableVcfExporters.Name = "btn_EnableVcfExporters";
-			btn_EnableVcfExporters.Size = new Size( 155, 38 );
-			btn_EnableVcfExporters.TabIndex = 91;
-			btn_EnableVcfExporters.Text = "Enable VCF Exporters";
-			btn_EnableVcfExporters.UseVisualStyleBackColor = false;
-			btn_EnableVcfExporters.Click +=  btn_EnableVcfExporters_Click ;
 			// 
 			// btn_Eddresses
 			// 
@@ -421,17 +396,70 @@
 			btn_Open_Group_Form.UseVisualStyleBackColor = false;
 			btn_Open_Group_Form.Click +=  btn_Open_Group_Form_Click ;
 			// 
+			// btn_EnableVcfExporters
+			// 
+			btn_EnableVcfExporters.BackColor = Color.FromArgb(     255,     255,     192 );
+			btn_EnableVcfExporters.FlatStyle = FlatStyle.Popup;
+			btn_EnableVcfExporters.Font = new Font( "Rockwell", 9F, FontStyle.Bold, GraphicsUnit.Point );
+			btn_EnableVcfExporters.ForeColor = Color.Maroon;
+			btn_EnableVcfExporters.ImageAlign = ContentAlignment.BottomCenter;
+			btn_EnableVcfExporters.Location = new Point( 15, 508 );
+			btn_EnableVcfExporters.Name = "btn_EnableVcfExporters";
+			btn_EnableVcfExporters.Size = new Size( 155, 38 );
+			btn_EnableVcfExporters.TabIndex = 91;
+			btn_EnableVcfExporters.Text = "Enable VCF Exporters";
+			btn_EnableVcfExporters.UseVisualStyleBackColor = false;
+			btn_EnableVcfExporters.Click +=  btn_EnableVcfExporters_Click ;
+			// 
 			// btn_CloseForm
 			// 
 			btn_CloseForm.Font = new Font( "Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point );
 			btn_CloseForm.ForeColor = Color.Maroon;
-			btn_CloseForm.Location = new Point( 553, 474 );
+			btn_CloseForm.Location = new Point( 519, 508 );
 			btn_CloseForm.Name = "btn_CloseForm";
-			btn_CloseForm.Size = new Size( 113, 32 );
+			btn_CloseForm.Size = new Size( 150, 38 );
 			btn_CloseForm.TabIndex = 6;
 			btn_CloseForm.Text = "Close";
 			btn_CloseForm.UseVisualStyleBackColor = true;
 			btn_CloseForm.Click +=  btn_CloseForm_Click ;
+			// 
+			// mnu_Strip
+			// 
+			mnu_Strip.Items.AddRange( new ToolStripItem[] { mnu_Edit } );
+			mnu_Strip.Location = new Point( 0, 0 );
+			mnu_Strip.Name = "mnu_Strip";
+			mnu_Strip.Size = new Size( 832, 24 );
+			mnu_Strip.TabIndex = 92;
+			mnu_Strip.Text = "menuStrip1";
+			// 
+			// mnu_Edit
+			// 
+			mnu_Edit.DisplayStyle = ToolStripItemDisplayStyle.Text;
+			mnu_Edit.DropDownItems.AddRange( new ToolStripItem[] { mnu_EditPersons, mnu_Editfamilies, mnu_EditGroups } );
+			mnu_Edit.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
+			mnu_Edit.Name = "mnu_Edit";
+			mnu_Edit.Size = new Size( 40, 20 );
+			mnu_Edit.Text = "Edit";
+			// 
+			// mnu_EditPersons
+			// 
+			mnu_EditPersons.ForeColor = Color.FromArgb(     192,     0,     0 );
+			mnu_EditPersons.Name = "mnu_EditPersons";
+			mnu_EditPersons.Size = new Size( 180, 22 );
+			mnu_EditPersons.Text = "Persons";
+			mnu_EditPersons.Click +=  personsToolStripMenuItem_Click ;
+			// 
+			// mnu_Editfamilies
+			// 
+			mnu_Editfamilies.Name = "mnu_Editfamilies";
+			mnu_Editfamilies.Size = new Size( 180, 22 );
+			mnu_Editfamilies.Text = "Families";
+			// 
+			// mnu_EditGroups
+			// 
+			mnu_EditGroups.Name = "mnu_EditGroups";
+			mnu_EditGroups.Size = new Size( 180, 22 );
+			mnu_EditGroups.Text = "Groups";
 			// 
 			// FrmOverseer
 			// 
@@ -439,13 +467,16 @@
 			AutoScaleMode = AutoScaleMode.Font;
 			BackColor = Color.FromArgb(     255,     224,     192 );
 			CancelButton = btn_CloseForm;
-			ClientSize = new Size( 679, 522 );
+			ClientSize = new Size( 832, 635 );
 			Controls.Add( tbx_Export_Status );
+			Controls.Add( btn_EnableVcfExporters );
 			Controls.Add( grp_Add_Mod_Del );
 			Controls.Add( btn_CloseForm );
 			Controls.Add( grp_Export );
+			Controls.Add( mnu_Strip );
 			Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
 			ForeColor = Color.FromArgb(     192,     0,     0 );
+			MainMenuStrip = mnu_Strip;
 			Name = "FrmOverseer";
 			StartPosition = FormStartPosition.CenterScreen;
 			Text = "VCF Export Manager";
@@ -456,6 +487,8 @@
 			bx_Persons.PerformLayout();
 			grp_Export.ResumeLayout( false );
 			grp_Add_Mod_Del.ResumeLayout( false );
+			mnu_Strip.ResumeLayout( false );
+			mnu_Strip.PerformLayout();
 			ResumeLayout( false );
 			PerformLayout();
 
@@ -489,8 +522,12 @@
 		private Button btn_Open_Group_Form;
 		private Button btn_Eddresses;
 		private TextBox tbx_Export_Status;
-		private Button btn_DoTheLot;
 		private Button btn_Connector;
 		private Button btn_EnableVcfExporters;
+		private MenuStrip mnu_Strip;
+		private ToolStripMenuItem mnu_Edit;
+		private ToolStripMenuItem mnu_EditPersons;
+		private ToolStripMenuItem mnu_Editfamilies;
+		private ToolStripMenuItem mnu_EditGroups;
 	}
 }
