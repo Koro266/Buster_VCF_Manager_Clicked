@@ -1198,26 +1198,30 @@
 			// mnu_NewPerson
 			// 
 			mnu_NewPerson.Name = "mnu_NewPerson";
-			mnu_NewPerson.Size = new Size( 160, 22 );
+			mnu_NewPerson.Size = new Size( 180, 22 );
 			mnu_NewPerson.Text = "New Person";
+			mnu_NewPerson.Click +=  mnu_NewPerson_Click ;
 			// 
 			// mnu_InsertPerson
 			// 
 			mnu_InsertPerson.Name = "mnu_InsertPerson";
-			mnu_InsertPerson.Size = new Size( 160, 22 );
+			mnu_InsertPerson.Size = new Size( 180, 22 );
 			mnu_InsertPerson.Text = "INSERT Person";
+			mnu_InsertPerson.Click +=  mnu_InsertPerson_Click ;
 			// 
 			// mnu_UpdatePerson
 			// 
 			mnu_UpdatePerson.Name = "mnu_UpdatePerson";
-			mnu_UpdatePerson.Size = new Size( 160, 22 );
+			mnu_UpdatePerson.Size = new Size( 180, 22 );
 			mnu_UpdatePerson.Text = "UPDATE Person";
+			mnu_UpdatePerson.Click +=  mnu_UpdatePerson_Click ;
 			// 
 			// mnu_FindPerson
 			// 
 			mnu_FindPerson.Name = "mnu_FindPerson";
 			mnu_FindPerson.Size = new Size( 83, 23 );
 			mnu_FindPerson.Text = "Find Person";
+			mnu_FindPerson.Click +=  mnu_FindPerson_Click ;
 			// 
 			// mnu_ExportPerson
 			// 
@@ -1231,60 +1235,70 @@
 			mnu_ExportCurrentPerson.Name = "mnu_ExportCurrentPerson";
 			mnu_ExportCurrentPerson.Size = new Size( 209, 22 );
 			mnu_ExportCurrentPerson.Text = "Export Current Person";
+			mnu_ExportCurrentPerson.Click +=  mnu_ExportCurrentPerson_Click ;
 			// 
 			// mnu_ExportRecentPerson_1
 			// 
 			mnu_ExportRecentPerson_1.Name = "mnu_ExportRecentPerson_1";
 			mnu_ExportRecentPerson_1.Size = new Size( 209, 22 );
 			mnu_ExportRecentPerson_1.Text = "Export Updated, 1 day";
+			mnu_ExportRecentPerson_1.Click +=  mnu_ExportRecentPerson_1_Click ;
 			// 
 			// mnu_ExportRecentPerson_7
 			// 
 			mnu_ExportRecentPerson_7.Name = "mnu_ExportRecentPerson_7";
 			mnu_ExportRecentPerson_7.Size = new Size( 209, 22 );
 			mnu_ExportRecentPerson_7.Text = "Export Updated, 7 days";
+			mnu_ExportRecentPerson_7.Click +=  mnu_ExportRecentPerson_7_Click ;
 			// 
 			// mnu_ExportRecentPerson_30
 			// 
 			mnu_ExportRecentPerson_30.Name = "mnu_ExportRecentPerson_30";
 			mnu_ExportRecentPerson_30.Size = new Size( 209, 22 );
 			mnu_ExportRecentPerson_30.Text = "Export Updated, 30 days";
+			mnu_ExportRecentPerson_30.Click +=  mnu_ExportRecentPerson_30_Click ;
 			// 
 			// mnu_ExportAllPersons
 			// 
 			mnu_ExportAllPersons.Name = "mnu_ExportAllPersons";
 			mnu_ExportAllPersons.Size = new Size( 209, 22 );
 			mnu_ExportAllPersons.Text = "Export All Perons";
+			mnu_ExportAllPersons.Click +=  mnu_ExportAllPersons_Click ;
 			// 
 			// mnu_FirstPerson
 			// 
 			mnu_FirstPerson.Name = "mnu_FirstPerson";
-			mnu_FirstPerson.Size = new Size( 77, 23 );
-			mnu_FirstPerson.Text = "1st Person";
+			mnu_FirstPerson.Size = new Size( 41, 23 );
+			mnu_FirstPerson.Text = "n=1";
+			mnu_FirstPerson.Click +=  mnu_FirstPerson_Click ;
 			// 
 			// mnu_NextPerson
 			// 
 			mnu_NextPerson.Name = "mnu_NextPerson";
-			mnu_NextPerson.Size = new Size( 88, 23 );
-			mnu_NextPerson.Text = "Next Person";
+			mnu_NextPerson.Size = new Size( 41, 23 );
+			mnu_NextPerson.Text = "n+1";
+			mnu_NextPerson.Click +=  mnu_NextPerson_Click ;
 			// 
 			// mnu_PreviousPerson
 			// 
 			mnu_PreviousPerson.Name = "mnu_PreviousPerson";
-			mnu_PreviousPerson.Size = new Size( 108, 23 );
-			mnu_PreviousPerson.Text = "Previous Person";
+			mnu_PreviousPerson.Size = new Size( 38, 23 );
+			mnu_PreviousPerson.Text = "n-1";
+			mnu_PreviousPerson.Click +=  mnu_PreviousPerson_Click ;
 			// 
 			// mnu_LastPerson
 			// 
 			mnu_LastPerson.Name = "mnu_LastPerson";
-			mnu_LastPerson.Size = new Size( 82, 23 );
-			mnu_LastPerson.Text = "Last Person";
+			mnu_LastPerson.Size = new Size( 38, 23 );
+			mnu_LastPerson.Text = "nth";
+			mnu_LastPerson.Click +=  mnu_LastPerson_Click ;
 			// 
 			// tbx_FindPk
 			// 
 			tbx_FindPk.BorderStyle = BorderStyle.FixedSingle;
 			tbx_FindPk.Name = "tbx_FindPk";
 			tbx_FindPk.Size = new Size( 100, 23 );
+			tbx_FindPk.TextChanged +=  tbx_FindPk_TextChanged ;
 			// 
 			// FrmPerson
 			// 

@@ -192,7 +192,7 @@ namespace CONTACTS.INTERFACE.FORMS
 		//___________________________________________________________________________________________________________________________________________
 		private void InitialiseDatePicker()
 		{
-			dt_date_picker.Value = DATE_TIME.ExportCurrencyDate;
+			dt_date_picker.Value = DATE_TIME.ExportCurrencyDate_7;
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void btn_CloseForm_Click( object sender, EventArgs e )

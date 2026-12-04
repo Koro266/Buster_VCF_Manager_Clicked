@@ -53,8 +53,9 @@ namespace CONTACTS.GLOBAL.DATABASE.COLUMN
 		public static DateTime DefaultDate				= new DateTime( 0001, 1, 2 );						// 2 Jan 0001
 		public static DateTime MaxUncontrollableDate	= new DateTime( 1752, 12, 31, 23, 59, 59, 999 );	// 1772.12.31.23.59.59.999: the maximum date that cannot be used in DateTime control.
 		public static DateTime MinControllableDate		= new DateTime( 1753, 1, 1 );                       // 1 Jan 1753: the earliest date that the DateTime control can handle.
-		public static DateTime Now { get { return DateTime.Now; } }
-		public static DateTime ExportCurrencyDate { get { return Now.AddDays( -7 ); } }
+		public static DateTime ExportCurrencyDate_1		{ get { return DateTime.Now.AddDays( -1 ); } }
+		public static DateTime ExportCurrencyDate_7		{ get { return DateTime.Now.AddDays( -7 ); } }
+		public static DateTime ExportCurrencyDate_30	{ get { return DateTime.Now.AddDays( -30 ); } }
 		#endregion
 
 
