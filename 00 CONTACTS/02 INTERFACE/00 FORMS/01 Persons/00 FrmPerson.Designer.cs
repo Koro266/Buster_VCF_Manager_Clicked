@@ -122,11 +122,11 @@
 			// lbl_PersonPK
 			// 
 			lbl_PersonPK.AutoSize = true;
-			lbl_PersonPK.Font = new Font( "Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point );
+			lbl_PersonPK.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
 			lbl_PersonPK.ForeColor = Color.FromArgb(     192,     0,     0 );
-			lbl_PersonPK.Location = new Point( 56, 40 );
+			lbl_PersonPK.Location = new Point( 60, 42 );
 			lbl_PersonPK.Name = "lbl_PersonPK";
-			lbl_PersonPK.Size = new Size( 81, 21 );
+			lbl_PersonPK.Size = new Size( 72, 19 );
 			lbl_PersonPK.TabIndex = 0;
 			lbl_PersonPK.Text = "PkPerson";
 			lbl_PersonPK.TextAlign = ContentAlignment.MiddleRight;
@@ -909,37 +909,37 @@
 			// mnu_NewPerson
 			// 
 			mnu_NewPerson.Name = "mnu_NewPerson";
-			mnu_NewPerson.Size = new Size( 160, 22 );
+			mnu_NewPerson.Size = new Size( 180, 22 );
 			mnu_NewPerson.Text = "New Person";
 			mnu_NewPerson.Click +=  mnu_NewPerson_Click ;
 			// 
 			// mnu_InsertPerson
 			// 
 			mnu_InsertPerson.Name = "mnu_InsertPerson";
-			mnu_InsertPerson.Size = new Size( 160, 22 );
+			mnu_InsertPerson.Size = new Size( 180, 22 );
 			mnu_InsertPerson.Text = "INSERT Person";
 			mnu_InsertPerson.Click +=  mnu_InsertPerson_Click ;
 			// 
 			// mnu_UpdatePerson
 			// 
 			mnu_UpdatePerson.Name = "mnu_UpdatePerson";
-			mnu_UpdatePerson.Size = new Size( 160, 22 );
+			mnu_UpdatePerson.Size = new Size( 180, 22 );
 			mnu_UpdatePerson.Text = "UPDATE Person";
 			mnu_UpdatePerson.Click +=  mnu_UpdatePerson_Click ;
 			// 
 			// mnu_FindPerson
 			// 
 			mnu_FindPerson.Name = "mnu_FindPerson";
-			mnu_FindPerson.Size = new Size( 83, 23 );
-			mnu_FindPerson.Text = "Find Person";
+			mnu_FindPerson.Size = new Size( 42, 23 );
+			mnu_FindPerson.Text = "Find";
 			mnu_FindPerson.Click +=  mnu_FindPerson_Click ;
 			// 
 			// mnu_ExportPerson
 			// 
 			mnu_ExportPerson.DropDownItems.AddRange( new ToolStripItem[] { mnu_ExportCurrentPerson, mnu_ExportRecentPerson_1, mnu_ExportRecentPerson_7, mnu_ExportRecentPerson_30, mnu_ExportAllPersons } );
 			mnu_ExportPerson.Name = "mnu_ExportPerson";
-			mnu_ExportPerson.Size = new Size( 97, 23 );
-			mnu_ExportPerson.Text = "Export Person";
+			mnu_ExportPerson.Size = new Size( 56, 23 );
+			mnu_ExportPerson.Text = "Export";
 			// 
 			// mnu_ExportCurrentPerson
 			// 
@@ -973,7 +973,7 @@
 			// 
 			mnu_ExportAllPersons.Name = "mnu_ExportAllPersons";
 			mnu_ExportAllPersons.Size = new Size( 184, 22 );
-			mnu_ExportAllPersons.Text = "Export All Perons";
+			mnu_ExportAllPersons.Text = "Export All";
 			mnu_ExportAllPersons.Click +=  mnu_ExportAllPersons_Click ;
 			// 
 			// mnu_FirstPerson

@@ -25,18 +25,14 @@ namespace CONTACTS.INTERFACE.FORMS
 	//_______________________________________________________________________________________________________________________________________________
 	public partial class FrmPerson : Form
 	{
-		#region 00 TODO / DECLARE / CONSTRUCT
-
-		#region TODO LIST
-		#endregion
-
+		#region DECLARE / CONSTRUCT
 
 		#region DECLARATIONS
 		private GLOBAL_DB db_Connector = new GLOBAL_DB();
 		private PERSON one_Person;
 		private PERSONS all_Persons = new PERSONS();
 
-		private static EVENT_STATE _EventState;
+		private static EVENT_STATE _EventState = new EVENT_STATE();
 		private static MESSENGER _Messenger;
 		private TXT_GATHER txt_Accumulator;
 		#endregion
@@ -47,19 +43,19 @@ namespace CONTACTS.INTERFACE.FORMS
 		public FrmPerson()
 		{
 			InitializeComponent();
-			_EventState = new EVENT_STATE();
 			_Messenger = new MESSENGER( this.tbx_Messages );
-			Person = all_Persons.DefaultPerson;
 			InitialiseForm();
+
+			Person = all_Persons.DefaultPerson;
 		}
 		//___________________________________________________________________________________________________________________________________________
 		public FrmPerson( int pk_person )
 		{
 			InitializeComponent();
-			_EventState = new EVENT_STATE();
 			_Messenger = new MESSENGER( this.tbx_Messages );
-			Person = all_Persons.PersonByKey( pk_person );
 			InitialiseForm();
+
+			Person = all_Persons.PersonByKey( pk_person );
 		}
 		#endregion
 
