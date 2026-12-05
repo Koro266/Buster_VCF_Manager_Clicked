@@ -7,7 +7,6 @@ using GLOBAL_PRESET = CONTACTS.GLOBAL.VALUES.CONSTANT.Preset;
 using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 using LIKE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.LikeRow;
 using MESSENGER		= CONTACTS.GLOBAL.TOOLS.Messenger;
-using STARTUP_ENUM	= CONTACTS.GLOBAL.TOOLS.StartupManager.StartupForm;
 using TXT_GATHER	= CONTACTS.GLOBAL.TOOLS.TextAccumulator;
 //CONNECTIONS
 using CONNECT_ADDRESS	= CONTACTS.INTERFACE.CONNECTORS.Person_X_Address;
@@ -155,8 +154,6 @@ namespace CONTACTS.INTERFACE.FORMS
 			this.Text = db_Connector.PartiallyQualifiedFileName;
 			SetTabIndices();
 			tbx_Matches.Focus();
-			mnu_X_Addresses.Tag = STARTUP_ENUM.Person_X_Address;
-			mnu_X_Devices.Tag = STARTUP_ENUM.Person_X_Device;
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void SetTabIndices()
@@ -193,17 +190,7 @@ namespace CONTACTS.INTERFACE.FORMS
 			chk_Sacristan.TabIndex = 29;
 			chk_Vigil.TabIndex = 30;
 			chk_SundayMass.TabIndex = 31;
-			tbx_Filter.TabIndex = 32;
-			btn_FirstPerson.TabIndex = 33;
-			btn_PreviousPerson.TabIndex = 34;
-			btn_NextPerson.TabIndex = 35;
-			btn_LastPerson.TabIndex = 36;
-			btn_NewPerson.TabIndex = 37;
-			btn_InsertPerson.TabIndex = 38;
-			btn_UpdatePerson.TabIndex = 39;
-			btn_ExportPersonVcf.TabIndex = 40;
-			btn_FindPerson.TabIndex = 41;
-			btn_Close.TabIndex = 42;
+			btn_Close.TabIndex = 32;
 		}
 		#endregion
 
@@ -223,13 +210,21 @@ namespace CONTACTS.INTERFACE.FORMS
 		private int PkPerson
 		{
 			get { return Person.PkPerson.Value; }
-			set { Person = all_Persons.PersonByKey( value ); }
+			set 
+			{
+				if ( new PERSON_COUNT.IsPersonExtant( value ).Execute )
+					Person = all_Persons.PersonByKey( value );
+			}
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private string PkPersonAsText
 		{
 			get { return Person.PkPerson.AsString; }
-			set { PkPerson = Convert.ToInt32( value ); }
+			set
+			{
+				if ( int.TryParse( value, out int result ) )
+					PkPerson = result;
+			}
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private string SortableName
@@ -971,22 +966,6 @@ namespace CONTACTS.INTERFACE.FORMS
 			CurrencyDate = DateTime.Now;
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private void btn_NewPerson_Click( object sender, EventArgs e )
-		{
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_InsertPerson_Click( object sender, EventArgs e )
-		{
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_UpdatePerson_Click( object sender, EventArgs e )
-		{
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_ExportVcfPerson_Click( object sender, EventArgs e )
-		{
-		}
-		//___________________________________________________________________________________________________________________________________________
 		private void btn_Close_Click( object sender, EventArgs e )
 		{
 			this.Close();
@@ -995,70 +974,14 @@ namespace CONTACTS.INTERFACE.FORMS
 
 
 		#region NAVIGATION
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_FindPerson_Click( object sender, EventArgs e )
-		{
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void tbx_PkFilter_KeyUp( object sender, KeyEventArgs e )
-		{
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_FirstPerson_Click( object sender, EventArgs e )
-		{
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_PreviousPerson_Click( object sender, EventArgs e )
-		{
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_NextPerson_Click( object sender, EventArgs e )
-		{
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_LastPerson_Click( object sender, EventArgs e )
-		{
-		}
 		#endregion
 
 
 		#region MENU RESPONDERS
 		//___________________________________________________________________________________________________________________________________________
-		private void mnu_X_Addresses_Click( object sender, EventArgs e )
-		{
-			CONNECT_ADDRESS connect_address = new CONNECT_ADDRESS( Person );
-			connect_address.Show();
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_X_Devices_Click( object sender, EventArgs e )
-		{
-
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_X_Eddresses_Click( object sender, EventArgs e )
-		{
-
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_X_Tags_Click( object sender, EventArgs e )
-		{
-
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_X_Notes_Click( object sender, EventArgs e )
-		{
-
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_X_Websites_Click( object sender, EventArgs e )
-		{
-
-		}
-		//___________________________________________________________________________________________________________________________________________
 		private void tbx_FindPk_TextChanged( object sender, EventArgs e )
 		{
-			if ( _EventState.IsEnabled )
-				PkPersonAsText = this.tbx_FindPk.Text;
+			PkPersonAsText = this.tbx_FindPk.Text;
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void mnu_NewPerson_Click( object sender, EventArgs e )
@@ -1087,54 +1010,101 @@ namespace CONTACTS.INTERFACE.FORMS
 			Person.ExportPerson();
 			_Messenger.PersonExported( Person.SortableName.Value );
 		}
-		//___________________________________________________________________________________________________________________________________________________
-		/// <summary>
-		/// Processes all Persons with currency date >= dt_date_picker.Value.
-		/// </summary>
-		private void ExportRecentPersons( DateTime dt )
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_FirstPerson_Click( object sender, EventArgs e )
 		{
-			string msg;
-			int count = 0;
-			DATE_TIME date_time = new DATE_TIME( dt );
+			Person = all_Persons.FirstPerson;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_NextPerson_Click( object sender, EventArgs e )
+		{
+			Person = all_Persons.NextPerson;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_PreviousPerson_Click( object sender, EventArgs e )
+		{
+			Person = all_Persons.PreviousPerson;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_LastPerson_Click( object sender, EventArgs e )
+		{
+			Person = all_Persons.LastPerson;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_Person_X_Addresses_Click( object sender, EventArgs e )
+		{
+			CONNECT_ADDRESS connect_address = new CONNECT_ADDRESS( Person );
+			connect_address.Show();
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_Person_X_Devices_Click( object sender, EventArgs e )
+		{
 
-			count = new PERSON_COUNT.CountAfterCurrencyDate( dt ).Execute;
-			if ( count == 0 )
-			{
-				_Messenger.Message = $"There are no Persons updated after {date_time.As_d_MMM_yyyy}.";
-				return;
-			}
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_Person_X_Eddresses_Click( object sender, EventArgs e )
+		{
 
-			count = 0;
-			Dictionary<int, BASE_ROW> base_rows = new PERSON_SELECT.SelectAfterCurrencyDate( dt ).Execute;
-			foreach ( BASE_ROW base_row in base_rows.Values )
-			{
-				PERSON_ROW person_row = ( PERSON_ROW )base_row;
-				if ( person_row.Export.Value == false )
-				{
-					_Messenger.Message = $"Person: {person_row.PkPerson.Value} is not exportable.";
-					break;
-				}
-				count++;
-				person_row.ExportPerson();
-			}
-			_Messenger.Message = $"{count} Persons, updated after {date_time.AsDisplayedDate}, have been exported.";
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_Person_X_Tags_Click( object sender, EventArgs e )
+		{
+
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_Person_X_Websites_Click( object sender, EventArgs e )
+		{
+
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_Person_X_Notes_Click( object sender, EventArgs e )
+		{
+
+		}
+		#endregion
+
+
+		#region EXPORT PERSONS
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_ExportRecentPerson_1_Click( object sender, EventArgs e )
+		{
+			ExportPersonsByCurrency( DATE_TIME.ExportCurrencyDate_1 );
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_ExportRecentPerson_7_Click( object sender, EventArgs e )
+		{
+			ExportPersonsByCurrency( DATE_TIME.ExportCurrencyDate_7 );
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_ExportRecentPerson_30_Click( object sender, EventArgs e )
+		{
+			ExportPersonsByCurrency( DATE_TIME.ExportCurrencyDate_30 );
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_ExportAllPersons_Click( object sender, EventArgs e )
+		{
+			ExportPersonsByCurrency( DATE_TIME.ExportCurrencyDate_All );
 		}
 		//___________________________________________________________________________________________________________________________________________
 		/// <summary>
-		/// Processes all Person rows into VCF files.
+		/// Processes all Person With a currency date on or AFTER dt.
 		/// </summary>
-		private async void ExportAllPersons()
+		private async void ExportPersonsByCurrency( DateTime dt )
 		{
-			Dictionary<int, BASE_ROW> base_rows = new PERSON_SELECT.AllPersons().Execute;
+			if ( new PERSON_COUNT.CountAfterCurrencyDate( dt ).Execute == 0 )
+			{
+				_Messenger.Message = $"There are no Persons updated after {new DATE_TIME( dt ).As_d_MMM_yyyy}.";
+				return;
+			}
 
-			int person_count = base_rows.Count;
-			_Messenger.Message = $"Working on 0 of {person_count} Persons ...";
+			Dictionary<int, BASE_ROW> base_rows = new PERSON_SELECT.AllPersons().Execute;
+			_Messenger.Message = $"Working on 0 of {base_rows.Count} Persons ...";
 
 			var progress = new Progress<int>
 				(
 					count =>
 					{
-						_Messenger.Message = $"Working on {count} of {person_count} Persons ...";
+						_Messenger.Message = $"Working on {count} of {base_rows.Count} Persons ...";
 					}
 				);
 
@@ -1159,46 +1129,34 @@ namespace CONTACTS.INTERFACE.FORMS
 
 			_Messenger.Done();
 		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_ExportRecentPerson_1_Click( object sender, EventArgs e )
+		/*/___________________________________________________________________________________________________________________________________________________
+		/// <summary>
+		/// Processes all Persons with currency date >= dt_date_picker.Value.
+		/// </summary>
+		private void ExportPersonsByCurrencyx( DateTime dt )
 		{
-			ExportRecentPersons( DATE_TIME.ExportCurrencyDate_1 );
+			if ( new PERSON_COUNT.CountAfterCurrencyDate( dt ).Execute == 0 )
+			{
+				_Messenger.Message = $"There are no Persons updated after {new DATE_TIME( dt ).As_d_MMM_yyyy}.";
+				return;
+			}
+
+			int count = 0;
+			Dictionary<int, BASE_ROW> base_rows = new PERSON_SELECT.SelectAfterCurrencyDate( dt ).Execute;
+			foreach ( BASE_ROW base_row in base_rows.Values )
+			{
+				PERSON_ROW person_row = ( PERSON_ROW )base_row;
+				if ( person_row.Export.Value == false )
+				{
+					_Messenger.Message = $"Person: {person_row.PkPerson.Value} is not exportable.";
+					break;
+				}
+				count++;
+				person_row.ExportPerson();
+			}
+			_Messenger.Message = $"{count} Persons, updated after {new DATE_TIME( dt ).AsDisplayedDate}, have been exported.";
 		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_ExportRecentPerson_7_Click( object sender, EventArgs e )
-		{
-			ExportRecentPersons( DATE_TIME.ExportCurrencyDate_7 );
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_ExportRecentPerson_30_Click( object sender, EventArgs e )
-		{
-			ExportRecentPersons( DATE_TIME.ExportCurrencyDate_30 );
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_ExportAllPersons_Click( object sender, EventArgs e )
-		{
-			ExportAllPersons();
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_FirstPerson_Click( object sender, EventArgs e )
-		{
-			Person = all_Persons.FirstPerson;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_NextPerson_Click( object sender, EventArgs e )
-		{
-			Person = all_Persons.NextPerson;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_PreviousPerson_Click( object sender, EventArgs e )
-		{
-			Person = all_Persons.PreviousPerson;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_LastPerson_Click( object sender, EventArgs e )
-		{
-			Person = all_Persons.LastPerson;
-		}
+		*/
 		#endregion
 	}
 }

@@ -56,6 +56,7 @@ namespace CONTACTS.GLOBAL.DATABASE.COLUMN
 		public static DateTime ExportCurrencyDate_1		{ get { return DateTime.Now.AddDays( -1 ); } }
 		public static DateTime ExportCurrencyDate_7		{ get { return DateTime.Now.AddDays( -7 ); } }
 		public static DateTime ExportCurrencyDate_30	{ get { return DateTime.Now.AddDays( -30 ); } }
+		public static DateTime ExportCurrencyDate_All	{ get { return new DateTime( 202,12,31 ); } }		//Precedes all currency dates.
 		#endregion
 
 
