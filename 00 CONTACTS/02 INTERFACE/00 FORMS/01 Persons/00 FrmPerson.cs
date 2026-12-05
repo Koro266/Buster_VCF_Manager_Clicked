@@ -1,24 +1,23 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
-using DATE_TIME		= CONTACTS.GLOBAL.DATABASE.COLUMN.Date_Time;
-using EVENT_STATE	= CONTACTS.GLOBAL.TOOLS.EventState;
-using GLOBAL_DB		= CONTACTS.GLOBAL.DATABASE.CONNECTION.DbConnector;
-using GLOBAL_PRESET = CONTACTS.GLOBAL.VALUES.CONSTANT.Preset;
-using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
-using LIKE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.LikeRow;
-using MESSENGER		= CONTACTS.GLOBAL.TOOLS.Messenger;
-using TXT_GATHER	= CONTACTS.GLOBAL.TOOLS.TextAccumulator;
-//CONNECTIONS
-using CONNECT_ADDRESS	= CONTACTS.INTERFACE.CONNECTORS.Person_X_Address;
-//FORMS
-using FIND_PERSON	= CONTACTS.INTERFACE.DIALOGS.DlgFindPerson;
+using DATE_TIME			= CONTACTS.GLOBAL.DATABASE.COLUMN.Date_Time;
+using EVENT_STATE		= CONTACTS.GLOBAL.TOOLS.EventState;
+using GLOBAL_DB			= CONTACTS.GLOBAL.DATABASE.CONNECTION.DbConnector;
+using GLOBAL_PRESET		= CONTACTS.GLOBAL.VALUES.CONSTANT.Preset;
+using BASE_ROW			= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
+using LIKE_ROW			= CONTACTS.GLOBAL.DATABASE.ROW.LikeRow;
+using MESSENGER			= CONTACTS.GLOBAL.TOOLS.Messenger;
+using TXT_GATHER		= CONTACTS.GLOBAL.TOOLS.TextAccumulator;
 //LOCAL	
-using LIKE			= CONTACTS.LOCAL.PRIMARY.PERSON.Database.Like;
-using PERSON		= CONTACTS.LOCAL.PRIMARY.PERSON.Row;
-using PERSON_ROW	= CONTACTS.LOCAL.PRIMARY.PERSON.Row;
-using PERSONS		= CONTACTS.LOCAL.PRIMARY.PERSON.Table;
-using PERSON_SELECT = CONTACTS.LOCAL.PRIMARY.PERSON.Database.Select;
-using PERSON_COUNT	= CONTACTS.LOCAL.PRIMARY.PERSON.Database.Count;
+using LIKE				= CONTACTS.LOCAL.PRIMARY.PERSON.Database.Like;
+using PERSON			= CONTACTS.LOCAL.PRIMARY.PERSON.Row;
+using PERSON_ROW		= CONTACTS.LOCAL.PRIMARY.PERSON.Row;
+using PERSONS			= CONTACTS.LOCAL.PRIMARY.PERSON.Table;
+using PERSON_SELECT		= CONTACTS.LOCAL.PRIMARY.PERSON.Database.Select;
+using PERSON_COUNT		= CONTACTS.LOCAL.PRIMARY.PERSON.Database.Count;
+//INTERFACE
+using CONNECT_ADDRESS	= CONTACTS.INTERFACE.CONNECTORS.Person_X_Address;
+using FIND_PERSON		= CONTACTS.INTERFACE.DIALOGS.DlgFindPerson;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.FORMS
@@ -29,7 +28,6 @@ namespace CONTACTS.INTERFACE.FORMS
 		#region 00 TODO / DECLARE / CONSTRUCT
 
 		#region TODO LIST
-		//TODO: Fix the record indexing and look again at the interaction with the database. (?)
 		#endregion
 
 
@@ -974,6 +972,26 @@ namespace CONTACTS.INTERFACE.FORMS
 
 
 		#region NAVIGATION
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_FirstPerson_Click( object sender, EventArgs e )
+		{
+			Person = all_Persons.FirstPerson;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_NextPerson_Click( object sender, EventArgs e )
+		{
+			Person = all_Persons.NextPerson;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_PreviousPerson_Click( object sender, EventArgs e )
+		{
+			Person = all_Persons.PreviousPerson;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_LastPerson_Click( object sender, EventArgs e )
+		{
+			Person = all_Persons.LastPerson;
+		}
 		#endregion
 
 
@@ -1003,32 +1021,6 @@ namespace CONTACTS.INTERFACE.FORMS
 		private void mnu_FindPerson_Click( object sender, EventArgs e )
 		{
 			FindPerson();
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_ExportCurrentPerson_Click( object sender, EventArgs e )
-		{
-			Person.ExportPerson();
-			_Messenger.PersonExported( Person.SortableName.Value );
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_FirstPerson_Click( object sender, EventArgs e )
-		{
-			Person = all_Persons.FirstPerson;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_NextPerson_Click( object sender, EventArgs e )
-		{
-			Person = all_Persons.NextPerson;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_PreviousPerson_Click( object sender, EventArgs e )
-		{
-			Person = all_Persons.PreviousPerson;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_LastPerson_Click( object sender, EventArgs e )
-		{
-			Person = all_Persons.LastPerson;
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void mnu_Person_X_Addresses_Click( object sender, EventArgs e )
@@ -1061,10 +1053,15 @@ namespace CONTACTS.INTERFACE.FORMS
 		{
 
 		}
-		#endregion
 
 
 		#region EXPORT PERSONS
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_ExportCurrentPerson_Click( object sender, EventArgs e )
+		{
+			Person.ExportPerson();
+			_Messenger.PersonExported( Person.SortableName.Value );
+		}
 		//___________________________________________________________________________________________________________________________________________
 		private void mnu_ExportRecentPerson_1_Click( object sender, EventArgs e )
 		{
@@ -1097,9 +1094,7 @@ namespace CONTACTS.INTERFACE.FORMS
 				return;
 			}
 
-			Dictionary<int, BASE_ROW> base_rows = new PERSON_SELECT.AllPersons().Execute;
-			_Messenger.Message = $"Working on 0 of {base_rows.Count} Persons ...";
-
+			Dictionary<int, BASE_ROW> base_rows = new PERSON_SELECT.SelectAfterCurrencyDate( dt ).Execute;
 			var progress = new Progress<int>
 				(
 					count =>
@@ -1129,34 +1124,8 @@ namespace CONTACTS.INTERFACE.FORMS
 
 			_Messenger.Done();
 		}
-		/*/___________________________________________________________________________________________________________________________________________________
-		/// <summary>
-		/// Processes all Persons with currency date >= dt_date_picker.Value.
-		/// </summary>
-		private void ExportPersonsByCurrencyx( DateTime dt )
-		{
-			if ( new PERSON_COUNT.CountAfterCurrencyDate( dt ).Execute == 0 )
-			{
-				_Messenger.Message = $"There are no Persons updated after {new DATE_TIME( dt ).As_d_MMM_yyyy}.";
-				return;
-			}
+		#endregion
 
-			int count = 0;
-			Dictionary<int, BASE_ROW> base_rows = new PERSON_SELECT.SelectAfterCurrencyDate( dt ).Execute;
-			foreach ( BASE_ROW base_row in base_rows.Values )
-			{
-				PERSON_ROW person_row = ( PERSON_ROW )base_row;
-				if ( person_row.Export.Value == false )
-				{
-					_Messenger.Message = $"Person: {person_row.PkPerson.Value} is not exportable.";
-					break;
-				}
-				count++;
-				person_row.ExportPerson();
-			}
-			_Messenger.Message = $"{count} Persons, updated after {new DATE_TIME( dt ).AsDisplayedDate}, have been exported.";
-		}
-		*/
 		#endregion
 	}
 }

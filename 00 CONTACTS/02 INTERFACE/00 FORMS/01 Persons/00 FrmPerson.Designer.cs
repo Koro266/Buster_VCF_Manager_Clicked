@@ -506,7 +506,7 @@
 			// 
 			btn_Close.Font = new Font( "Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point );
 			btn_Close.ForeColor = Color.Maroon;
-			btn_Close.Location = new Point( 737, 645 );
+			btn_Close.Location = new Point( 737, 644 );
 			btn_Close.Name = "btn_Close";
 			btn_Close.Size = new Size( 133, 30 );
 			btn_Close.TabIndex = 7;
@@ -576,11 +576,12 @@
 			// tbx_Messages
 			// 
 			tbx_Messages.BackColor = Color.FromArgb(     255,     255,     192 );
-			tbx_Messages.Font = new Font( "Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point );
+			tbx_Messages.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			tbx_Messages.ForeColor = Color.ForestGreen;
 			tbx_Messages.Location = new Point( 142, 646 );
 			tbx_Messages.Name = "tbx_Messages";
-			tbx_Messages.Size = new Size( 589, 29 );
+			tbx_Messages.PlaceholderText = "--";
+			tbx_Messages.Size = new Size( 589, 25 );
 			tbx_Messages.TabIndex = 141;
 			tbx_Messages.TabStop = false;
 			// 
@@ -908,21 +909,21 @@
 			// mnu_NewPerson
 			// 
 			mnu_NewPerson.Name = "mnu_NewPerson";
-			mnu_NewPerson.Size = new Size( 180, 22 );
+			mnu_NewPerson.Size = new Size( 160, 22 );
 			mnu_NewPerson.Text = "New Person";
 			mnu_NewPerson.Click +=  mnu_NewPerson_Click ;
 			// 
 			// mnu_InsertPerson
 			// 
 			mnu_InsertPerson.Name = "mnu_InsertPerson";
-			mnu_InsertPerson.Size = new Size( 180, 22 );
+			mnu_InsertPerson.Size = new Size( 160, 22 );
 			mnu_InsertPerson.Text = "INSERT Person";
 			mnu_InsertPerson.Click +=  mnu_InsertPerson_Click ;
 			// 
 			// mnu_UpdatePerson
 			// 
 			mnu_UpdatePerson.Name = "mnu_UpdatePerson";
-			mnu_UpdatePerson.Size = new Size( 180, 22 );
+			mnu_UpdatePerson.Size = new Size( 160, 22 );
 			mnu_UpdatePerson.Text = "UPDATE Person";
 			mnu_UpdatePerson.Click +=  mnu_UpdatePerson_Click ;
 			// 
@@ -1013,7 +1014,7 @@
 			// mnu_Person_X_Addresses
 			// 
 			mnu_Person_X_Addresses.Name = "mnu_Person_X_Addresses";
-			mnu_Person_X_Addresses.Size = new Size( 180, 22 );
+			mnu_Person_X_Addresses.Size = new Size( 120, 22 );
 			mnu_Person_X_Addresses.Text = "Address";
 			mnu_Person_X_Addresses.Click +=  mnu_Person_X_Addresses_Click ;
 			// 
@@ -1021,7 +1022,7 @@
 			// 
 			mnu_Person_X_Devices.Enabled = false;
 			mnu_Person_X_Devices.Name = "mnu_Person_X_Devices";
-			mnu_Person_X_Devices.Size = new Size( 180, 22 );
+			mnu_Person_X_Devices.Size = new Size( 120, 22 );
 			mnu_Person_X_Devices.Text = "Device";
 			mnu_Person_X_Devices.Click +=  mnu_Person_X_Devices_Click ;
 			// 
@@ -1029,7 +1030,7 @@
 			// 
 			mnu_Person_X_Eddresses.Enabled = false;
 			mnu_Person_X_Eddresses.Name = "mnu_Person_X_Eddresses";
-			mnu_Person_X_Eddresses.Size = new Size( 180, 22 );
+			mnu_Person_X_Eddresses.Size = new Size( 120, 22 );
 			mnu_Person_X_Eddresses.Text = "Eddress";
 			mnu_Person_X_Eddresses.Click +=  mnu_Person_X_Eddresses_Click ;
 			// 
@@ -1037,7 +1038,7 @@
 			// 
 			mnu_Person_X_Tags.Enabled = false;
 			mnu_Person_X_Tags.Name = "mnu_Person_X_Tags";
-			mnu_Person_X_Tags.Size = new Size( 180, 22 );
+			mnu_Person_X_Tags.Size = new Size( 120, 22 );
 			mnu_Person_X_Tags.Text = "Tag";
 			mnu_Person_X_Tags.Click +=  mnu_Person_X_Tags_Click ;
 			// 
@@ -1045,7 +1046,7 @@
 			// 
 			mnu_Person_X_Websites.Enabled = false;
 			mnu_Person_X_Websites.Name = "mnu_Person_X_Websites";
-			mnu_Person_X_Websites.Size = new Size( 180, 22 );
+			mnu_Person_X_Websites.Size = new Size( 120, 22 );
 			mnu_Person_X_Websites.Text = "Website";
 			mnu_Person_X_Websites.Click +=  mnu_Person_X_Websites_Click ;
 			// 
@@ -1053,7 +1054,7 @@
 			// 
 			mnu_Person_X_Notes.Enabled = false;
 			mnu_Person_X_Notes.Name = "mnu_Person_X_Notes";
-			mnu_Person_X_Notes.Size = new Size( 180, 22 );
+			mnu_Person_X_Notes.Size = new Size( 120, 22 );
 			mnu_Person_X_Notes.Text = "Notes";
 			mnu_Person_X_Notes.Click +=  mnu_Person_X_Notes_Click ;
 			// 
