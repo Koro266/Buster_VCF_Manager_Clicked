@@ -1,8 +1,9 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
-using DB_CONNECTION		= CONTACTS.GLOBAL.DATABASE.CONNECTION.DbConnection;
+using COUNT			= CONTACTS.GLOBAL.DATABASE.READ.Count;
 //LOCAL
-using PERSON_X_ADDRESS	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Row;
+using FK_PERSON		= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Column.FK_Person;
+using FK_ADDRESS	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Column.FK_Address;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS
@@ -10,55 +11,42 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS
 	//___________________________________________________________________________________________________________________________________________
 	public partial class Database
 	{
-		//_______________________________________________________________________________________________________________________________________
-		public class Delete
+		//___________________________________________________________________________________________________________________________________________
+		public partial class Count
 		{
 			//___________________________________________________________________________________________________________________________________
 			/// <summary>
-			/// DELETEs the Person_X_Address row defined by fk_Person & fk_Address. Returns TRUE iff DELETE succeeds.
+			/// Returns true if TDF_Persons_X_Addresses contains a row connecting a defined person to a defined address.
 			/// </summary>
-			public class Persons_X_Address : DB_CONNECTION
+			public class IsConnected : COUNT
 			{
 				private const string sql_text =
 				@"
-					DELETE
-						TDF_Persons_X_Addresses.fk_Person,
-						TDF_Persons_X_Addresses.fk_Address
+					SELECT
+						*
 					FROM
 						TDF_Persons_X_Addresses
 					WHERE
 					(
 						((TDF_Persons_X_Addresses.fk_Person) = @fk_person)
-						AND ((TDF_Persons_X_Addresses.fk_Address) = @fk_address)
+						AND 
+						((TDF_Persons_X_Addresses.fk_Address) = @fk_address)
 					);
 				";
+
 				//_______________________________________________________________________________________________________________________________
-				public Persons_X_Address( PERSON_X_ADDRESS person_x_address ) : base( sql_text )
+				public IsConnected( int fk_person, int fk_address ) : base( sql_text )
 				{
-					base.DbCommand.Parameters.Add( person_x_address.FkPerson.DbParameter );
-					base.DbCommand.Parameters.Add( person_x_address.FkAddress.DbParameter );
+					base.DbCommand.Parameters.Add( new FK_PERSON( fk_person ).DbParameter );
+					base.DbCommand.Parameters.Add( new FK_ADDRESS( fk_address ).DbParameter );
 				}
 				//_______________________________________________________________________________________________________________________________
 				/// <summary>
-				/// Returns true iff DELETE succeeds.
+				/// Returns TRUE if TDF_Persons_X_Addresses contains a row with fk_Person == fk_person AND fk_Address == fk_address.
 				/// </summary>
-				public bool Execute
+				public bool Execute 
 				{
-					get
-					{
-						try
-						{
-							base.Connection.Open();
-							base.DbCommand.ExecuteNonQuery();
-							base.Connection.Close();
-							return true;
-						}
-						catch ( Exception e )
-						{
-							Connection.Close();
-							return false;
-						}
-					}
+					get { return base.RowCount > 0; } 
 				}
 			}
 		}

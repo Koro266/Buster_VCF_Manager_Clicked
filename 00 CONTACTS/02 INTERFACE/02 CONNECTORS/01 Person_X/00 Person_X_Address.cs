@@ -10,11 +10,11 @@ using XADDRESS_ROW		= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Row;
 using XADDRESS_INSERT	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Insert.Persons_X_Address;
 //LOCAL:ADDRESS
 using SELECT_ADDRESS	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Database.Select;
+using IS_CONNECTED		= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Count.IsConnected;
 using ADDRESS_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
 using LISTBOX_ADDRESS	= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.VERTICAL.LISTBOX.ListBoxAddress;
-//INTERFACE:
+//INTERFACE
 using FIND_ADDRESS		= CONTACTS.INTERFACE.DIALOGS.DlgFindAddress;
-using FIND_PERSON		= CONTACTS.INTERFACE.DIALOGS.DlgFindPerson;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONNECTORS
@@ -28,10 +28,9 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 
 		private PERSON_ROW _PersonRow = new SELECT_PERSON.DefaultPerson().Execute;
 		private ADDRESS_ROW _AddressRow = new SELECT_ADDRESS.DefaultAddress().Execute;
-		private XADDRESS_ROW _PersonXAddressRow;
 
-		private string _MsgConnectionSuccess	= "Connect Person to Address successful.";
-		private string _MsgConnectionFailed		= "Connect Person to Address failed.";
+		private string _MsgConnectionSuccess = "Connect Person to Address successful.";
+		private string _MsgConnectionFailed = "Connect Person to Address failed.";
 		#endregion
 
 
@@ -84,6 +83,11 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			}
 		}
 		//___________________________________________________________________________________________________________________________________________
+		private int PkPerson
+		{
+			get { return Person.PkPerson.Value; }
+		}
+		//___________________________________________________________________________________________________________________________________________
 		private string PkPersonAsText
 		{
 			get { return Person.PkPerson.AsString; }
@@ -99,6 +103,11 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			}
 		}
 		//___________________________________________________________________________________________________________________________________________
+		private int PkAddress
+		{
+			get { return Address.PkAddress.Value; }
+		}
+		//___________________________________________________________________________________________________________________________________________
 		private string PkAddressAsText
 		{
 			get { return Address.PkAddress.AsString; }
@@ -107,19 +116,6 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		private string Message
 		{
 			set { _Messenger.Message = value; }
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void FindPerson()
-		{
-			FIND_PERSON dlg_find_person = new FIND_PERSON();
-
-			dlg_find_person.ShowDialog();
-			if ( dlg_find_person.DialogResult == DialogResult.OK )
-			{
-				Person = dlg_find_person.SelectedPerson;
-				tbx_PkPerson.Text = PkPersonAsText;
-				return;
-			}
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void FindAddress()
@@ -147,32 +143,35 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		//___________________________________________________________________________________________________________________________________________________
 		private void DisplayListBoxAddress()
 		{
+			tbx_PkAddress.Text = PkAddressAsText;
 			LISTBOX_ADDRESS listbox_address = new LISTBOX_ADDRESS( Address, lbx_Address );
 			listbox_address.InsertLineValues();
 		}
 		#endregion
 
 
-		#region BUTTON CLICKS
+		#region BUTTON/MENU CLICKS
 		//___________________________________________________________________________________________________________________________________________________
 		private void btn_Close_Click( object sender, EventArgs e )
 		{
 			this.Close();
 		}
 		//___________________________________________________________________________________________________________________________________________________
-		private void btn_FindPerson_Click( object sender, EventArgs e )
-		{
-			FindPerson();
-		}
-		//___________________________________________________________________________________________________________________________________________________
-		private void btn_FindAddress_Click( object sender, EventArgs e )
+		private void mnu_FindAddress_Click( object sender, EventArgs e )
 		{
 			FindAddress();
 		}
 		//___________________________________________________________________________________________________________________________________________________
-		private void btn_Connect_Click( object sender, EventArgs e )
+		private void mnu_ConnectPersonXAddress_Click( object sender, EventArgs e )
 		{
-			if ( new XADDRESS_INSERT( _PersonRow, _AddressRow ).Execute )
+			if ( new IS_CONNECTED( PkPerson, PkAddress ).Execute )
+			{
+				Message = "Address already connected ... .";
+				return;
+			}
+
+
+			if ( new XADDRESS_INSERT( PkPerson, PkAddress ).Execute )
 			{
 				Message = _MsgConnectionSuccess;
 			}
@@ -181,6 +180,11 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 				Message = _MsgConnectionFailed;
 
 			}
+		}
+		//___________________________________________________________________________________________________________________________________________________
+		private void mnu_DisconnectPersonXAddress_Click( object sender, EventArgs e )
+		{
+
 		}
 		#endregion
 	}

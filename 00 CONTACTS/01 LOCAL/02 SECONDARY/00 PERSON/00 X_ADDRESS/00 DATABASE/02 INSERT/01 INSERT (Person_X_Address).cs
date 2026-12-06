@@ -1,10 +1,11 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
+using CONTACTS.INTERFACE.CONNECTORS;
+using ADDRESS_ROW			= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
 using DB_CONNECTION		= CONTACTS.GLOBAL.DATABASE.CONNECTION.DbConnection;
 //LOCAL
 using PERSON_ROW			= CONTACTS.LOCAL.PRIMARY.PERSON.Row;
 using PERSON_X_ADDRESS	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Row;
-using ADDRESS_ROW			= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS
@@ -36,10 +37,10 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS
 						);	
 				";
 				//_______________________________________________________________________________________________________________________________
-				public Persons_X_Address( PERSON_ROW person_row, ADDRESS_ROW address_row ) : base( sql_text )
+				public Persons_X_Address( int pk_person, int pk_address ) : base( sql_text )
 				{
-					base.DbCommand.Parameters.Add( person_row.PkPerson.DbParameter );
-					base.DbCommand.Parameters.Add( address_row.PkAddress.DbParameter );
+					base.DbCommand.Parameters.Add( new Column.FK_Person( pk_person ).DbParameter );
+					base.DbCommand.Parameters.Add( new Column.FK_Address( pk_address ).DbParameter );
 				}
 				//_______________________________________________________________________________________________________________________________
 				/// <summary>
