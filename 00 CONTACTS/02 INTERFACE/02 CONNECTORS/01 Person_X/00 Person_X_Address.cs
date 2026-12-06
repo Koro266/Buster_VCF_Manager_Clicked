@@ -8,13 +8,13 @@ using SELECT_PERSON		= CONTACTS.LOCAL.PRIMARY.PERSON.Database.Select;
 //LOCAL:PERSON_X_ADDRESS
 using XADDRESS_ROW		= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Row;
 using XADDRESS_INSERT	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Insert.Persons_X_Address;
-//LOCAL:ADDRESS
-using SELECT_ADDRESS	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Database.Select;
 using IS_CONNECTED		= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Count.IsConnected;
+//LOCAL:ADDRESS
 using ADDRESS_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
-using LISTBOX_ADDRESS	= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.VERTICAL.LISTBOX.ListBoxAddress;
+using SELECT_ADDRESS	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Database.Select;
 //INTERFACE
 using FIND_ADDRESS		= CONTACTS.INTERFACE.DIALOGS.DlgFindAddress;
+using CTRL_ADDRESS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX.ListBoxAddress;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONNECTORS
@@ -28,6 +28,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 
 		private PERSON_ROW _PersonRow = new SELECT_PERSON.DefaultPerson().Execute;
 		private ADDRESS_ROW _AddressRow = new SELECT_ADDRESS.DefaultAddress().Execute;
+		private CTRL_ADDRESS _AddressControl;
 
 		private string _MsgConnectionSuccess = "Connect Person to Address successful.";
 		private string _MsgConnectionFailed = "Connect Person to Address failed.";
@@ -48,25 +49,13 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			Person = person_row;
 			InitialiseForm();
 		}
-		//___________________________________________________________________________________________________________________________________________________
-		public Person_X_Address( ADDRESS_ROW address_row )
+		////___________________________________________________________________________________________________________________________________________________
+		public Person_X_Address( PERSON_ROW person_row, ADDRESS_ROW address_row )
 		{
 			InitializeComponent();
+			Person = person_row;
 			Address = address_row;
 			InitialiseForm();
-		}
-		#endregion
-
-
-		#region INITIALISATION
-		//___________________________________________________________________________________________________________________________________________
-		private void InitialiseForm()
-		{
-			this.Text = db_Connector.PartiallyQualifiedFileName;
-			_Messenger = new MESSENGER( this.tbx_Messages );
-
-			DisplayPerson();
-			DisplayListBoxAddress();
 		}
 		#endregion
 
@@ -141,11 +130,10 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			tbx_PersonName.Text = Person.NaturalName.AsIs;
 		}
 		//___________________________________________________________________________________________________________________________________________________
-		private void DisplayListBoxAddress()
+		private void DisplayAddress()
 		{
 			tbx_PkAddress.Text = PkAddressAsText;
-			LISTBOX_ADDRESS listbox_address = new LISTBOX_ADDRESS( Address, lbx_Address );
-			listbox_address.InsertLineValues();
+			//listbox_address.InsertLineValues();
 		}
 		#endregion
 
@@ -185,6 +173,20 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		private void mnu_DisconnectPersonXAddress_Click( object sender, EventArgs e )
 		{
 
+		}
+		#endregion
+
+
+		#region INITIALISATION
+		//___________________________________________________________________________________________________________________________________________
+		private void InitialiseForm()
+		{
+			this.Text = db_Connector.PartiallyQualifiedFileName;
+			_Messenger = new MESSENGER( this.tbx_Messages );
+			_AddressControl = new CTRL_ADDRESS( this.lbx_Address );
+
+			DisplayPerson();
+			_AddressControl.DisplayAddress();
 		}
 		#endregion
 	}

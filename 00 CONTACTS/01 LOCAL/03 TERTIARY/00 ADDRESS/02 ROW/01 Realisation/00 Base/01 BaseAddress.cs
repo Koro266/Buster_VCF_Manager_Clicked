@@ -19,10 +19,10 @@ namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER
 		{
 		}
 		//___________________________________________________________________________________________________________________________________________
-		virtual public string[] RealiseRule()
-		{
-			return new string[] { };
-		}
+		//virtual public string[] RealiseRule()
+		//{
+		//	return new string[] { };
+		//}
 		//___________________________________________________________________________________________________________________________________________
 		virtual public string[] RealiseRule( string address_rule )
 		{
