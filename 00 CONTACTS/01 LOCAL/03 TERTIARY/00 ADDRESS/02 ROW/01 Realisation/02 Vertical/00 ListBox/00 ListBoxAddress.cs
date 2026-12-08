@@ -34,12 +34,9 @@ namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.VERTICAL.LISTBOX
 		private IDX08_PK_NATION _PkNation;
 
 		//___________________________________________________________________________________________________________________________________________
-		public ListBoxAddress( ListBox list_box, int pk_person ) : base()
+		public ListBoxAddress( ListBox list_box ) : base()
 		{
-			ListBoxControl = list_box;
-			Dictionary<int, BASE_ROW> base_rows = new XADDRESS_SELECT.ByPkPerson( pk_person ).Execute;
-			XADDRESS_ROW xaddress_row = ( XADDRESS_ROW )base_rows[ 0 ];
-
+			_ListBox = list_box;
 
 			_Street = new IDX01_STREET( address_row );
 			_City = new IDX02_CITY( address_row );
@@ -50,6 +47,20 @@ namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.VERTICAL.LISTBOX
 			_PkAddress = new IDX07_PK_ADDRESS( address_row );
 			_PkNation = new IDX08_PK_NATION( address_row );
 		}
+		//___________________________________________________________________________________________________________________________________
+		/// <summary>
+		/// Sets PK_Person which isolates x_address rows with which the control handles.
+		/// </summary>
+		public int PkPerson
+		{
+			//get { return _ListBox; }
+			set 
+			{
+				Dictionary<int, BASE_ROW> base_rows = new XADDRESS_SELECT.ByPkPerson( value ).Execute;
+				XADDRESS_ROW xaddress_row = ( XADDRESS_ROW )base_rows[0];
+			}
+		}
+
 		////___________________________________________________________________________________________________________________________________________
 		//public ListBoxAddress(  ListBox list_box, Dictionary<int, BASE_ROW> address_rows ) : base( address_row )
 		//{
@@ -76,15 +87,6 @@ namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.VERTICAL.LISTBOX
 			_Country.InsertLineValue( ListBoxControl );
 			_PkAddress.InsertLineValue( ListBoxControl );
 			_PkNation.InsertLineValue( ListBoxControl );
-		}
-		//___________________________________________________________________________________________________________________________________
-		/// <summary>
-		/// Gets/sets ListBox control object.
-		/// </summary>
-		private ListBox ListBoxControl
-		{
-			get { return _ListBox; }
-			set { _ListBox = value; }
 		}
 	}
 }

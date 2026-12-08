@@ -15,9 +15,9 @@ using XADDRESS_ROW		= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Row;
 using XADDRESS_SELECT	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Select;
 //LOCAL:ADDRESS
 using ADDRESS_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
+using LBX_ADDRESS		= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.VERTICAL.LISTBOX.ListBoxAddress;
 //INTERFACE
 using FIND_ADDRESS		= CONTACTS.INTERFACE.DIALOGS.DlgFindAddress;
-using LBX_ADDRESS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX.ListBoxAddress;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONNECTORS
@@ -30,7 +30,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		private static MESSENGER _Messenger;
 
 		private ADDRESS_ROW _AddressRow = new SELECT_ADDRESS.DefaultAddress().Execute;
-		private LBX_ADDRESS _AddressControl;
+		private LBX_ADDRESS _LbxAddress;
 
 		private string _MsgConnectionSuccess = "Connect Person to Address successful.";
 		private string _MsgConnectionFailed = "Connect Person to Address failed.";
@@ -44,6 +44,8 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			//This constructor is not used in a 'production' context.
 			InitializeComponent();
 			Person = new PERSON_SELECT.DefaultPerson().Execute;
+			_LbxAddress = new LBX_ADDRESS( lbx_Address );
+
 			InitialiseForm();
 		}
 		//___________________________________________________________________________________________________________________________________________________
@@ -208,7 +210,6 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		{
 			this.Text = db_Connector.PartiallyQualifiedFileName;
 			_Messenger = new MESSENGER( this.tbx_Messages );
-			_AddressControl = new LBX_ADDRESS( this.lbx_Address );
 
 			DisplayPerson();
 		}
