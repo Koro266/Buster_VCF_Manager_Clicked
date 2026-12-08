@@ -38,14 +38,14 @@ namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.VERTICAL.LISTBOX
 		{
 			_ListBox = list_box;
 
-			_Street = new IDX01_STREET( address_row );
-			_City = new IDX02_CITY( address_row );
-			_Metro = new IDX03_METRO( address_row );
-			_Postal = new IDX04_POSTAL( address_row );
-			_Extensions = new IDX05_EXTENSIONS( address_row );
-			_Country = new IDX06_COUNTRY( address_row );
-			_PkAddress = new IDX07_PK_ADDRESS( address_row );
-			_PkNation = new IDX08_PK_NATION( address_row );
+			//_Street = new IDX01_STREET( address_row );
+			//_City = new IDX02_CITY( address_row );
+			//_Metro = new IDX03_METRO( address_row );
+			//_Postal = new IDX04_POSTAL( address_row );
+			//_Extensions = new IDX05_EXTENSIONS( address_row );
+			//_Country = new IDX06_COUNTRY( address_row );
+			//_PkAddress = new IDX07_PK_ADDRESS( address_row );
+			//_PkNation = new IDX08_PK_NATION( address_row );
 		}
 		//___________________________________________________________________________________________________________________________________
 		/// <summary>
@@ -78,15 +78,15 @@ namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.VERTICAL.LISTBOX
 		//___________________________________________________________________________________________________________________________________________
 		public void InsertLineValues()
 		{
-			ListBoxControl.Items.Clear();
-			_Street.InsertLineValue( ListBoxControl );
-			_City.InsertLineValue( ListBoxControl );
-			_Metro.InsertLineValue( ListBoxControl );
-			_Postal.InsertLineValue( ListBoxControl );
-			_Extensions.InsertLineValue( ListBoxControl );
-			_Country.InsertLineValue( ListBoxControl );
-			_PkAddress.InsertLineValue( ListBoxControl );
-			_PkNation.InsertLineValue( ListBoxControl );
+			//ListBoxControl.Items.Clear();
+			//_Street.InsertLineValue( ListBoxControl );
+			//_City.InsertLineValue( ListBoxControl );
+			//_Metro.InsertLineValue( ListBoxControl );
+			//_Postal.InsertLineValue( ListBoxControl );
+			//_Extensions.InsertLineValue( ListBoxControl );
+			//_Country.InsertLineValue( ListBoxControl );
+			//_PkAddress.InsertLineValue( ListBoxControl );
+			//_PkNation.InsertLineValue( ListBoxControl );
 		}
 	}
 }

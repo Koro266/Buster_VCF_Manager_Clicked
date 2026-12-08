@@ -29,6 +29,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		private GLOBAL_DB db_Connector = new GLOBAL_DB();
 		private static MESSENGER _Messenger;
 
+		private PERSON_ROW _PersonRow = new PERSON_SELECT.DefaultPerson().Execute;
 		private ADDRESS_ROW _AddressRow = new SELECT_ADDRESS.DefaultAddress().Execute;
 		private LBX_ADDRESS _LbxAddress;
 
@@ -179,7 +180,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		//___________________________________________________________________________________________________________________________________________________
 		private void mnu_ConnectPersonXAddress_Click( object sender, EventArgs e )
 		{
-			if ( new IS_CONNECTED( PkPerson, PkAddress ).Execute )
+			if ( new XADDRESS_COUNT( PkPerson, PkAddress ).Execute )
 			{
 				Message = "Address already connected ... .";
 				return;

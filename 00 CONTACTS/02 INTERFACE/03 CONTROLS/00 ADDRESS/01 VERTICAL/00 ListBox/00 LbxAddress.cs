@@ -39,7 +39,7 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX
 		//___________________________________________________________________________________________________________________________________________
 		public void DisplayAddress( ADDRESS_ROW address_row )
 		{
-			REALISER realiser = new REALISER( _Control, address_row  );
+			//REALISER realiser = new REALISER( _Control, address_row  );
 //			realiser.RealiseAddressRule();
 			ClearAddress();
 			//_Control.Items.Add( address_row. );

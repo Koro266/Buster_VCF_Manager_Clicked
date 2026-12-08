@@ -18,10 +18,10 @@ namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER
 		public BaseAddress() : base()
 		{
 		}
-		////___________________________________________________________________________________________________________________________________________
-		//public BaseAddress( ADDRESS_ROW address_row ) : base( address_row )
-		//{
-		//}
+		//___________________________________________________________________________________________________________________________________________
+		public BaseAddress( ADDRESS_ROW address_row ) : base( address_row )
+		{
+		}
 		//___________________________________________________________________________________________________________________________________________
 		virtual public string[] RealiseRule( string address_rule )
 		{
