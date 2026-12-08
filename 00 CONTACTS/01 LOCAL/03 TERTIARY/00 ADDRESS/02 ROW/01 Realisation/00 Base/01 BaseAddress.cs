@@ -15,13 +15,12 @@ namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER
 		private static string _SplitPattern	= "<:>";
 
 		//___________________________________________________________________________________________________________________________________________
-		public BaseAddress( ADDRESS_ROW address_row ) : base( address_row )
+		public BaseAddress() : base()
 		{
 		}
-		//___________________________________________________________________________________________________________________________________________
-		//virtual public string[] RealiseRule()
+		////___________________________________________________________________________________________________________________________________________
+		//public BaseAddress( ADDRESS_ROW address_row ) : base( address_row )
 		//{
-		//	return new string[] { };
 		//}
 		//___________________________________________________________________________________________________________________________________________
 		virtual public string[] RealiseRule( string address_rule )
@@ -32,7 +31,7 @@ namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER
 			s = base.RealiseAddressRule( address_rule );
 			s = this.RemoveUnusedReconCodes(s);
 
-			ss = Regex.Split( s, this.SplitPattern );
+			ss = Regex.Split( s, SplitPattern );
 			ss = SHORT_TXT.RectifyStrings( ss );
 
 			return ss;

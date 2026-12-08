@@ -42,6 +42,7 @@
 			mnu_ConnectPersonXAddress = new ToolStripMenuItem();
 			mnu_DisconnectPersonXAddress = new ToolStripMenuItem();
 			_Tool_Tips = new ToolTip( components );
+			label1 = new Label();
 			grp_Person.SuspendLayout();
 			grp_Address.SuspendLayout();
 			mnu_Strip.SuspendLayout();
@@ -49,12 +50,13 @@
 			// 
 			// grp_Person
 			// 
+			grp_Person.Controls.Add( label1 );
 			grp_Person.Controls.Add( tbx_PkPerson );
 			grp_Person.Controls.Add( tbx_PersonName );
 			grp_Person.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
-			grp_Person.Location = new Point( 16, 41 );
+			grp_Person.Location = new Point( 16, 27 );
 			grp_Person.Name = "grp_Person";
-			grp_Person.Size = new Size( 356, 67 );
+			grp_Person.Size = new Size( 356, 81 );
 			grp_Person.TabIndex = 0;
 			grp_Person.TabStop = false;
 			grp_Person.Text = "Person";
@@ -135,7 +137,7 @@
 			mnu_Strip.Location = new Point( 0, 0 );
 			mnu_Strip.Name = "mnu_Strip";
 			mnu_Strip.ShowItemToolTips = true;
-			mnu_Strip.Size = new Size( 392, 24 );
+			mnu_Strip.Size = new Size( 385, 24 );
 			mnu_Strip.TabIndex = 143;
 			mnu_Strip.Text = "menuStrip1";
 			// 
@@ -165,6 +167,15 @@
 			mnu_DisconnectPersonXAddress.ToolTipText = "Disconnect displayed Person from displayed Address.";
 			mnu_DisconnectPersonXAddress.Click +=  mnu_DisconnectPersonXAddress_Click ;
 			// 
+			// label1
+			// 
+			label1.AutoSize = true;
+			label1.Location = new Point( 83, 56 );
+			label1.Name = "label1";
+			label1.Size = new Size( 138, 15 );
+			label1.TabIndex = 144;
+			label1.Text = "Attached address count";
+			// 
 			// Person_X_Address
 			// 
 			AcceptButton = btn_Close;
@@ -172,7 +183,7 @@
 			AutoScaleMode = AutoScaleMode.Font;
 			BackColor = Color.FromArgb(     255,     224,     192 );
 			CancelButton = btn_Close;
-			ClientSize = new Size( 392, 421 );
+			ClientSize = new Size( 385, 421 );
 			Controls.Add( tbx_Messages );
 			Controls.Add( btn_Close );
 			Controls.Add( grp_Address );
@@ -206,5 +217,6 @@
 		private ToolStripMenuItem mnu_ConnectPersonXAddress;
 		private ToolStripMenuItem mnu_DisconnectPersonXAddress;
 		private ToolTip _Tool_Tips;
+		private Label label1;
 	}
 }

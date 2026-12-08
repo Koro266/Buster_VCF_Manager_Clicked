@@ -16,7 +16,7 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX
 		private ListBox _Control;
 
 		//___________________________________________________________________________________________________________________________________________
-		public ListBoxAddress( ListBox list_box )
+		public ListBoxAddress( int pk_person, ListBox list_box )
 		{
 			_Control = list_box;
 			ClearAddress();
@@ -39,7 +39,7 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX
 		//___________________________________________________________________________________________________________________________________________
 		public void DisplayAddress( ADDRESS_ROW address_row )
 		{
-			REALISER realiser = new REALISER( address_row, _Control );
+			REALISER realiser = new REALISER( _Control, address_row  );
 //			realiser.RealiseAddressRule();
 			ClearAddress();
 			//_Control.Items.Add( address_row. );

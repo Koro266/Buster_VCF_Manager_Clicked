@@ -1059,8 +1059,8 @@ namespace CONTACTS.INTERFACE.FORMS
 		//___________________________________________________________________________________________________________________________________________
 		private void mnu_Person_Click( object sender, EventArgs e )
 		{
-			CONNECT_PERSON connect_person = new CONNECT_PERSON( Address );
-			connect_person.Show();
+			//CONNECT_PERSON connect_person = new CONNECT_PERSON( Address );
+			//connect_person.Show();
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void mnu_Group_Click( object sender, EventArgs e )

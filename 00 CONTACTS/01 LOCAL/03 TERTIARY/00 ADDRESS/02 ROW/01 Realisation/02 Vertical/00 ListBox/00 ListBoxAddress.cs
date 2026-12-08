@@ -1,4 +1,6 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
+//GLOBAL
+using BASE_ROW			= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 //LOCAL
 using ADDRESS_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
 using IDX01_STREET		= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.VERTICAL.LISTBOX.Index01_Street;
@@ -9,6 +11,11 @@ using IDX05_EXTENSIONS	= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.VERTICAL.LISTB
 using IDX06_COUNTRY		= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.VERTICAL.LISTBOX.Index06_Country;
 using IDX07_PK_ADDRESS	= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.VERTICAL.LISTBOX.Index07_PkAddress;
 using IDX08_PK_NATION	= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.VERTICAL.LISTBOX.Index08_PkNation;
+//LOCAL:PERSON_X_ADDRESS
+using XADDRESS			= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS;
+using XADDRESS_ROW		= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Row;
+using XADDRESS_COUNT	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Count.IsConnected;
+using XADDRESS_SELECT	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Select;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.VERTICAL.LISTBOX
@@ -27,9 +34,12 @@ namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.VERTICAL.LISTBOX
 		private IDX08_PK_NATION _PkNation;
 
 		//___________________________________________________________________________________________________________________________________________
-		public ListBoxAddress( ADDRESS_ROW address_row, ListBox list_box ) : base( address_row )
+		public ListBoxAddress( ListBox list_box, int pk_person ) : base()
 		{
 			ListBoxControl = list_box;
+			Dictionary<int, BASE_ROW> base_rows = new XADDRESS_SELECT.ByPkPerson( pk_person ).Execute;
+			XADDRESS_ROW xaddress_row = ( XADDRESS_ROW )base_rows[ 0 ];
+
 
 			_Street = new IDX01_STREET( address_row );
 			_City = new IDX02_CITY( address_row );
@@ -40,6 +50,20 @@ namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.VERTICAL.LISTBOX
 			_PkAddress = new IDX07_PK_ADDRESS( address_row );
 			_PkNation = new IDX08_PK_NATION( address_row );
 		}
+		////___________________________________________________________________________________________________________________________________________
+		//public ListBoxAddress(  ListBox list_box, Dictionary<int, BASE_ROW> address_rows ) : base( address_row )
+		//{
+		//	ListBoxControl = list_box;
+
+		//	_Street = new IDX01_STREET( address_row );
+		//	_City = new IDX02_CITY( address_row );
+		//	_Metro = new IDX03_METRO( address_row );
+		//	_Postal = new IDX04_POSTAL( address_row );
+		//	_Extensions = new IDX05_EXTENSIONS( address_row );
+		//	_Country = new IDX06_COUNTRY( address_row );
+		//	_PkAddress = new IDX07_PK_ADDRESS( address_row );
+		//	_PkNation = new IDX08_PK_NATION( address_row );
+		//}
 		//___________________________________________________________________________________________________________________________________________
 		public void InsertLineValues()
 		{

@@ -1,20 +1,23 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
-//GLOBAL: 
-using MESSENGER			= CONTACTS.GLOBAL.TOOLS.Messenger;
+//GLOBAL
+using BASE_ROW			= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 using GLOBAL_DB			= CONTACTS.GLOBAL.DATABASE.CONNECTION.DbConnector;
+using MESSENGER			= CONTACTS.GLOBAL.TOOLS.Messenger;
 //LOCAL:PERSON
 using PERSON_ROW		= CONTACTS.LOCAL.PRIMARY.PERSON.Row;
-using SELECT_PERSON		= CONTACTS.LOCAL.PRIMARY.PERSON.Database.Select;
+using PERSON_SELECT		= CONTACTS.LOCAL.PRIMARY.PERSON.Database.Select;
+using SELECT_ADDRESS	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Database.Select;
 //LOCAL:PERSON_X_ADDRESS
-using XADDRESS_ROW		= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Row;
+using XADDRESS			= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS;
+using XADDRESS_COUNT	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Count.IsConnected;
 using XADDRESS_INSERT	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Insert.Persons_X_Address;
-using IS_CONNECTED		= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Count.IsConnected;
+using XADDRESS_ROW		= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Row;
+using XADDRESS_SELECT	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Select;
 //LOCAL:ADDRESS
 using ADDRESS_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
-using SELECT_ADDRESS	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Database.Select;
 //INTERFACE
 using FIND_ADDRESS		= CONTACTS.INTERFACE.DIALOGS.DlgFindAddress;
-using CTRL_ADDRESS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX.ListBoxAddress;
+using LBX_ADDRESS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX.ListBoxAddress;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONNECTORS
@@ -26,9 +29,8 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		private GLOBAL_DB db_Connector = new GLOBAL_DB();
 		private static MESSENGER _Messenger;
 
-		private PERSON_ROW _PersonRow = new SELECT_PERSON.DefaultPerson().Execute;
 		private ADDRESS_ROW _AddressRow = new SELECT_ADDRESS.DefaultAddress().Execute;
-		private CTRL_ADDRESS _AddressControl;
+		private LBX_ADDRESS _AddressControl;
 
 		private string _MsgConnectionSuccess = "Connect Person to Address successful.";
 		private string _MsgConnectionFailed = "Connect Person to Address failed.";
@@ -39,7 +41,9 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		//___________________________________________________________________________________________________________________________________________________
 		public Person_X_Address()
 		{
+			//This constructor is not used in a 'production' context.
 			InitializeComponent();
+			Person = new PERSON_SELECT.DefaultPerson().Execute;
 			InitialiseForm();
 		}
 		//___________________________________________________________________________________________________________________________________________________
@@ -47,14 +51,6 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		{
 			InitializeComponent();
 			Person = person_row;
-			InitialiseForm();
-		}
-		////___________________________________________________________________________________________________________________________________________________
-		public Person_X_Address( PERSON_ROW person_row, ADDRESS_ROW address_row )
-		{
-			InitializeComponent();
-			Person = person_row;
-			Address = address_row;
 			InitialiseForm();
 		}
 		#endregion
@@ -88,9 +84,38 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			set
 			{
 				_AddressRow = value;
-				DisplayListBoxAddress();
+				//DisplayListBoxAddress();
 			}
 		}
+		/*
+		
+		|Person_X_Address form	
+		|receives	A pk_person from the Person form
+		|sends		PK_Person to the control
+
+			|Address Control : base BaseAddress
+			|receives pk_person & lbx control from P_X_A form
+			|retrieves	P_X_Address rows (plural) using pk_person as an fk_person into the _X_ table.
+			|retrieves	ADDRESS_ROW using the fk_address from a p_x_a row
+			|Sends (via SQL) the ADDRESS_ROW to the base class
+
+
+				|BaseAddress : base
+				|receives ADDRESS_ROW from Address control
+				|sends it into TheGiantSwitch
+
+					| TheGiantSwitch 
+					receives ADDRESS_ROW from BaseAddress
+					converts it into actual address data but mixed with reconstruction coeds that were not replaced	
+
+				|retrieves a raw, unstructured result string from TheGiantSwitch
+				|Converts it into a string[]
+
+			|retrieves a string[] from BaseAddress, sends it into the control
+
+		|All done. Piece o' piss, mate ... .
+		 
+		*/
 		//___________________________________________________________________________________________________________________________________________
 		private int PkAddress
 		{
@@ -183,10 +208,9 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		{
 			this.Text = db_Connector.PartiallyQualifiedFileName;
 			_Messenger = new MESSENGER( this.tbx_Messages );
-			_AddressControl = new CTRL_ADDRESS( this.lbx_Address );
+			_AddressControl = new LBX_ADDRESS( this.lbx_Address );
 
 			DisplayPerson();
-			_AddressControl.DisplayAddress();
 		}
 		#endregion
 	}

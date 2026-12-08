@@ -17,8 +17,8 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		//___________________________________________________________________________________________________________________________________________
 		private void btn_Person_X_Address_Click( object sender, EventArgs e )
 		{
-			PERSON_X_ADDRESS person_x_address = new PERSON_X_ADDRESS();
-			person_x_address.ShowDialog( this );
+			//PERSON_X_ADDRESS person_x_address = new PERSON_X_ADDRESS();
+			//person_x_address.ShowDialog( this );
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void btn_Person_X_Device_Click( object sender, EventArgs e )

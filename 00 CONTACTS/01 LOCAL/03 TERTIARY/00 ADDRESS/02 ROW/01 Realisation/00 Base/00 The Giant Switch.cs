@@ -17,11 +17,11 @@ namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER
 		public TheGiantSwitch()
 		{
 		}
-		//___________________________________________________________________________________________________________________________________________
-		public TheGiantSwitch( ADDRESS_ROW address_row )
-		{
-			_AddressRow = address_row;
-		}
+		////___________________________________________________________________________________________________________________________________________
+		//public TheGiantSwitch( ADDRESS_ROW address_row )
+		//{
+		//	_AddressRow = address_row;
+		//}
 		//_______________________________________________________________________________________________________________________________________
 		virtual public string RealiseAddressRule( ADDRESS_ROW address_row, string address_rule )
 		{
