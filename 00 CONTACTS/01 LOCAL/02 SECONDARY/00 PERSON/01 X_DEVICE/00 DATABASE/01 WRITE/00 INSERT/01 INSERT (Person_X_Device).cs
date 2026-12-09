@@ -27,14 +27,16 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE
 							fk_Person,
 							fk_Device,
 							st_ListOrder,
-							st_Label
+							st_Label,
+							is_Selected
 						)
 						VALUES
 						(
 							@fk_person,
 							@fk_address,
 							@st_ListOrder,
-							@st_Label
+							@st_Label,
+							@is_selected
 						);	
 				";
 				//_______________________________________________________________________________________________________________________________
@@ -44,6 +46,7 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE
 					base.DbCommand.Parameters.Add( person_x_device.FkDevice.DbParameter );
 					base.DbCommand.Parameters.Add( person_x_device.ListOrder.DbParameter );
 					base.DbCommand.Parameters.Add( person_x_device.Label.DbParameter );
+					base.DbCommand.Parameters.Add( person_x_device.Selected.DbParameter );
 				}
 				//_______________________________________________________________________________________________________________________________
 				/// <summary>
