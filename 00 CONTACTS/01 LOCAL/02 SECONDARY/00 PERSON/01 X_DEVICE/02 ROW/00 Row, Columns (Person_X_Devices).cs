@@ -3,8 +3,8 @@
 using BASE_ROW = CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 //LOCAL
 using CONST		= CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE.Constants;
-using ORDINAL	= CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE.Constants.OrdinalByName;
 using FIELD		= CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE.Column;
+using ORDINAL	= CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE.Constants.OrdinalByName;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE
@@ -22,5 +22,6 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE
 		public FIELD.FK_Device FkDevice						{ get { return ( FIELD.FK_Device )			base.GetField( ORDINAL.FkDevice ); } }
 		public FIELD.ST_ListOrder ListOrder					{ get { return ( FIELD.ST_ListOrder )		base.GetField( ORDINAL.ListOrder ); } }
 		public FIELD.ST_Label Label							{ get { return ( FIELD.ST_Label )			base.GetField( ORDINAL.Label ); } }
+		public FIELD.IS_Selected Selected					{ get { return ( FIELD.IS_Selected )		base.GetField( ORDINAL.Selected ); } }
 	}
 }
