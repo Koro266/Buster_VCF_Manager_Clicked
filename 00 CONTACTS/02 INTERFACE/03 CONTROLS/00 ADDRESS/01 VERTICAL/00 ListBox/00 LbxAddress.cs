@@ -3,12 +3,11 @@
 using SCOPE				= CONTACTS.GLOBAL.VALUES.CONSTANT.Scope;
 using BASE_ROW			= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 using INT_32			= CONTACTS.GLOBAL.DATABASE.COLUMN.Integer_32;
-
 //LOCAL
 using ADDRESS_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
 using BASE_ADDRESS		= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.BaseAddress;
 using ADDRESS_SELECT	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Database.Select;
-//
+//INTERFACE
 using STREET			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX.Index01_Street;
 using CITY				= CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX.Index02_City;
 using METRO				= CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX.Index03_Metro;
@@ -17,10 +16,8 @@ using EXTENSIONS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX.Index05
 using COUNTRY			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX.Index06_Country;
 using PK_ADDRESS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX.Index07_PkAddress;
 using PK_NATION			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX.Index08_PkNation;
-//LOCAL:PERSON_X_ADDRESS
-using XADDRESS			= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS;
+//PERSON_X_ADDRESS
 using XADDRESS_ROW		= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Row;
-using XADDRESS_COUNT	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Count.IsConnected;
 using XADDRESS_SELECT	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Select;
 
 //___________________________________________________________________________________________________________________________________________________
@@ -82,8 +79,7 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX
 		/// </summary>
 		public int FkAddress
 		{
-			get { return _FkAddress; }
-			private set { _FkAddress = value; }
+			get { return AddressRow.PkAddress.Value; }
 		}
 		//___________________________________________________________________________________________________________________________________
 		/// <summary>

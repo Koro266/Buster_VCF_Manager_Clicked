@@ -36,6 +36,8 @@
 			tbx_PersonName = new TextBox();
 			lbx_Address = new ListBox();
 			grp_Address = new GroupBox();
+			btn_NextAddress = new Button();
+			btn_PreviousAddress = new Button();
 			btn_Close = new Button();
 			tbx_Messages = new TextBox();
 			mnu_Strip = new MenuStrip();
@@ -100,14 +102,16 @@
 			lbx_Address.ForeColor = Color.FromArgb(     192,     0,     0 );
 			lbx_Address.FormattingEnabled = true;
 			lbx_Address.ItemHeight = 15;
-			lbx_Address.Location = new Point( 24, 22 );
+			lbx_Address.Location = new Point( 44, 22 );
 			lbx_Address.Name = "lbx_Address";
-			lbx_Address.Size = new Size( 319, 184 );
+			lbx_Address.Size = new Size( 299, 184 );
 			lbx_Address.TabIndex = 1;
 			_Tool_Tips.SetToolTip( lbx_Address, "Fully-qualified Address." );
 			// 
 			// grp_Address
 			// 
+			grp_Address.Controls.Add( btn_NextAddress );
+			grp_Address.Controls.Add( btn_PreviousAddress );
 			grp_Address.Controls.Add( lbx_Address );
 			grp_Address.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
 			grp_Address.Location = new Point( 16, 114 );
@@ -116,6 +120,30 @@
 			grp_Address.TabIndex = 1;
 			grp_Address.TabStop = false;
 			grp_Address.Text = "Address";
+			// 
+			// btn_NextAddress
+			// 
+			btn_NextAddress.Enabled = false;
+			btn_NextAddress.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
+			btn_NextAddress.Location = new Point( 15, 49 );
+			btn_NextAddress.Name = "btn_NextAddress";
+			btn_NextAddress.Size = new Size( 23, 24 );
+			btn_NextAddress.TabIndex = 3;
+			btn_NextAddress.Text = "v";
+			btn_NextAddress.TextAlign = ContentAlignment.TopCenter;
+			btn_NextAddress.UseVisualStyleBackColor = true;
+			// 
+			// btn_PreviousAddress
+			// 
+			btn_PreviousAddress.Enabled = false;
+			btn_PreviousAddress.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
+			btn_PreviousAddress.Location = new Point( 15, 22 );
+			btn_PreviousAddress.Name = "btn_PreviousAddress";
+			btn_PreviousAddress.Size = new Size( 23, 24 );
+			btn_PreviousAddress.TabIndex = 2;
+			btn_PreviousAddress.Text = "^";
+			btn_PreviousAddress.TextAlign = ContentAlignment.BottomCenter;
+			btn_PreviousAddress.UseVisualStyleBackColor = true;
 			// 
 			// btn_Close
 			// 
@@ -217,5 +245,7 @@
 		private ToolStripMenuItem mnu_DisconnectPersonXAddress;
 		private ToolTip _Tool_Tips;
 		private Label label1;
+		private Button btn_NextAddress;
+		private Button btn_PreviousAddress;
 	}
 }

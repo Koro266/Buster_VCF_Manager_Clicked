@@ -1,20 +1,13 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
-using BASE_ROW			= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 using GLOBAL_DB			= CONTACTS.GLOBAL.DATABASE.CONNECTION.DbConnector;
 using MESSENGER			= CONTACTS.GLOBAL.TOOLS.Messenger;
 //LOCAL:PERSON
 using PERSON_ROW		= CONTACTS.LOCAL.PRIMARY.PERSON.Row;
 using PERSON_SELECT		= CONTACTS.LOCAL.PRIMARY.PERSON.Database.Select;
-using SELECT_ADDRESS	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Database.Select;
 //LOCAL:PERSON_X_ADDRESS
-using XADDRESS			= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS;
 using XADDRESS_COUNT	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Count.IsConnected;
 using XADDRESS_INSERT	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Insert.Persons_X_Address;
-using XADDRESS_ROW		= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Row;
-using XADDRESS_SELECT	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Select;
-//LOCAL:ADDRESS
-using ADDRESS_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
 //INTERFACE
 using FIND_ADDRESS		= CONTACTS.INTERFACE.DIALOGS.DlgFindAddress;
 using LBX_ADDRESS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX.ListBoxAddress;
@@ -34,6 +27,8 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 
 		private string _MsgConnectionSuccess = "Connect Person to Address successful.";
 		private string _MsgConnectionFailed = "Connect Person to Address failed.";
+		private string _MsgAlreadyConnected = "Address already connected ... .";
+
 		#endregion
 
 
@@ -128,20 +123,14 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		{
 			if ( new XADDRESS_COUNT( PkPerson, LbxAddress.FkAddress ).Execute )
 			{
-				Message = "Address already connected ... .";
+				Message = _MsgAlreadyConnected;
 				return;
 			}
 
-
 			if ( new XADDRESS_INSERT( PkPerson, LbxAddress.FkAddress ).Execute )
-			{
 				Message = _MsgConnectionSuccess;
-			}
 			else
-			{
 				Message = _MsgConnectionFailed;
-
-			}
 		}
 		//___________________________________________________________________________________________________________________________________________________
 		private void mnu_DisconnectPersonXAddress_Click( object sender, EventArgs e )

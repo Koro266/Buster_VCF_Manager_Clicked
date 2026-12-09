@@ -22,13 +22,13 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS
 			{
 				private const string sql_text =
 				@"
-					SELECT
-						*
-					FROM
-						TDF_Persons_X_Addresses
+					SELECT 
+					    Count(pk_Person_X_Address) 
+					FROM 
+						TDF_Persons_X_Addresses 
 					WHERE
 					(
-						((TDF_Persons_X_Addresses.fk_Person) = @fk_person)
+						((TDF_Persons_X_Addresses.fk_Person) = @fk_person) 
 						AND 
 						((TDF_Persons_X_Addresses.fk_Address) = @fk_address)
 					);
