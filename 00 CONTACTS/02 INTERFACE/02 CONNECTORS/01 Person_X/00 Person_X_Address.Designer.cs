@@ -30,11 +30,12 @@
 		{
 			components = new System.ComponentModel.Container();
 			grp_Person = new GroupBox();
+			label1 = new Label();
+			tbx_AddressCount = new TextBox();
 			tbx_PkPerson = new TextBox();
 			tbx_PersonName = new TextBox();
 			lbx_Address = new ListBox();
 			grp_Address = new GroupBox();
-			tbx_PkAddress = new TextBox();
 			btn_Close = new Button();
 			tbx_Messages = new TextBox();
 			mnu_Strip = new MenuStrip();
@@ -42,7 +43,6 @@
 			mnu_ConnectPersonXAddress = new ToolStripMenuItem();
 			mnu_DisconnectPersonXAddress = new ToolStripMenuItem();
 			_Tool_Tips = new ToolTip( components );
-			label1 = new Label();
 			grp_Person.SuspendLayout();
 			grp_Address.SuspendLayout();
 			mnu_Strip.SuspendLayout();
@@ -51,6 +51,7 @@
 			// grp_Person
 			// 
 			grp_Person.Controls.Add( label1 );
+			grp_Person.Controls.Add( tbx_AddressCount );
 			grp_Person.Controls.Add( tbx_PkPerson );
 			grp_Person.Controls.Add( tbx_PersonName );
 			grp_Person.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
@@ -60,6 +61,23 @@
 			grp_Person.TabIndex = 0;
 			grp_Person.TabStop = false;
 			grp_Person.Text = "Person";
+			// 
+			// label1
+			// 
+			label1.AutoSize = true;
+			label1.Location = new Point( 78, 53 );
+			label1.Name = "label1";
+			label1.Size = new Size( 138, 15 );
+			label1.TabIndex = 144;
+			label1.Text = "Attached address count";
+			// 
+			// tbx_AddressCount
+			// 
+			tbx_AddressCount.Location = new Point( 24, 48 );
+			tbx_AddressCount.Name = "tbx_AddressCount";
+			tbx_AddressCount.Size = new Size( 50, 23 );
+			tbx_AddressCount.TabIndex = 2;
+			_Tool_Tips.SetToolTip( tbx_AddressCount, "PK Address" );
 			// 
 			// tbx_PkPerson
 			// 
@@ -82,16 +100,15 @@
 			lbx_Address.ForeColor = Color.FromArgb(     192,     0,     0 );
 			lbx_Address.FormattingEnabled = true;
 			lbx_Address.ItemHeight = 15;
-			lbx_Address.Location = new Point( 79, 22 );
+			lbx_Address.Location = new Point( 24, 22 );
 			lbx_Address.Name = "lbx_Address";
-			lbx_Address.Size = new Size( 264, 184 );
+			lbx_Address.Size = new Size( 319, 184 );
 			lbx_Address.TabIndex = 1;
 			_Tool_Tips.SetToolTip( lbx_Address, "Fully-qualified Address." );
 			// 
 			// grp_Address
 			// 
 			grp_Address.Controls.Add( lbx_Address );
-			grp_Address.Controls.Add( tbx_PkAddress );
 			grp_Address.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
 			grp_Address.Location = new Point( 16, 114 );
 			grp_Address.Name = "grp_Address";
@@ -99,14 +116,6 @@
 			grp_Address.TabIndex = 1;
 			grp_Address.TabStop = false;
 			grp_Address.Text = "Address";
-			// 
-			// tbx_PkAddress
-			// 
-			tbx_PkAddress.Location = new Point( 23, 22 );
-			tbx_PkAddress.Name = "tbx_PkAddress";
-			tbx_PkAddress.Size = new Size( 50, 23 );
-			tbx_PkAddress.TabIndex = 2;
-			_Tool_Tips.SetToolTip( tbx_PkAddress, "PK Address" );
 			// 
 			// btn_Close
 			// 
@@ -167,15 +176,6 @@
 			mnu_DisconnectPersonXAddress.ToolTipText = "Disconnect displayed Person from displayed Address.";
 			mnu_DisconnectPersonXAddress.Click +=  mnu_DisconnectPersonXAddress_Click ;
 			// 
-			// label1
-			// 
-			label1.AutoSize = true;
-			label1.Location = new Point( 83, 56 );
-			label1.Name = "label1";
-			label1.Size = new Size( 138, 15 );
-			label1.TabIndex = 144;
-			label1.Text = "Attached address count";
-			// 
 			// Person_X_Address
 			// 
 			AcceptButton = btn_Close;
@@ -195,7 +195,6 @@
 			grp_Person.ResumeLayout( false );
 			grp_Person.PerformLayout();
 			grp_Address.ResumeLayout( false );
-			grp_Address.PerformLayout();
 			mnu_Strip.ResumeLayout( false );
 			mnu_Strip.PerformLayout();
 			ResumeLayout( false );
@@ -210,7 +209,7 @@
 		private TextBox tbx_PersonName;
 		private ListBox lbx_Address;
 		private TextBox tbx_PkPerson;
-		private TextBox tbx_PkAddress;
+		private TextBox tbx_AddressCount;
 		private TextBox tbx_Messages;
 		private MenuStrip mnu_Strip;
 		private ToolStripMenuItem mnu_FindAddress;

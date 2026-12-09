@@ -49,6 +49,7 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS
 					get { return base.RowCount > 0; } 
 				}
 			}
+
 		}
 	}
 }

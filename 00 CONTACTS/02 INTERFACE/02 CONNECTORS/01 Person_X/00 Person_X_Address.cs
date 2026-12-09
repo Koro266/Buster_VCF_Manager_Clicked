@@ -30,7 +30,6 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		private static MESSENGER _Messenger;
 
 		private PERSON_ROW _PersonRow = new PERSON_SELECT.DefaultPerson().Execute;
-		private ADDRESS_ROW _AddressRow = new SELECT_ADDRESS.DefaultAddress().Execute;
 		private LBX_ADDRESS _LbxAddress;
 
 		private string _MsgConnectionSuccess = "Connect Person to Address successful.";
@@ -45,9 +44,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			//This constructor is not used in a 'production' context.
 			InitializeComponent();
 			Person = new PERSON_SELECT.DefaultPerson().Execute;
-			_LbxAddress = new LBX_ADDRESS( lbx_Address, PkPerson );
-			_LbxAddress.InsertLineValues();
-
+			LbxAddress = new LBX_ADDRESS( lbx_Address, PkPerson );
 			InitialiseForm();
 		}
 		//___________________________________________________________________________________________________________________________________________________
@@ -55,8 +52,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		{
 			InitializeComponent();
 			Person = person_row;
-			_LbxAddress = new LBX_ADDRESS( lbx_Address, PkPerson );
-			_LbxAddress.InsertLineValues();
+			LbxAddress = new LBX_ADDRESS( lbx_Address, PkPerson );
 			InitialiseForm();
 		}
 		#endregion
@@ -84,53 +80,10 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			get { return Person.PkPerson.AsString; }
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private ADDRESS_ROW Address
+		private LBX_ADDRESS LbxAddress
 		{
-			get { return _AddressRow; }
-			set
-			{
-				_AddressRow = value;
-				//DisplayListBoxAddress();
-			}
-		}
-		/*
-		
-		|Person_X_Address form	
-		|receives	A Person row from the Person form
-		|sends		PK_Person to the control
-
-			|Address Control : base BaseAddress
-			|receives pk_person & lbx control from P_X_A form
-			|retrieves	P_X_Address rows (plural) using pk_person as an fk_person into the _X_ table.
-			|retrieves	ADDRESS_ROW using the fk_address from a p_x_a row
-			|Sends (via SQL) the ADDRESS_ROW to the base class
-
-
-				|BaseAddress : base
-				|receives ADDRESS_ROW from Address control
-				|sends it into TheGiantSwitch
-
-					| TheGiantSwitch 
-					receives ADDRESS_ROW from BaseAddress
-					converts it into actual address data but mixed with reconstruction coeds that were not replaced	
-
-				|retrieves a raw, unstructured result string from TheGiantSwitch
-				|Converts it into a string[]
-
-			|retrieves a string[] from BaseAddress, sends it into the control
-
-		|All done. Piece o' piss, mate ... .
-		 
-		*/
-		//___________________________________________________________________________________________________________________________________________
-		private int PkAddress
-		{
-			get { return Address.PkAddress.Value; }
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private string PkAddressAsText
-		{
-			get { return Address.PkAddress.AsString; }
+			get { return _LbxAddress; }
+			set { _LbxAddress = value; }
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private string Message
@@ -144,11 +97,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 
 			dlg_find_address.ShowDialog();
 			if ( dlg_find_address.DialogResult == DialogResult.OK )
-			{
-				Address = dlg_find_address.SelectedAddress;
-				tbx_PkAddress.Text = PkAddressAsText;
-				return;
-			}
+				LbxAddress.AddressRow = dlg_find_address.SelectedAddress;
 		}
 		#endregion
 
@@ -159,12 +108,6 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		{
 			tbx_PkPerson.Text = PkPersonAsText;
 			tbx_PersonName.Text = Person.NaturalName.AsIs;
-		}
-		//___________________________________________________________________________________________________________________________________________________
-		private void DisplayAddress()
-		{
-			tbx_PkAddress.Text = PkAddressAsText;
-			//listbox_address.InsertLineValues();
 		}
 		#endregion
 
@@ -183,14 +126,14 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		//___________________________________________________________________________________________________________________________________________________
 		private void mnu_ConnectPersonXAddress_Click( object sender, EventArgs e )
 		{
-			if ( new XADDRESS_COUNT( PkPerson, PkAddress ).Execute )
+			if ( new XADDRESS_COUNT( PkPerson, LbxAddress.FkAddress ).Execute )
 			{
 				Message = "Address already connected ... .";
 				return;
 			}
 
 
-			if ( new XADDRESS_INSERT( PkPerson, PkAddress ).Execute )
+			if ( new XADDRESS_INSERT( PkPerson, LbxAddress.FkAddress ).Execute )
 			{
 				Message = _MsgConnectionSuccess;
 			}
@@ -214,7 +157,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		{
 			this.Text = db_Connector.PartiallyQualifiedFileName;
 			_Messenger = new MESSENGER( this.tbx_Messages );
-
+			this.tbx_AddressCount.Text = LbxAddress.RowCountAsString;
 			DisplayPerson();
 		}
 		#endregion

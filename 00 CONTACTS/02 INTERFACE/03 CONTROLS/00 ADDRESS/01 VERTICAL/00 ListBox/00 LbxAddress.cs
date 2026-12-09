@@ -2,6 +2,8 @@
 //GLOBAL
 using SCOPE				= CONTACTS.GLOBAL.VALUES.CONSTANT.Scope;
 using BASE_ROW			= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
+using INT_32			= CONTACTS.GLOBAL.DATABASE.COLUMN.Integer_32;
+
 //LOCAL
 using ADDRESS_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
 using BASE_ADDRESS		= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.BaseAddress;
@@ -53,15 +55,8 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX
 			BaseRows = RetrieveBaseRows;
 			Scope = DetermineScope;
 			AddressRow = RetrieveAddressRow;
-
-			_Street		= new STREET( AddressRow );
-			_City		= new CITY( AddressRow );
-			_Metro		= new METRO( AddressRow );
-			_Postal		= new POSTAL( AddressRow );
-			_Extensions	= new EXTENSIONS( AddressRow );
-			_Country	= new COUNTRY( AddressRow );
-			_PkAddress	= new PK_ADDRESS( AddressRow );
-			_PkNation	= new PK_NATION( AddressRow );
+			InitialiseAddressComponents();
+			InsertLineValues();
 		}
 		//___________________________________________________________________________________________________________________________________
 		/// <summary>
@@ -76,19 +71,27 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX
 		/// <summary>
 		/// Gets/Sets FK_Person which determines the x_address row(s) that the control handles.
 		/// </summary>
-		private int FkPerson
+		public int FkPerson
 		{
 			get { return _FkPerson; }
-			set { _FkPerson = value; }
+			private set { _FkPerson = value; }
 		}
 		//___________________________________________________________________________________________________________________________________
 		/// <summary>
 		/// Gets/Sets FK_Address which isolates the address row that the control handles.
 		/// </summary>
-		private int FkAddress
+		public int FkAddress
 		{
 			get { return _FkAddress; }
-			set { _FkAddress = value; }
+			private set { _FkAddress = value; }
+		}
+		//___________________________________________________________________________________________________________________________________
+		/// <summary>
+		/// Gets the base rows row count , returns it as a string.
+		/// </summary>
+		public string RowCountAsString
+		{
+			get { return new INT_32(BaseRows.Count).AsString; }
 		}
 		//___________________________________________________________________________________________________________________________________
 		/// <summary>
@@ -121,10 +124,15 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX
 		/// <summary>
 		/// Gets/Sets the Address row defined by the x_address_row.
 		/// </summary>
-		private ADDRESS_ROW AddressRow
+		public ADDRESS_ROW AddressRow
 		{
 			get { return _AddressRow; }
-			set { _AddressRow = value; }
+			set 
+			{
+				_AddressRow = value;
+				InitialiseAddressComponents();
+				InsertLineValues();
+			}
 		}
 		//___________________________________________________________________________________________________________________________________
 		/// <summary>
@@ -177,7 +185,19 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX
 			}
 		}
 		//___________________________________________________________________________________________________________________________________________
-		public void InsertLineValues()
+		private void InitialiseAddressComponents()
+		{
+			_Street		= new STREET( AddressRow );
+			_City		= new CITY( AddressRow );
+			_Metro		= new METRO( AddressRow );
+			_Postal		= new POSTAL( AddressRow );
+			_Extensions	= new EXTENSIONS( AddressRow );
+			_Country	= new COUNTRY( AddressRow );
+			_PkAddress	= new PK_ADDRESS( AddressRow );
+			_PkNation	= new PK_NATION( AddressRow );
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void InsertLineValues()
 		{
 			LbxAddress.Items.Clear();
 			_Street.InsertLineValue( LbxAddress );
