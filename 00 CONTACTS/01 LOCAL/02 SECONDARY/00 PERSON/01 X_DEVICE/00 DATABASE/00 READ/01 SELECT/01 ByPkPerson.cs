@@ -25,11 +25,7 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE
 				private const string sql_text =
 				@"
 					SELECT 
-						TDF_Persons_X_Devices.pk_Person_X_Device,
-						TDF_Persons_X_Devices.fk_Person,
-						TDF_Persons_X_Devices.fk_Device,
-						TDF_Persons_X_Devices.st_ListOrder,
-						TDF_Persons_X_Devices.st_Label
+						TDF_Persons_X_Devices.*  
 					FROM 
 						TDF_Persons_X_Devices
 					WHERE 
