@@ -22,6 +22,7 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE
 			person_x_device.Append( new COLUMNS.FK_Device( fk_device ) );
 			person_x_device.Append( new COLUMNS.ST_ListOrder( list_order ) );
 			person_x_device.Append( new COLUMNS.ST_Label( label ) );
+			person_x_device.Append( new COLUMNS.IS_Selected( true ) );
 
 			return person_x_device;
 		}
