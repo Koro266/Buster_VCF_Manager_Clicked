@@ -1,13 +1,13 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //LOCAL
-using System.Windows.Forms;
 using ADDRESS_ROW	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
+using BASE_ADDRESS	= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.BaseAddress;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.VERTICAL.LISTBOX
+namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX
 {
 	//___________________________________________________________________________________________________________________________________________
-	public class Index07_PkAddress : BaseAddress
+	public class Index07_PkAddress : BASE_ADDRESS
 	{
 		private ADDRESS_ROW _Address;
 

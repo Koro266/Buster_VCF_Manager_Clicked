@@ -1,46 +1,33 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //LOCAL
-using CONTACTS.GLOBAL.DATABASE.COLUMN;
 using ADDRESS_ROW	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
-using CONST			= CONTACTS.GLOBAL.VALUES.CONSTANT.Preset;
+using BASE_ADDRESS	= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.BaseAddress;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.HORIZONTAL.LISTVIEW
+namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX
 {
 	//___________________________________________________________________________________________________________________________________________
-	public class Index07_Country : BaseAddress
+	public class Index06_Country : BASE_ADDRESS
 	{
-
 		//___________________________________________________________________________________________________________________________________________
-		public Index07_Country( ADDRESS_ROW address_row ) : base( address_row )
+		public Index06_Country( ADDRESS_ROW address_row ) : base( address_row )
 		{
 		}
 		//___________________________________________________________________________________________________________________________________________
-		public void InsertColumnValue( ListViewItem list_view_item )
+		public void InsertLineValue( ListBox list_box )
 		{
-			string s = String.Empty;
-
-			s = this.Rule;
-			s = base.RealiseAddressRule( s );
-
-			list_view_item.SubItems.Add( s );
-		}
-		//___________________________________________________________________________________________________________________________________
-		/// <summary>
-		/// Returns an address rule that assembles a 'default' country line.
-		/// </summary>
-		public string Rule
-		{
-			get
-			{
-				return Country + TeleCode;
-			}
+			list_box.Items.Add( RealiseAddressRule( Country) );
+			list_box.Items.Add( RealiseAddressRule( TeleCode ) );
+			list_box.Items.Add( RealiseAddressRule( IsoLong ) );
+			list_box.Items.Add( RealiseAddressRule( IsoShort) );
 		}
 		//___________________________________________________________________________________________________________________________________________
 		/// <summary>
 		/// Override all the base class reconstruction codes that need a specific function in this class. 
 		/// </summary>
-		override public string Country			{ get { return base.Country + CONST.OneSpace; } }
-		override public string TeleCode			{ get { return "(" + base.TeleCode + ")"; } }
+		override public string Country		{ get { return base.Country; } }
+		override public string TeleCode		{ get { return "Country Code: " + base.TeleCode; } }
+		override public string IsoLong		{ get { return "ISO Long: "+base.IsoLong; } }
+		override public string IsoShort		{ get { return "ISO Short: "+base.IsoShort; } }
 	}
 }

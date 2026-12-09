@@ -15,9 +15,9 @@ using XADDRESS_ROW		= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Row;
 using XADDRESS_SELECT	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Select;
 //LOCAL:ADDRESS
 using ADDRESS_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
-using LBX_ADDRESS		= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.VERTICAL.LISTBOX.ListBoxAddress;
 //INTERFACE
 using FIND_ADDRESS		= CONTACTS.INTERFACE.DIALOGS.DlgFindAddress;
+using LBX_ADDRESS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX.ListBoxAddress;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONNECTORS
@@ -45,7 +45,8 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			//This constructor is not used in a 'production' context.
 			InitializeComponent();
 			Person = new PERSON_SELECT.DefaultPerson().Execute;
-			_LbxAddress = new LBX_ADDRESS( lbx_Address );
+			_LbxAddress = new LBX_ADDRESS( lbx_Address, PkPerson );
+			_LbxAddress.InsertLineValues();
 
 			InitialiseForm();
 		}
@@ -54,6 +55,8 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		{
 			InitializeComponent();
 			Person = person_row;
+			_LbxAddress = new LBX_ADDRESS( lbx_Address, PkPerson );
+			_LbxAddress.InsertLineValues();
 			InitialiseForm();
 		}
 		#endregion
@@ -93,7 +96,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		/*
 		
 		|Person_X_Address form	
-		|receives	A pk_person from the Person form
+		|receives	A Person row from the Person form
 		|sends		PK_Person to the control
 
 			|Address Control : base BaseAddress

@@ -1,37 +1,36 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
-using SHORT_TXT		= CONTACTS.GLOBAL.DATABASE.COLUMN.Short_Text;
 using CONST			= CONTACTS.GLOBAL.VALUES.CONSTANT.Preset;
+using SHORT_TXT		= CONTACTS.GLOBAL.DATABASE.COLUMN.Short_Text;
 //LOCAL
 using ADDRESS_ROW	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
+using RECON			= CONTACTS.LOCAL.TERTIARY.ADDRESS.Constants.Reconstruction;
+using BASE_ADDRESS	= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.BaseAddress;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.VERTICAL.LISTBOX
+namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX
 {
 	//___________________________________________________________________________________________________________________________________________
-	public class Index04_Postal : BaseAddress
+	public class Index03_Metro : BASE_ADDRESS
 	{
 		private bool _isDataExtant = false;
 
 		//___________________________________________________________________________________________________________________________________________
-		public Index04_Postal( ADDRESS_ROW address_row ) : base( address_row )
+		public Index03_Metro( ADDRESS_ROW address_row ) : base( address_row )
 		{
 			IsExtantData = base.IsDataExtant
 			(
-				address_row.BoxNumber,
-				address_row.RuralDelivery,
-				address_row.PostalCode
+				address_row.Metropolitan,
+				address_row.ProvinceName,
+				address_row.ProvinceCode
 			);
 		}
 		//___________________________________________________________________________________________________________________________________________
 		public void InsertLineValue( ListBox list_box )
 		{
-			if ( IsExtantData == false )
-				return;
-
 			string s = String.Empty;
 
-			s = BoxNumber + RuralDelivery + PostalCode;
+			s = Metropolitan + Province + ProvCode;
 			s = base.RealiseAddressRule( s );
 			s = this.RemoveUnusedCodes( s );
 			s = SHORT_TXT.RectifyString( s );
@@ -40,13 +39,13 @@ namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.VERTICAL.LISTBOX
 		}
 		//___________________________________________________________________________________________________________________________________________
 		/// <summary>
-		/// Remove unused RECON codes for the result string.
+		/// Remove unused/unreplaced RECON codes from the result string.
 		/// </summary>
-		public string RemoveUnusedCodes( string s )
+		private string RemoveUnusedCodes( string s )
 		{
-			s = s.Replace( this.BoxNumber, String.Empty );
-			s = s.Replace( this.RuralDelivery, String.Empty );
-			s = s.Replace( this.PostalCode, String.Empty );
+			s = s.Replace( this.Metropolitan, String.Empty );
+			s = s.Replace( this.Province, String.Empty );
+			s = s.Replace( this.ProvCode, String.Empty );
 
 			return s;
 		}
@@ -54,12 +53,12 @@ namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.VERTICAL.LISTBOX
 		/// <summary>
 		/// Override all the base class reconstruction codes that need a specific function in this class. 
 		/// </summary>
-		override public string BoxNumber		{ get { return base.BoxNumber + CONST.OneSpace; } }
-		override public string RuralDelivery	{ get { return base.RuralDelivery + CONST.OneSpace; } }
-		override public string PostalCode		{ get { return base.PostalCode + CONST.OneSpace; } }
+		override public string Metropolitan		{ get { return base.Metropolitan + "," + CONST.OneSpace; } }
+		override public string Province			{ get { return base.Province + CONST.OneSpace; } }
+		override public string ProvCode			{ get { return "(" + RECON.ProvinceCode_UPPER + ")"; } }
 		//___________________________________________________________________________________________________________________________________
 		/// <summary>
-		/// Gets/sets _isDataExtant == true if at least one postal line column is NOT null.
+		/// Gets/sets _isDataExtant == true if at least one street line column is NOT null.
 		/// </summary>
 		private bool IsExtantData
 		{

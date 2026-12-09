@@ -6,7 +6,6 @@ using EVENT_STATE	= CONTACTS.GLOBAL.TOOLS.EventState;
 using GLOBAL_DB		= CONTACTS.GLOBAL.DATABASE.CONNECTION.DbConnector;
 using GLOBAL_PRESET	= CONTACTS.GLOBAL.VALUES.CONSTANT.Preset;
 using MESSENGER		= CONTACTS.GLOBAL.TOOLS.Messenger;
-using X_MANAGER		= CONTACTS.INTERFACE.CONNECTORS.X_Manager;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.FORMS
@@ -87,12 +86,6 @@ namespace CONTACTS.INTERFACE.FORMS
 		private void _btn_Export_All_Persons_Click( object sender, EventArgs e )
 		{
 			ExportAllPersons();
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_Connector_Click( object sender, EventArgs e )
-		{
-			X_MANAGER x_manager = new X_MANAGER();
-			x_manager.ShowDialog();
 		}
 		#endregion
 

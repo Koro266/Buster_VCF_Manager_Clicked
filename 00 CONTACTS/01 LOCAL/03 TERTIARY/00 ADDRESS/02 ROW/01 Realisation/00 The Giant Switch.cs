@@ -11,7 +11,7 @@ namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER
 	//___________________________________________________________________________________________________________________________________________
 	public class TheGiantSwitch
 	{
-		protected ADDRESS_ROW _AddressRow;
+		private ADDRESS_ROW _AddressRow;
 
 		//___________________________________________________________________________________________________________________________________________
 		public TheGiantSwitch()

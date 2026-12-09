@@ -367,7 +367,6 @@
 			btn_Connector.TabIndex = 6;
 			btn_Connector.Text = "X";
 			btn_Connector.UseVisualStyleBackColor = true;
-			btn_Connector.Click +=  btn_Connector_Click ;
 			// 
 			// btn_Eddresses
 			// 

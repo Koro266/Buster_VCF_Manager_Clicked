@@ -1,45 +1,39 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //LOCAL
 using ADDRESS_ROW	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
-using CONST			= CONTACTS.GLOBAL.VALUES.CONSTANT.Preset;
+using BASE_ADDRESS	= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.BaseAddress;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.HORIZONTAL.LISTVIEW
+namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX
 {
 	//___________________________________________________________________________________________________________________________________________
-	public class Index08_IsoCodes : BaseAddress
+	public class Index08_PkNation : BASE_ADDRESS
 	{
+		private ADDRESS_ROW _Address;
 
 		//___________________________________________________________________________________________________________________________________________
-		public Index08_IsoCodes( ADDRESS_ROW address_row ) : base( address_row )
+		public Index08_PkNation( ADDRESS_ROW address_row) : base( address_row )
 		{
+			AddressRow = address_row;
 		}
 		//___________________________________________________________________________________________________________________________________________
-		public void InsertColumnValue( ListViewItem list_view_item )
+		public void InsertLineValue( ListBox list_box )
 		{
-			string s = String.Empty;
+			string s;
 
-			s = this.Rule;
-			s = base.RealiseAddressRule( s );
+			s = "PK Country = ";
+			s = s + AddressRow.FkCountry.AsString;
 
-			list_view_item.SubItems.Add( s );
+			list_box.Items.Add( s );
 		}
 		//___________________________________________________________________________________________________________________________________
 		/// <summary>
-		/// Returns an address rule that assembles a 'default' ISO Codes.
+		/// Gets/sets Address row.
 		/// </summary>
-		public string Rule
+		private ADDRESS_ROW AddressRow
 		{
-			get
-			{
-				return IsoLong + IsoShort;
-			}
+			get { return _Address; }
+			set { _Address = value; }
 		}
-		//___________________________________________________________________________________________________________________________________________
-		/// <summary>
-		/// Override all the base class reconstruction codes that need a specific function in this class. 
-		/// </summary>
-		override public string IsoLong		{ get { return base.IsoLong + "," + CONST.OneSpace; } }
-		override public string IsoShort		{ get { return base.IsoShort; } }
 	}
 }
