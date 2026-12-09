@@ -3,11 +3,11 @@ using System.Data.OleDb;
 //GLOBAL
 using SHORT_TXT = CONTACTS.GLOBAL.DATABASE.COLUMN.Short_Text;
 using NULL_TEXT = CONTACTS.GLOBAL.DATABASE.COLUMN.TypeNullPair<string>;
+using FACTORS	= CONTACTS.GLOBAL.TOOLS.ColumnFactors;
 using NULLITY	= CONTACTS.GLOBAL.Nullity;
 //LOCAL
 using CONST		= CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE.Constants;
 using ORDINAL	= CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE.Constants.OrdinalByName;
-using FACTORS	= CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE.Constants.ColumnFactors;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE
