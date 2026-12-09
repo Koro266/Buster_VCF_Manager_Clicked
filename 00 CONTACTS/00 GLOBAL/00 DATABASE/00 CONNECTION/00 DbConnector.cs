@@ -160,7 +160,7 @@ namespace CONTACTS.GLOBAL.DATABASE.CONNECTION
 		/// </summary>
 		private const string file_Name					= "VCF Builder.accdb";
 		private const string header_Text				= "VCF Builder";
-		private const string git_Commit					= "ab46257; 5 December 26, 3:48 pm";
+		private const string git_Commit					= "6d12a9a; 9 December 26, 5:28 pm";
 		private const string fullyqualified_Pattern		= "#0#1 #2";
 		private const string abbreviated_Pattern		= @"C:\...ContactsManager...\#0 #1, (RELEASE Commit: #2)";
 
