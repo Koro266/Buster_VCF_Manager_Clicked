@@ -66,7 +66,7 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE
 			}
 			//___________________________________________________________________________________________________________________________________
 			/// <summary>
-			/// Returns PkPerson.AsString.
+			/// Returns PkPerson_X_Device.AsString.
 			/// </summary>
 			override public string VcfValue
 			{

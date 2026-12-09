@@ -66,7 +66,7 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE
 			}
 			//___________________________________________________________________________________________________________________________________
 			/// <summary>
-			/// Returns PkPerson.AsString.
+			/// Returns FkPerson.AsString.
 			/// </summary>
 			override public string VcfValue
 			{
@@ -74,7 +74,7 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE
 			}
 			//___________________________________________________________________________________________________________________________________________
 			/// <summary>
-			/// Returns true because this field is a primary key.
+			/// Returns true because this field is a foreign key.
 			/// </summary>
 			override public bool IsVcfValue
 			{

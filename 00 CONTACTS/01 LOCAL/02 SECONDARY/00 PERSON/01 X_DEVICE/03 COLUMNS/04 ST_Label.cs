@@ -53,18 +53,18 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE
 			{
 				return base.Value.ToString();
 			}
-			//___________________________________________________________________________________________________________________________________________				
-			/// <summary>				
-			/// Returns AddressType formatted for use in a VCF file.				
-			/// </summary>				
+			//___________________________________________________________________________________________________________________________________________
+			/// <summary>
+			/// Returns Label formatted for use in a VCF file.
+			/// </summary>
 			override public string VcfValue
 			{
 				get { return base.AsIs; }
 			}
-			//___________________________________________________________________________________________________________________________________________				
-			/// <summary>				
-			/// Returns true iff person has a valid AddressType value.				
-			/// </summary>				
+			//___________________________________________________________________________________________________________________________________________
+			/// <summary>
+			/// Returns true iff Label has a valid value.
+			/// </summary>
 			override public bool IsVcfValue
 			{
 				get
