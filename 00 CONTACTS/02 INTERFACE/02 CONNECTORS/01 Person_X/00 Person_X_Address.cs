@@ -1,6 +1,5 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
-using GLOBAL_DB			= CONTACTS.GLOBAL.DATABASE.CONNECTION.DbConnector;
 using MESSENGER			= CONTACTS.GLOBAL.TOOLS.Messenger;
 //LOCAL:PERSON
 using PERSON_ROW		= CONTACTS.LOCAL.PRIMARY.PERSON.Row;
@@ -19,12 +18,12 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 	public partial class Person_X_Address : Form
 	{
 		#region DECLARATIONS
-		private GLOBAL_DB db_Connector = new GLOBAL_DB();
 		private static MESSENGER _Messenger;
 
 		private PERSON_ROW _PersonRow = new PERSON_SELECT.DefaultPerson().Execute;
 		private LBX_ADDRESS _LbxAddress;
 
+		private string _FormHeaderText = "Person_X_Address Connector";
 		private string _MsgConnectionSuccess = "Connect Person to Address successful.";
 		private string _MsgConnectionFailed = "Connect Person to Address failed.";
 		private string _MsgAlreadyConnected = "Address already connected ... .";
@@ -39,7 +38,6 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			//This constructor is not used in a 'production' context.
 			InitializeComponent();
 			Person = new PERSON_SELECT.DefaultPerson().Execute;
-			LbxAddress = new LBX_ADDRESS( lbx_Address, PkPerson );
 			InitialiseForm();
 		}
 		//___________________________________________________________________________________________________________________________________________________
@@ -47,7 +45,6 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		{
 			InitializeComponent();
 			Person = person_row;
-			LbxAddress = new LBX_ADDRESS( lbx_Address, PkPerson );
 			InitialiseForm();
 		}
 		#endregion
@@ -75,15 +72,29 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			get { return Person.PkPerson.AsString; }
 		}
 		//___________________________________________________________________________________________________________________________________________
+		private MESSENGER Messenger
+		{
+			get { return _Messenger; }
+		}
+		//___________________________________________________________________________________________________________________________________________
 		private LBX_ADDRESS LbxAddress
 		{
 			get { return _LbxAddress; }
-			set { _LbxAddress = value; }
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private string FormHeader
+		{
+			set { this.Text = value; }
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private string Message
 		{
-			set { _Messenger.Message = value; }
+			set { Messenger.Message = value; }
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private string AddressCount
+		{
+			set { this.tbx_AddressCount.Text = value; }
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void FindAddress()
@@ -94,10 +105,29 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			if ( dlg_find_address.DialogResult == DialogResult.OK )
 				LbxAddress.AddressRow = dlg_find_address.SelectedAddress;
 		}
+		//___________________________________________________________________________________________________________________________________________
+		private void ConnectAddress()
+		{
+			if ( new XADDRESS_COUNT( PkPerson, LbxAddress.FkAddress ).Execute )
+			{
+				Message = _MsgAlreadyConnected;
+				return;
+			}
+
+			if ( new XADDRESS_INSERT( PkPerson, LbxAddress.FkAddress ).Execute )
+				Message = _MsgConnectionSuccess;
+			else
+				Message = _MsgConnectionFailed;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void DisconnectAddress()
+		{
+		}
 		#endregion
 
 
-		#region DISPLAY PERSON, ADDRESS, PERSON'S ADDRESSES, & ADDRESS' PERSONS
+		#region DISPLAY PERSON
+
 		//___________________________________________________________________________________________________________________________________________________
 		private void DisplayPerson()
 		{
@@ -121,21 +151,12 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		//___________________________________________________________________________________________________________________________________________________
 		private void mnu_ConnectPersonXAddress_Click( object sender, EventArgs e )
 		{
-			if ( new XADDRESS_COUNT( PkPerson, LbxAddress.FkAddress ).Execute )
-			{
-				Message = _MsgAlreadyConnected;
-				return;
-			}
-
-			if ( new XADDRESS_INSERT( PkPerson, LbxAddress.FkAddress ).Execute )
-				Message = _MsgConnectionSuccess;
-			else
-				Message = _MsgConnectionFailed;
+			ConnectAddress();
 		}
 		//___________________________________________________________________________________________________________________________________________________
 		private void mnu_DisconnectPersonXAddress_Click( object sender, EventArgs e )
 		{
-
+			DisconnectAddress();
 		}
 		#endregion
 
@@ -144,9 +165,10 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		//___________________________________________________________________________________________________________________________________________
 		private void InitialiseForm()
 		{
-			this.Text = db_Connector.PartiallyQualifiedFileName;
+			FormHeader = _FormHeaderText;
 			_Messenger = new MESSENGER( this.tbx_Messages );
-			this.tbx_AddressCount.Text = LbxAddress.RowCountAsString;
+			_LbxAddress = new LBX_ADDRESS( lbx_Address, PkPerson );
+			AddressCount = LbxAddress.RowCountAsString;
 			DisplayPerson();
 		}
 		#endregion

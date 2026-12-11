@@ -1022,7 +1022,7 @@ namespace CONTACTS.INTERFACE.FORMS
 		private void mnu_Person_X_Addresses_Click( object sender, EventArgs e )
 		{
 			CONNECT_ADDRESS connect_address = new CONNECT_ADDRESS( Person );
-			connect_address.Show();
+			connect_address.ShowDialog();
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void mnu_Person_X_Devices_Click( object sender, EventArgs e )

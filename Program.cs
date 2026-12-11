@@ -14,7 +14,8 @@ using FIND_ADDRESS	= CONTACTS.INTERFACE.DIALOGS.DlgFindAddress;
 using FIND_DEVICE	= CONTACTS.INTERFACE.DIALOGS.DlgFindDevice;
 
 using PERSON_X_ADDRESS	= CONTACTS.INTERFACE.CONNECTORS.Person_X_Address;
-
+using PERSON_X_DEVICE	= CONTACTS.INTERFACE.CONNECTORS.Person_X_Device;
+using CONTROL_TEST_BED	= CONTACTS.INTERFACE.CONTROLS.ControlTestBed;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace VcfManager
@@ -80,6 +81,14 @@ namespace VcfManager
 
 				case STARTUP_MAN.StartupForm.Person_X_Address:
 					Application.Run( new PERSON_X_ADDRESS() );
+					break;
+
+				case STARTUP_MAN.StartupForm.Person_X_Device:
+					Application.Run( new PERSON_X_DEVICE() );
+					break;
+
+				case STARTUP_MAN.StartupForm.ControlTestBed:
+					Application.Run( new CONTROL_TEST_BED() );
 					break;
 
 				default:

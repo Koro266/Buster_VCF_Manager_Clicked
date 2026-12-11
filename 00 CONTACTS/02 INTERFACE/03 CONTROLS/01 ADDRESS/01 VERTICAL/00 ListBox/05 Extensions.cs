@@ -46,10 +46,10 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.VERTICAL.LISTBOX
 		/// </summary>
 		private string RemoveUnusedCodes( string s )
 		{
-			s = s.Replace( this.HouseNumber, String.Empty );
-			s = s.Replace( this.StreetName, String.Empty );
-			s = s.Replace( this.StreetType, String.Empty );
-			s = s.Replace( this.Compass, String.Empty );
+			s = s.Replace( this.Assemblage, String.Empty );
+			s = s.Replace( this.Level, String.Empty );
+			s = s.Replace( this.Unit, String.Empty );
+			s = s.Replace( this.Extensions, String.Empty );
 
 			return s;
 		}

@@ -20,11 +20,11 @@ namespace CONTACTS.GLOBAL.TOOLS
 			FindDevice,
 			Person_X_Address,
 			Person_X_Device,
-			X_Manager
+			ControlTestBed
 		};
 
 #if DEBUG
-		private static StartupForm startup_Interface = StartupForm.Person;
+		private static StartupForm startup_Interface = StartupForm.ControlTestBed;
 #else
 		private static StartupForm startup_Interface = StartupForm.Overseer;
 #endif

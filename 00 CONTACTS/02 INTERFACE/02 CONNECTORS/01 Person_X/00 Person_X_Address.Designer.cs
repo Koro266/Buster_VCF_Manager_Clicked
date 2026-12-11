@@ -219,6 +219,7 @@
 			Controls.Add( mnu_Strip );
 			MainMenuStrip = mnu_Strip;
 			Name = "Person_X_Address";
+			StartPosition = FormStartPosition.CenterParent;
 			Text = "Person_X_Address";
 			grp_Person.ResumeLayout( false );
 			grp_Person.PerformLayout();
