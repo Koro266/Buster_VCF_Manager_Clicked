@@ -18,17 +18,7 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW
 		{
 		}
 		//___________________________________________________________________________________________________________________________________________
-		public SUB_ITEM SubItem
-		{
-			get
-			{
-				SUB_ITEM sub_item = new SUB_ITEM();
-				sub_item.Text = ColumnValue;
-				return sub_item;
-			}
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private string ColumnValue
+		public string SubItemText
 		{
 			get
 			{

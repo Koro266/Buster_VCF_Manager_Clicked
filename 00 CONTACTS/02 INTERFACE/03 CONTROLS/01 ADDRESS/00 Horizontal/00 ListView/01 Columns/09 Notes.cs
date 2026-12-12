@@ -9,26 +9,16 @@ using BASE_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.BaseAddress;
 namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW
 {
 	//___________________________________________________________________________________________________________________________________________
-	public class Col8_Notes : BASE_ROW
+	public class Col9_Notes : BASE_ROW
 	{
 		private static string _UnValue = "no notes";
 		
 		//___________________________________________________________________________________________________________________________________________
-		public Col8_Notes( ADDRESS_ROW address_row ) : base( address_row )
+		public Col9_Notes( ADDRESS_ROW address_row ) : base( address_row )
 		{
 		}
 		//___________________________________________________________________________________________________________________________________________
-		public SUB_ITEM SubItem
-		{
-			get
-			{
-				SUB_ITEM sub_item = new SUB_ITEM();
-				sub_item.Text = ColumnValue;
-				return sub_item;
-			}
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private string ColumnValue
+		public string SubItemText
 		{
 			get
 			{

@@ -1,10 +1,11 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //SYSTEM
-using LIST_ITEM = System.Windows.Forms.View;
-//LOCAL
-using ADDRESS_ROW = CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
+using System.Windows.Forms;
 //GLOBAL
-using BASE_ROW = CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
+using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
+using LVW_ITEM		= System.Windows.Forms.ListViewItem;
+using SUB_ITEM		= System.Windows.Forms.ListViewItem.ListViewSubItem;
+using VIEW_TYPE		= System.Windows.Forms.View;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONTROLS
@@ -13,33 +14,72 @@ namespace CONTACTS.INTERFACE.CONTROLS
 	public class BaseControl<TControl>
 		where TControl : Control
 	{
-		protected readonly TControl _Control;
+		private readonly TControl _Control;
 
 		//___________________________________________________________________________________________________________________________________________________
 		protected BaseControl( TControl control )
 		{
 			_Control = control;
 		}
+		//___________________________________________________________________________________________________________________________________________
+		virtual protected TControl GetControl
+		{
+			get { return _Control; }
+		}
 	}
 
+	#region LIST_VIEW
 	//___________________________________________________________________________________________________________________________________________________
 	public class ListViewControl : BaseControl<ListView>
 	{
-		private ListView _Control;
-		private BASE_ROW _Row;
+		private ListViewItem _ListViewItem;
+		private int _SubItemIndex = -1;
 
 		//___________________________________________________________________________________________________________________________________________________
-		public ListViewControl( ListView list_view, BASE_ROW base_row ) : base( list_view ) 
+		public ListViewControl( ListView list_view ) : base( list_view )
 		{
-			_Row = base_row;
 			SetControlProperties();
+		}
+		//___________________________________________________________________________________________________________________________________________________
+		protected void InitialiseControl()
+		{
+			LvwControl.Items.Clear();
 		}
 		//___________________________________________________________________________________________________________________________________________________
 		private void SetControlProperties()
 		{
-			_Control.View = View.Details;
+			LvwControl.View = View.Details;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		protected void SetRootItem(string parent_item_value, BASE_ROW base_row )
+		{
+			_ListViewItem = new LVW_ITEM( parent_item_value );
+			_ListViewItem.Tag = base_row;
+			LvwControl.Items.Add( _ListViewItem );
+		}
+		//___________________________________________________________________________________________________________________________________________
+		protected string AddSubItem
+		{
+			set 
+			{
+				SUB_ITEM sub_item = new SUB_ITEM( _ListViewItem, value );
+				LvwControl.Items[_SubItemIndex].SubItems.Add( sub_item ); 
+			}
+		}
+		//___________________________________________________________________________________________________________________________________________
+		protected int SubItemIndex
+		{
+			set { _SubItemIndex = value; }
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private ListView LvwControl
+		{
+			get { return ( ListView )base.GetControl; }
 		}
 	}
+	#endregion
+
+
 	//___________________________________________________________________________________________________________________________________________________
 	public class ListBoxControl : BaseControl<ListBox>
 	{

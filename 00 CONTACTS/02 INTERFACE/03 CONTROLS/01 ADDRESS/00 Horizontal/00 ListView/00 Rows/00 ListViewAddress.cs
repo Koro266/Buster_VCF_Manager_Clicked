@@ -1,31 +1,29 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //SYSTEM
-using LIST_ITEM		= System.Windows.Forms.ListViewItem;
-//LOCAL
-using ADDRESS_ROW	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
+using LVW_ITEM		= System.Windows.Forms.ListViewItem;
 //GLOBAL
 using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow ;
-using CITY			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW.Col2_City;
-using EXTENSIONS	= CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW.Col5_Extensions;
-using ISOCODES		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW.Col8_IsoCodes;
-using METRO			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW.Col3_Metro;
-using NATION		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW.Col7_Country;
-using NOTES			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW.Col8_Notes;
+//LOCAL
+using ADDRESS_ROW	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
+//INTERFACE
+using LVW_CONTROL	= CONTACTS.INTERFACE.CONTROLS.ListViewControl;
 using PK_ADDRESS	= CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW.Col0_PkAddress;
-using PK_NATION		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW.Col6_PkCountry;
-using POSTAL		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW.Col4_Postal;
 using STREET		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW.Col1_Street;
+using CITY			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW.Col2_City;
+using METRO			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW.Col3_Metro;
+using POSTAL		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW.Col4_Postal;
+using EXTENSIONS	= CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW.Col5_Extensions;
+using PK_NATION		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW.Col6_PkCountry;
+using NATION		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW.Col7_Country;
+using ISOCODES		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW.Col8_IsoCodes;
+using NOTES			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW.Col9_Notes;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW
 {
 	//_______________________________________________________________________________________________________________________________________________
-	public partial class ListViewAddress
+	public partial class ListViewAddress : LVW_CONTROL
 	{
-		private ListView _Control;
-		private Dictionary<int, BASE_ROW> _BaseRows;
-		private int lvi_Index = 0;
-
 		private PK_ADDRESS _PkAddress;
 		private STREET _Street;
 		private CITY _City;
@@ -38,44 +36,41 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW
 		private NOTES _Notes;
 
 		//___________________________________________________________________________________________________________________________________________
-		public ListViewAddress( ListView list_view )
+		public ListViewAddress( ListView list_view ) : base( list_view )
 		{
-			_Control = list_view;
-			_Control.Items.Clear();
-			DisplayAddress( this.DefaultAddress);
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void DisplayAddresses( Dictionary<int, BASE_ROW> base_rows )
 		{
-			_Control.Items.Clear();
-			lvi_Index = 0;
+			int item_index = 0;
+			base.InitialiseControl();
 
 			foreach ( KeyValuePair<int, BASE_ROW> row in base_rows )
 			{
-				ADDRESS_ROW address_row = ( ADDRESS_ROW )row.Value;
-				DisplayAddress( address_row );
-				lvi_Index++;
+				ConstructColumns( ( ADDRESS_ROW )row.Value );
+
+				LVW_ITEM lvw_item = base.SetRootItem( _PkAddress.ItemText, row );
+				//lvw_item.Tag = address_row;
+
+				DisplayAddressRow();
+				base.SubItemIndex = ++item_index;
 			}
 		}
 		//___________________________________________________________________________________________________________________________________________
-		public void DisplayAddress( ADDRESS_ROW address_row )
+		private void DisplayAddressRow()
 		{
-			ConstructColumns( address_row );
-			LIST_ITEM lvi = new LIST_ITEM( _PkAddress.ColumnValue );
-
-			_Control.Items.Add( lvi );
-			_Control.Items[lvi_Index].SubItems.Add( _Street.SubItem );
-			_Control.Items[lvi_Index].SubItems.Add( _City.SubItem );
-			_Control.Items[lvi_Index].SubItems.Add( _Metro.SubItem );
-			_Control.Items[lvi_Index].SubItems.Add( _Postal.SubItem );
-			_Control.Items[lvi_Index].SubItems.Add( _Extensions.SubItem );
-			_Control.Items[lvi_Index].SubItems.Add( _PkNation.SubItem );
-			_Control.Items[lvi_Index].SubItems.Add( _Country.SubItem );
-			_Control.Items[lvi_Index].SubItems.Add( _IsoCodes.SubItem );
-			_Control.Items[lvi_Index].SubItems.Add( _Notes.SubItem );
+			AddSubItem = _Street.SubItemText;
+			AddSubItem = _City.SubItemText;
+			AddSubItem = _Metro.SubItemText;
+			AddSubItem = _Postal.SubItemText;
+			AddSubItem = _Extensions.SubItemText;
+			AddSubItem = _PkNation.SubItemText;
+			AddSubItem = _Country.SubItemText;
+			AddSubItem = _IsoCodes.SubItemText;
+			AddSubItem = _Notes.SubItemText;
 		}
 		//___________________________________________________________________________________________________________________________________________
-		public void ConstructColumns( ADDRESS_ROW address_row )
+		private void ConstructColumns( ADDRESS_ROW address_row )
 		{
 			_PkAddress	= new PK_ADDRESS( address_row );
 			_Street		= new STREET( address_row );

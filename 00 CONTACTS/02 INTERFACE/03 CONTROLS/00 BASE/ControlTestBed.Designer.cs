@@ -29,23 +29,23 @@ namespace CONTACTS.INTERFACE.CONTROLS
 		/// </summary>
 		private void InitializeComponent()
 		{
-			ListViewItem listViewItem4 = new ListViewItem( new string[] { "parent item", "child item 1", "child item 2" }, -1 );
+			ListViewItem listViewItem1 = new ListViewItem( new ListViewItem.ListViewSubItem[] { new ListViewItem.ListViewSubItem( null, "parent item", Color.FromArgb(     192,     0,     0 ), SystemColors.Window, new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point ) ), new ListViewItem.ListViewSubItem( null, "child item 1", Color.FromArgb(     192,     0,     0 ), SystemColors.Window, new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point ) ), new ListViewItem.ListViewSubItem( null, "child item 2" ) }, -1 );
 			cbx_Developer = new ComboBox();
 			lbx_Developer = new ListBox();
 			lvw_Developer = new ListView();
-			columnHeader0 = new ColumnHeader();
-			columnHeader1 = new ColumnHeader();
-			columnHeader2 = new ColumnHeader();
+			hdr_Parent = new ColumnHeader();
+			hdr_Child1 = new ColumnHeader();
+			hdr_Child2 = new ColumnHeader();
 			tbx_1_Developer = new TextBox();
 			gbx_ComboBox = new GroupBox();
+			textBox1 = new TextBox();
+			label1 = new Label();
 			gbx_ListBox = new GroupBox();
+			textBox2 = new TextBox();
 			gbx_ListView = new GroupBox();
 			gbx_TextBox_1 = new GroupBox();
 			gbx_TextBox_M = new GroupBox();
 			tbx_M_Developer = new TextBox();
-			label1 = new Label();
-			textBox1 = new TextBox();
-			textBox2 = new TextBox();
 			gbx_ComboBox.SuspendLayout();
 			gbx_ListBox.SuspendLayout();
 			gbx_ListView.SuspendLayout();
@@ -74,8 +74,8 @@ namespace CONTACTS.INTERFACE.CONTROLS
 			// 
 			// lvw_Developer
 			// 
-			lvw_Developer.Columns.AddRange( new ColumnHeader[] { columnHeader0, columnHeader1, columnHeader2 } );
-			lvw_Developer.Items.AddRange( new ListViewItem[] { listViewItem4 } );
+			lvw_Developer.Columns.AddRange( new ColumnHeader[] { hdr_Parent, hdr_Child1, hdr_Child2 } );
+			lvw_Developer.Items.AddRange( new ListViewItem[] { listViewItem1 } );
 			lvw_Developer.Location = new Point( 23, 25 );
 			lvw_Developer.Name = "lvw_Developer";
 			lvw_Developer.Size = new Size( 462, 109 );
@@ -83,20 +83,20 @@ namespace CONTACTS.INTERFACE.CONTROLS
 			lvw_Developer.UseCompatibleStateImageBehavior = false;
 			lvw_Developer.View = View.Details;
 			// 
-			// columnHeader0
+			// hdr_Parent
 			// 
-			columnHeader0.Text = "Hdr Root";
-			columnHeader0.Width = 100;
+			hdr_Parent.Text = "Parent";
+			hdr_Parent.Width = 100;
 			// 
-			// columnHeader1
+			// hdr_Child1
 			// 
-			columnHeader1.Text = "Hdr +1";
-			columnHeader1.Width = 100;
+			hdr_Child1.Text = "Child 1";
+			hdr_Child1.Width = 100;
 			// 
-			// columnHeader2
+			// hdr_Child2
 			// 
-			columnHeader2.Text = "Hdr+2";
-			columnHeader2.Width = 111;
+			hdr_Child2.Text = "Child 2";
+			hdr_Child2.Width = 111;
 			// 
 			// tbx_1_Developer
 			// 
@@ -118,6 +118,26 @@ namespace CONTACTS.INTERFACE.CONTROLS
 			gbx_ComboBox.TabStop = false;
 			gbx_ComboBox.Text = "ComboBox";
 			// 
+			// textBox1
+			// 
+			textBox1.BackColor = SystemColors.Control;
+			textBox1.Font = new Font( "Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point );
+			textBox1.Location = new Point( 23, 71 );
+			textBox1.Multiline = true;
+			textBox1.Name = "textBox1";
+			textBox1.Size = new Size( 117, 66 );
+			textBox1.TabIndex = 13;
+			textBox1.Text = "Has:\r\nDataSource,\r\nDisplayMember & \r\nValueMemberLine\r\n";
+			// 
+			// label1
+			// 
+			label1.AutoSize = true;
+			label1.Location = new Point( 23, 84 );
+			label1.Name = "label1";
+			label1.Size = new Size( 8, 17 );
+			label1.TabIndex = 1;
+			label1.Text = "\r\n";
+			// 
 			// gbx_ListBox
 			// 
 			gbx_ListBox.Controls.Add( textBox2 );
@@ -128,6 +148,17 @@ namespace CONTACTS.INTERFACE.CONTROLS
 			gbx_ListBox.TabIndex = 9;
 			gbx_ListBox.TabStop = false;
 			gbx_ListBox.Text = "ListBox";
+			// 
+			// textBox2
+			// 
+			textBox2.BackColor = SystemColors.Control;
+			textBox2.Font = new Font( "Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point );
+			textBox2.Location = new Point( 73, 103 );
+			textBox2.Multiline = true;
+			textBox2.Name = "textBox2";
+			textBox2.Size = new Size( 117, 66 );
+			textBox2.TabIndex = 14;
+			textBox2.Text = "Has:\r\nDataSource,\r\nDisplayMember & \r\nValueMemberLine\r\n";
 			// 
 			// gbx_ListView
 			// 
@@ -168,37 +199,6 @@ namespace CONTACTS.INTERFACE.CONTROLS
 			tbx_M_Developer.TabIndex = 3;
 			tbx_M_Developer.Text = "Line 1\r\nLine 2\r\n...";
 			// 
-			// label1
-			// 
-			label1.AutoSize = true;
-			label1.Location = new Point( 23, 84 );
-			label1.Name = "label1";
-			label1.Size = new Size( 8, 17 );
-			label1.TabIndex = 1;
-			label1.Text = "\r\n";
-			// 
-			// textBox1
-			// 
-			textBox1.BackColor = SystemColors.Control;
-			textBox1.Font = new Font( "Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point );
-			textBox1.Location = new Point( 23, 71 );
-			textBox1.Multiline = true;
-			textBox1.Name = "textBox1";
-			textBox1.Size = new Size( 117, 66 );
-			textBox1.TabIndex = 13;
-			textBox1.Text = "Has:\r\nDataSource,\r\nDisplayMember & \r\nValueMemberLine\r\n";
-			// 
-			// textBox2
-			// 
-			textBox2.BackColor = SystemColors.Control;
-			textBox2.Font = new Font( "Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point );
-			textBox2.Location = new Point( 73, 103 );
-			textBox2.Multiline = true;
-			textBox2.Name = "textBox2";
-			textBox2.Size = new Size( 117, 66 );
-			textBox2.TabIndex = 14;
-			textBox2.Text = "Has:\r\nDataSource,\r\nDisplayMember & \r\nValueMemberLine\r\n";
-			// 
 			// ControlTestBed
 			// 
 			AutoScaleDimensions = new SizeF( 8F, 17F );
@@ -236,9 +236,9 @@ namespace CONTACTS.INTERFACE.CONTROLS
 		private GroupBox gbx_ListView;
 		private GroupBox gbx_TextBox_1;
 		private GroupBox gbx_TextBox_M;
-		private ColumnHeader columnHeader0;
-		private ColumnHeader columnHeader1;
-		private ColumnHeader columnHeader2;
+		private ColumnHeader hdr_Parent;
+		private ColumnHeader hdr_Child1;
+		private ColumnHeader hdr_Child2;
 		private Label label1;
 		private TextBox textBox1;
 		private TextBox textBox2;

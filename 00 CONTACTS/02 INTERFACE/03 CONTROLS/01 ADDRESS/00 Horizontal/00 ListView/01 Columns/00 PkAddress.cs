@@ -17,7 +17,7 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW
 			AddressRow = address_row;
 		}
 		//___________________________________________________________________________________________________________________________________________
-		public string ColumnValue
+		public string ItemText
 		{
 			get { return AddressRow.PkAddress.AsString; }
 		}

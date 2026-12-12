@@ -8,14 +8,14 @@ namespace CONTACTS.INTERFACE.CONTROLS
 	//___________________________________________________________________________________________________________________________________________________
 	public partial class ControlTestBed : Form
 	{
-		private ListViewControl x;
+		private ListViewControl _ListViewControl;
 		//___________________________________________________________________________________________________________________________________________________
 		public ControlTestBed()
 		{
 			InitializeComponent();
 			BASE_ROW z = new BASE_ROW();
 
-			x = new ListViewControl( lvw_Developer, z );
+			_ListViewControl = new ListViewControl( lvw_Developer );
 		}
 	}
 }
