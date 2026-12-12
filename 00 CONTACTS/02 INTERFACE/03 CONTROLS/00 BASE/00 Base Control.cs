@@ -1,6 +1,12 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //SYSTEM
+using CONTACTS.GLOBAL.DATABASE.COLUMN;
+using System.Reflection.Emit;
 using System.Windows.Forms;
+using static CONTACTS.LOCAL.TERTIARY.ADDRESS.Database.Like;
+
+using static CONTACTS.LOCAL.TERTIARY.ADDRESS.Database.Select.Unique;
+
 //GLOBAL
 using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 using LVW_ITEM		= System.Windows.Forms.ListViewItem;
@@ -87,17 +93,34 @@ namespace CONTACTS.INTERFACE.CONTROLS
 	#endregion
 
 
+	#region LIST_BOX
 	//___________________________________________________________________________________________________________________________________________________
 	public class ListBoxControl : BaseControl<ListBox>
 	{
-		private BASE_ROW _Row;
-
 		//___________________________________________________________________________________________________________________________________________________
-		public ListBoxControl( ListBox list_box, BASE_ROW base_row ) : base( list_box )
+		public ListBoxControl( ListBox list_box ) : base( list_box )
 		{
-			_Row = base_row;
+			InitialiseControl();
+		}
+		//___________________________________________________________________________________________________________________________________________________
+		protected void InitialiseControl()
+		{
+			LbxControl.Items.Clear();
+		}
+		//___________________________________________________________________________________________________________________________________________
+		public void AddItem( string item_value )
+		{
+			LbxControl.Items.Add( item_value );
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private ListBox LbxControl
+		{
+			get { return ( ListBox )base.GetControl; }
 		}
 	}
+	#endregion
+
+
 
 
 	//___________________________________________________________________________________________________________________________________________________

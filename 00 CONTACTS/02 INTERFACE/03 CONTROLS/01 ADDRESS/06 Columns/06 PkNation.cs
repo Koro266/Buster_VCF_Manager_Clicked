@@ -17,7 +17,7 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS
 			AddressRow = address_row;
 		}
 		//___________________________________________________________________________________________________________________________________________
-		public string SubItemText
+		public string Text
 		{
 			get { return AddressRow.FkCountry.AsString; }
 		}

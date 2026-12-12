@@ -16,7 +16,7 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS
 		{
 		}
 		//___________________________________________________________________________________________________________________________________________
-		public string SubItemText
+		public string Text
 		{
 			get
 			{

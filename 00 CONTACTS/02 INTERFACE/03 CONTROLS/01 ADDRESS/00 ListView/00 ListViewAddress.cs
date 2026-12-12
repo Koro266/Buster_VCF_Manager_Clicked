@@ -45,7 +45,7 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTVIEW
 			foreach ( BASE_ROW base_row in base_rows.Values )
 			{
 				ConstructColumns( ( ADDRESS_ROW )base_row );
-				base.SetRootItem( _PkAddress.ItemText, base_row );
+				base.SetRootItem( _PkAddress.Text, base_row );
 				DisplayAddressRow();
 				base.IncrementIndex();
 			}
@@ -53,15 +53,15 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTVIEW
 		//___________________________________________________________________________________________________________________________________________
 		private void DisplayAddressRow()
 		{
-			NextSubItem = _Street.SubItemText;
-			NextSubItem = _City.SubItemText;
-			NextSubItem = _Metro.SubItemText;
-			NextSubItem = _Postal.SubItemText;
-			NextSubItem = _Extensions.SubItemText;
-			NextSubItem = _PkNation.SubItemText;
-			NextSubItem = _Country.SubItemText;
-			NextSubItem = _IsoCodes.SubItemText;
-			NextSubItem = _Notes.SubItemText;
+			NextSubItem = _Street.Text;
+			NextSubItem = _City.Text;
+			NextSubItem = _Metro.Text;
+			NextSubItem = _Postal.Text;
+			NextSubItem = _Extensions.Text;
+			NextSubItem = _PkNation.Text;
+			NextSubItem = _Country.Text;
+			NextSubItem = _IsoCodes.Text;
+			NextSubItem = _Notes.Text;
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void ConstructColumns( ADDRESS_ROW address_row )

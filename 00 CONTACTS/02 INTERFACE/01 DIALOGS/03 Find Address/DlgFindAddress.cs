@@ -1,5 +1,5 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
-//LOCAL INTERFACE
+//INTERFACE
 using LISTVIEW_ADDRESS	= CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTVIEW.ListViewAddress;
 //LOCAL ADDRESS
 using ADDRESS_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;

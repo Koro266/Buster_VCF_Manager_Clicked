@@ -17,7 +17,7 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS
 			AddressRow = address_row;
 		}
 		//___________________________________________________________________________________________________________________________________________
-		public string ItemText
+		public string Text
 		{
 			get { return AddressRow.PkAddress.AsString; }
 		}

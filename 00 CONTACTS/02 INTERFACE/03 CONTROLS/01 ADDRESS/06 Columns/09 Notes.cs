@@ -16,7 +16,7 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS
 		{
 		}
 		//___________________________________________________________________________________________________________________________________________
-		public string SubItemText
+		public string Text
 		{
 			get
 			{
@@ -25,6 +25,7 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS
 				s = this.Rule;
 				s = base.RealiseAddressRule( s );
 				s = this.RemoveUnusedCodes( s );
+				s = s == String.Empty ? _UnValue : s;
 
 				return s;
 			}

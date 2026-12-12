@@ -5,9 +5,8 @@ using BASE_ROW			= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 using INT_32			= CONTACTS.GLOBAL.DATABASE.COLUMN.Integer_32;
 //LOCAL
 using ADDRESS_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
-using BASE_ADDRESS		= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.BaseAddress;
-using ADDRESS_SELECT	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Database.Select;
 //INTERFACE
+using LBX_CONTROL		= CONTACTS.INTERFACE.CONTROLS.ListBoxControl;
 using STREET			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col1_Street;
 using CITY				= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col2_City;
 using METRO				= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col3_Metro;
@@ -18,18 +17,17 @@ using PK_ADDRESS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col0_PkAddress;
 using PK_NATION			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col6_PkCountry;
 //PERSON_X_ADDRESS
 using XADDRESS_ROW		= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Row;
-using XADDRESS_SELECT	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Select;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTBOX
 {
 	//___________________________________________________________________________________________________________________________________________
-	public class ListBoxAddress : BASE_ADDRESS
+	public partial class ListBoxAddress : LBX_CONTROL
 	{
-		private ListBox _ListBoxAddress;
+//		LBX_CONTROL _LbxControl;
 		private int _FkPerson;
 		private int _FkAddress;
-
+		
 		private SCOPE _Scope = SCOPE.Zero;
 		private Dictionary<int, BASE_ROW> _BaseRows;
 		private XADDRESS_ROW _XAddressRow;
@@ -45,24 +43,12 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTBOX
 		private PK_NATION	_PkNation;
 
 		//___________________________________________________________________________________________________________________________________________
-		public ListBoxAddress( ListBox list_box, int fk_person ) : base()
+		public ListBoxAddress( ListBox list_box, int fk_person ) : base( list_box )
 		{
-			LbxAddress = list_box;
 			FkPerson = fk_person;
 			BaseRows = RetrieveBaseRows;
 			Scope = DetermineScope;
 			AddressRow = RetrieveAddressRow;
-			InitialiseAddressComponents();
-			InsertLineValues();
-		}
-		//___________________________________________________________________________________________________________________________________
-		/// <summary>
-		/// Gets/sets ListBox control.
-		/// </summary>
-		private ListBox LbxAddress
-		{
-			get { return _ListBoxAddress; }
-			set { _ListBoxAddress = value; }
 		}
 		//___________________________________________________________________________________________________________________________________
 		/// <summary>
@@ -130,56 +116,6 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTBOX
 				InsertLineValues();
 			}
 		}
-		//___________________________________________________________________________________________________________________________________
-		/// <summary>
-		/// Retrieves 0, 1, or more P_X_A rows attached to a person from the DB.
-		/// </summary>
-		private Dictionary<int, BASE_ROW> RetrieveBaseRows
-		{
-			get { return new XADDRESS_SELECT.ByPkPerson( FkPerson ).Execute; }
-		}
-		//___________________________________________________________________________________________________________________________________
-		/// <summary>
-		/// Defines the 'breadth' of the job that the control has to deal with.
-		/// </summary>
-		private SCOPE DetermineScope
-		{
-			get
-			{
-				switch ( _BaseRows.Count )
-				{
-					case 0:
-						//There are no addresses attached to the person.
-						return SCOPE.Zero;
-
-					case 1:
-						//There is exactly 1 address attached to the person, retrieve and recast that row.
-						XAddressRow = ( XADDRESS_ROW )_BaseRows.Values.First();
-						return SCOPE.One;
-
-					case > 1:
-						//There are 2+ addresses attached to the person, retrieve and recast the first row. 
-						XAddressRow = ( XADDRESS_ROW )_BaseRows.Values.First();
-						return SCOPE.Many;
-				}
-
-				return SCOPE.Zero;
-			}
-		}
-		//___________________________________________________________________________________________________________________________________
-		/// <summary>
-		/// Scope defines the 'breadth' of the job that the control has to deal with.
-		/// </summary>
-		private ADDRESS_ROW RetrieveAddressRow
-		{
-			get
-			{
-				if ( _Scope == SCOPE.Zero )
-					return new ADDRESS_SELECT.DefaultAddress().Execute;
-				else
-					return new ADDRESS_SELECT.ByPkAddress( _XAddressRow.FkAddress.Value ).Execute;
-			}
-		}
 		//___________________________________________________________________________________________________________________________________________
 		private void InitialiseAddressComponents()
 		{
@@ -195,15 +131,14 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTBOX
 		//___________________________________________________________________________________________________________________________________________
 		private void InsertLineValues()
 		{
-			LbxAddress.Items.Clear();
-			//_Street.InsertLineValue( LbxAddress );
-			//_City.InsertLineValue( LbxAddress );
-			//_Metro.InsertLineValue( LbxAddress );
-			//_Postal.InsertLineValue( LbxAddress );
-			//_Extensions.InsertLineValue( LbxAddress );
-			//_Country.InsertLineValue( LbxAddress );
-			//_PkAddress.InsertLineValue( LbxAddress );
-			//_PkNation.InsertLineValue( LbxAddress );
+			base.AddItem( _Street.Text );
+			base.AddItem( _City.Text );
+			base.AddItem( _Metro.Text );
+			base.AddItem( _Postal.Text );
+			base.AddItem( _Extensions.Text );
+			base.AddItem( _Country.Text );
+			base.AddItem( _PkAddress.Text );
+			base.AddItem( _PkNation.Text );
 		}
 	}
 }
