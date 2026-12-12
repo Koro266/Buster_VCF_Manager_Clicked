@@ -8,14 +8,14 @@ using ADDRESS_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
 using BASE_ADDRESS		= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.BaseAddress;
 using ADDRESS_SELECT	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Database.Select;
 //INTERFACE
-using STREET			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTBOX.Index01_Street;
-using CITY				= CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTBOX.Index02_City;
-using METRO				= CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTBOX.Index03_Metro;
-using POSTAL			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTBOX.Index04_Postal;
-using EXTENSIONS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTBOX.Index05_Extensions;
-using COUNTRY			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTBOX.Index06_Country;
-using PK_ADDRESS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTBOX.Index07_PkAddress;
-using PK_NATION			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTBOX.Index08_PkNation;
+using STREET			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col1_Street;
+using CITY				= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col2_City;
+using METRO				= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col3_Metro;
+using POSTAL			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col4_Postal;
+using EXTENSIONS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col5_Extensions;
+using COUNTRY			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col7_Country;
+using PK_ADDRESS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col0_PkAddress;
+using PK_NATION			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col6_PkCountry;
 //PERSON_X_ADDRESS
 using XADDRESS_ROW		= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Row;
 using XADDRESS_SELECT	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Select;
@@ -196,14 +196,14 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTBOX
 		private void InsertLineValues()
 		{
 			LbxAddress.Items.Clear();
-			_Street.InsertLineValue( LbxAddress );
-			_City.InsertLineValue( LbxAddress );
-			_Metro.InsertLineValue( LbxAddress );
-			_Postal.InsertLineValue( LbxAddress );
-			_Extensions.InsertLineValue( LbxAddress );
-			_Country.InsertLineValue( LbxAddress );
-			_PkAddress.InsertLineValue( LbxAddress );
-			_PkNation.InsertLineValue( LbxAddress );
+			//_Street.InsertLineValue( LbxAddress );
+			//_City.InsertLineValue( LbxAddress );
+			//_Metro.InsertLineValue( LbxAddress );
+			//_Postal.InsertLineValue( LbxAddress );
+			//_Extensions.InsertLineValue( LbxAddress );
+			//_Country.InsertLineValue( LbxAddress );
+			//_PkAddress.InsertLineValue( LbxAddress );
+			//_PkNation.InsertLineValue( LbxAddress );
 		}
 	}
 }

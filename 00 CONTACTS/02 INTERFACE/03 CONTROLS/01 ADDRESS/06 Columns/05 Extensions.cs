@@ -7,15 +7,15 @@ using BASE_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.BaseAddress;
 using ADDRESS_ROW	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTVIEW
+namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS
 {
 	//___________________________________________________________________________________________________________________________________________
-	public class Col1_Street : BASE_ROW
+	public class Col5_Extensions : BASE_ROW
 	{
-		private static string _UnValue = "no street data";
+		private static string _UnValue = "no extensions";
 
 		//___________________________________________________________________________________________________________________________________________
-		public Col1_Street( ADDRESS_ROW address_row ) : base( address_row )
+		public Col5_Extensions( ADDRESS_ROW address_row ) : base( address_row )
 		{
 		}
 		//___________________________________________________________________________________________________________________________________________
@@ -32,26 +32,27 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTVIEW
 
 				return s;
 			}
+
 		}
 		//___________________________________________________________________________________________________________________________________
 		/// <summary>
-		/// Returns an address rule that assembles a 'default' street address.
-		/// If all columns are null, returns "no street data".
+		/// Returns an address rule that assembles a 'default' extensions line.
+		/// If all columns are null, returns "no extensions".
 		/// </summary>
-		private string Rule
+		public string Rule
 		{
-			get { return HouseNumber + StreetName + StreetType + Compass; }
+			get { return Assemblage + Level + Unit + Extensions; }
 		}
 		//___________________________________________________________________________________________________________________________________________
 		/// <summary>
-		/// Remove unused/unreplaced RECON codes from the result string.
+		/// Remove unused RECON codes for the result string.
 		/// </summary>
 		private string RemoveUnusedCodes( string s )
 		{
-			s = s.Replace( this.HouseNumber,	String.Empty );
-			s = s.Replace( this.StreetName,		String.Empty );
-			s = s.Replace( this.StreetType,		String.Empty );
-			s = s.Replace( this.Compass,		String.Empty );
+			s = s.Replace( this.Assemblage, String.Empty );
+			s = s.Replace( this.Level, String.Empty );
+			s = s.Replace( this.Unit, String.Empty );
+			s = s.Replace( this.Extensions, String.Empty );
 
 			return s;
 		}
@@ -59,9 +60,9 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTVIEW
 		/// <summary>
 		/// Override all the base class reconstruction codes that need a specific function in this class. 
 		/// </summary>
-		override public string HouseNumber		{ get { return base.HouseNumber + CONST.OneSpace; } }
-		override public string StreetName		{ get { return base.StreetName + CONST.OneSpace; } }
-		override public string StreetType		{ get { return base.StreetType + CONST.OneSpace; } }
-		override public string Compass			{ get { return base.Compass; } }
+		override public string Assemblage	{ get { return base.Assemblage + CONST.OneSpace; } }
+		override public string Level		{ get { return base.Level + CONST.OneSpace; } }
+		override public string Unit			{ get { return base.Unit + CONST.OneSpace; } }
+		override public string Extensions	{ get { return base.Extensions + CONST.OneSpace; } }
 	}
 }

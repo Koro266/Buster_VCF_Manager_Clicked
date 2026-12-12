@@ -1,21 +1,18 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
-//GLOBAL
-using SHORT_TXT		= CONTACTS.GLOBAL.DATABASE.COLUMN.Short_Text;
-using CONST			= CONTACTS.GLOBAL.VALUES.CONSTANT.Preset;
 //LOCAL
-using BASE_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.BaseAddress;	
 using ADDRESS_ROW	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
+using BASE_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.BaseAddress;	
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTVIEW
+namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS
 {
 	//___________________________________________________________________________________________________________________________________________
-	public class Col5_Extensions : BASE_ROW
+	public class Col9_Notes : BASE_ROW
 	{
-		private static string _UnValue = "no extensions";
-
+		private static string _UnValue = "no notes";
+		
 		//___________________________________________________________________________________________________________________________________________
-		public Col5_Extensions( ADDRESS_ROW address_row ) : base( address_row )
+		public Col9_Notes( ADDRESS_ROW address_row ) : base( address_row )
 		{
 		}
 		//___________________________________________________________________________________________________________________________________________
@@ -28,7 +25,6 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTVIEW
 				s = this.Rule;
 				s = base.RealiseAddressRule( s );
 				s = this.RemoveUnusedCodes( s );
-				s = SHORT_TXT.RectifyString( s );
 
 				return s;
 			}
@@ -36,12 +32,12 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTVIEW
 		}
 		//___________________________________________________________________________________________________________________________________
 		/// <summary>
-		/// Returns an address rule that assembles a 'default' extensions line.
-		/// If all columns are null, returns "no extensions".
+		/// Returns an address rule that assembles a 'default' notes.
+		/// If all columns are null, returns "no notes".
 		/// </summary>
 		public string Rule
 		{
-			get { return Assemblage + Level + Unit + Extensions; }
+			get { return Notes; }
 		}
 		//___________________________________________________________________________________________________________________________________________
 		/// <summary>
@@ -49,10 +45,7 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTVIEW
 		/// </summary>
 		private string RemoveUnusedCodes( string s )
 		{
-			s = s.Replace( this.Assemblage, String.Empty );
-			s = s.Replace( this.Level, String.Empty );
-			s = s.Replace( this.Unit, String.Empty );
-			s = s.Replace( this.Extensions, String.Empty );
+			s = s.Replace( this.Notes, String.Empty );
 
 			return s;
 		}
@@ -60,9 +53,6 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTVIEW
 		/// <summary>
 		/// Override all the base class reconstruction codes that need a specific function in this class. 
 		/// </summary>
-		override public string Assemblage	{ get { return base.Assemblage + CONST.OneSpace; } }
-		override public string Level		{ get { return base.Level + CONST.OneSpace; } }
-		override public string Unit			{ get { return base.Unit + CONST.OneSpace; } }
-		override public string Extensions	{ get { return base.Extensions + CONST.OneSpace; } }
+		override public string Notes	{ get { return base.Notes; } }
 	}
 }
