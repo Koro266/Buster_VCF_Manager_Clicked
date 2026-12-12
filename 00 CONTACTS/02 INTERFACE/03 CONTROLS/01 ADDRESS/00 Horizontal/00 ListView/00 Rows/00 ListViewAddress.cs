@@ -45,29 +45,26 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW
 			int item_index = 0;
 			base.InitialiseControl();
 
-			foreach ( KeyValuePair<int, BASE_ROW> row in base_rows )
+			foreach ( BASE_ROW base_row in base_rows.Values )
 			{
-				ConstructColumns( ( ADDRESS_ROW )row.Value );
-
-				LVW_ITEM lvw_item = base.SetRootItem( _PkAddress.ItemText, row );
-				//lvw_item.Tag = address_row;
-
+				ConstructColumns( ( ADDRESS_ROW )base_row );
+				base.SetRootItem( _PkAddress.ItemText, base_row );
 				DisplayAddressRow();
-				base.SubItemIndex = ++item_index;
+				base.SubItemIndex = item_index++;
 			}
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void DisplayAddressRow()
 		{
-			AddSubItem = _Street.SubItemText;
-			AddSubItem = _City.SubItemText;
-			AddSubItem = _Metro.SubItemText;
-			AddSubItem = _Postal.SubItemText;
-			AddSubItem = _Extensions.SubItemText;
-			AddSubItem = _PkNation.SubItemText;
-			AddSubItem = _Country.SubItemText;
-			AddSubItem = _IsoCodes.SubItemText;
-			AddSubItem = _Notes.SubItemText;
+			NextSubItem = _Street.SubItemText;
+			NextSubItem = _City.SubItemText;
+			NextSubItem = _Metro.SubItemText;
+			NextSubItem = _Postal.SubItemText;
+			NextSubItem = _Extensions.SubItemText;
+			NextSubItem = _PkNation.SubItemText;
+			NextSubItem = _Country.SubItemText;
+			NextSubItem = _IsoCodes.SubItemText;
+			NextSubItem = _Notes.SubItemText;
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void ConstructColumns( ADDRESS_ROW address_row )

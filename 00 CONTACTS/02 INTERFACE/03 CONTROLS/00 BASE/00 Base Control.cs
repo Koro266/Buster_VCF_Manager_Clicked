@@ -33,7 +33,7 @@ namespace CONTACTS.INTERFACE.CONTROLS
 	public class ListViewControl : BaseControl<ListView>
 	{
 		private ListViewItem _ListViewItem;
-		private int _SubItemIndex = -1;
+		private int _SubItemIndex;
 
 		//___________________________________________________________________________________________________________________________________________________
 		public ListViewControl( ListView list_view ) : base( list_view )
@@ -43,6 +43,7 @@ namespace CONTACTS.INTERFACE.CONTROLS
 		//___________________________________________________________________________________________________________________________________________________
 		protected void InitialiseControl()
 		{
+			_SubItemIndex = 0;
 			LvwControl.Items.Clear();
 		}
 		//___________________________________________________________________________________________________________________________________________________
@@ -51,14 +52,14 @@ namespace CONTACTS.INTERFACE.CONTROLS
 			LvwControl.View = View.Details;
 		}
 		//___________________________________________________________________________________________________________________________________________
-		protected void SetRootItem(string parent_item_value, BASE_ROW base_row )
+		public void SetRootItem( string root_item_text, BASE_ROW base_row )
 		{
-			_ListViewItem = new LVW_ITEM( parent_item_value );
+			_ListViewItem = new LVW_ITEM( root_item_text );
 			_ListViewItem.Tag = base_row;
 			LvwControl.Items.Add( _ListViewItem );
 		}
 		//___________________________________________________________________________________________________________________________________________
-		protected string AddSubItem
+		protected string NextSubItem
 		{
 			set 
 			{
