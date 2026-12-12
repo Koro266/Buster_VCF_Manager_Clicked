@@ -1,11 +1,5 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //SYSTEM
-using CONTACTS.GLOBAL.DATABASE.COLUMN;
-using System.Reflection.Emit;
-using System.Windows.Forms;
-using static CONTACTS.LOCAL.TERTIARY.ADDRESS.Database.Like;
-
-using static CONTACTS.LOCAL.TERTIARY.ADDRESS.Database.Select.Unique;
 
 //GLOBAL
 using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
@@ -121,28 +115,36 @@ namespace CONTACTS.INTERFACE.CONTROLS
 	#endregion
 
 
-
-
-	//___________________________________________________________________________________________________________________________________________________
-	public class ComboBoxControl : BaseControl<ComboBox>
-	{
-		private BASE_ROW _Row;
-
-		//___________________________________________________________________________________________________________________________________________________
-		public ComboBoxControl( ComboBox combo_box, BASE_ROW base_row ) : base( combo_box )
-		{
-			_Row = base_row;
-		}
-	}
+	#region TEXT_BOX
 	//___________________________________________________________________________________________________________________________________________________
 	public class TextBoxControl : BaseControl<TextBox>
 	{
-		private BASE_ROW _Row;
-
 		//___________________________________________________________________________________________________________________________________________________
-		public TextBoxControl( TextBox text_box , BASE_ROW base_row ) : base( text_box )
+		public TextBoxControl( TextBox text_box ) : base( text_box )
 		{
-			_Row = base_row;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		public void PutText( string value )
+		{
+			TbxControl.Text = value;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private TextBox TbxControl
+		{
+			get { return ( TextBox )base.GetControl; }
 		}
 	}
+	#endregion
+
+
+	#region COMBO_BOX
+	//___________________________________________________________________________________________________________________________________________________
+	public class ComboBoxControl : BaseControl<ComboBox>
+	{
+		//___________________________________________________________________________________________________________________________________________________
+		public ComboBoxControl( ComboBox combo_box ) : base( combo_box )
+		{
+		}
+	}
+	#endregion
 }
