@@ -1,6 +1,6 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //LOCAL INTERFACE
-using LISTVIEW_ADDRESS	= CONTACTS.INTERFACE.CONTROLS.ADDRESS.HORIZONTAL.LISTVIEW.ListViewAddress;
+using LISTVIEW_ADDRESS	= CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTVIEW.ListViewAddress;
 //LOCAL ADDRESS
 using ADDRESS_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
 using SELECT_ADDRESS	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Database.Select;

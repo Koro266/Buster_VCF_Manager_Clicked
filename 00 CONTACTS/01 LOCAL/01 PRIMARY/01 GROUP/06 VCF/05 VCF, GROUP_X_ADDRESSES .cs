@@ -9,7 +9,7 @@ using XADDRESS_ROW		= CONTACTS.LOCAL.SECONDARY.GROUP.XADDRESS.Row;
 using ADDRESS_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
 using SELECT_ADDRESS	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Database.Select;
 using SELECT_XADDRESS	= CONTACTS.LOCAL.SECONDARY.GROUP.XADDRESS.Database.Select;
-using VCF_ADDRESS		= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.HORIZONTAL.VCF.VcfAddress;
+using VCF_ADDRESS		= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.VCF.VcfAddress;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.LOCAL.PRIMARY.GROUP.VCF

@@ -39,6 +39,7 @@ namespace CONTACTS.INTERFACE.CONTROLS
 		public ListViewControl( ListView list_view ) : base( list_view )
 		{
 			SetControlProperties();
+			InitialiseControl();
 		}
 		//___________________________________________________________________________________________________________________________________________________
 		protected void InitialiseControl()
@@ -50,6 +51,11 @@ namespace CONTACTS.INTERFACE.CONTROLS
 		private void SetControlProperties()
 		{
 			LvwControl.View = View.Details;
+		}
+		//___________________________________________________________________________________________________________________________________________________
+		protected void IncrementIndex()
+		{
+			_SubItemIndex += 1;
 		}
 		//___________________________________________________________________________________________________________________________________________
 		public void SetRootItem( string root_item_text, BASE_ROW base_row )
