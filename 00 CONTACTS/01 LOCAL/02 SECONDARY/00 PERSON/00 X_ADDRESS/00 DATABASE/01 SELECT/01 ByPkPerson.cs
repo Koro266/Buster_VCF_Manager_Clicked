@@ -1,10 +1,10 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
-using BASE_ROW = CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
-//___________________________________________________________________________________________________________________________________________________
+using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 //LOCAL
-using FK_PERSON = CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Column.FK_Person;
-using READER	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.PersonAddressReader;
+using FK_PERSON		= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Column.FK_Person;
+using READER		= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.PersonAddressReader;
+using XADDRESS_ROW	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Row;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS

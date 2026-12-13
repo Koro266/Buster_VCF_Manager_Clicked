@@ -10,6 +10,7 @@ using XADDRESS_INSERT	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Insert
 //INTERFACE
 using FIND_ADDRESS		= CONTACTS.INTERFACE.DIALOGS.DlgFindAddress;
 using LBX_ADDRESS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTBOX.ListBoxAddress;
+using TBX_ADDRESS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.TEXTBOX.TextBoxAddress;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONNECTORS
@@ -22,12 +23,12 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 
 		private PERSON_ROW _PersonRow = new PERSON_SELECT.DefaultPerson().Execute;
 		private LBX_ADDRESS _LbxAddress;
+		private TBX_ADDRESS _TbxAddress;
 
 		private string _FormHeaderText = "Person_X_Address Connector";
 		private string _MsgConnectionSuccess = "Connect Person to Address successful.";
 		private string _MsgConnectionFailed = "Connect Person to Address failed.";
 		private string _MsgAlreadyConnected = "Address already connected ... .";
-
 		#endregion
 
 
@@ -168,8 +169,10 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			FormHeader = _FormHeaderText;
 			_Messenger = new MESSENGER( this.tbx_Messages );
 			_LbxAddress = new LBX_ADDRESS( lbx_Address, PkPerson );
+			_TbxAddress = new TBX_ADDRESS( tbx_Address_1, LbxAddress.AddressRow.PkAddress.Value );
 			AddressCount = LbxAddress.RowCountAsString;
 			DisplayPerson();
+			_TbxAddress.DisplayPersonAddressRows( PkPerson );
 		}
 		#endregion
 	}

@@ -24,7 +24,6 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTBOX
 	//___________________________________________________________________________________________________________________________________________
 	public partial class ListBoxAddress : LBX_CONTROL
 	{
-//		LBX_CONTROL _LbxControl;
 		private int _FkPerson;
 		private int _FkAddress;
 		

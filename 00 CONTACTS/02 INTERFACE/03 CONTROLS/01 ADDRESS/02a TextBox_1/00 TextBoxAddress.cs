@@ -1,19 +1,21 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
-using System.Text.RegularExpressions;
+//GLOBAL
+using BASE_ROW			= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 //LOCAL
 using ADDRESS_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
+using XADDRESS_ROW		= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Row;
 using TBX_CONTROL		= CONTACTS.INTERFACE.CONTROLS.TextBoxControl;
-using STREET			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col1_Street;
 using CITY				= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col2_City;
-using METRO				= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col3_Metro;
-using POSTAL			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col4_Postal;
-using EXTENSIONS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col5_Extensions;
 using COUNTRY			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col7_Country;
+using EXTENSIONS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col5_Extensions;
+using METRO				= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col3_Metro;
 using PK_ADDRESS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col0_PkAddress;
 using PK_NATION			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col6_PkCountry;
+using POSTAL			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col4_Postal;
+using STREET			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col1_Street;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.TEXTBOX
+namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.TEXTBOX
 {
 	//___________________________________________________________________________________________________________________________________________
 	public partial class TextBoxAddress : TBX_CONTROL
@@ -30,24 +32,37 @@ namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.TEXTBOX
 		private PK_NATION	_PkNation;
 
 		//___________________________________________________________________________________________________________________________________________
-		public TextBoxAddress( ADDRESS_ROW address_row, TextBox text_box ) : base( text_box )
+		public TextBoxAddress( TextBox text_box, int fk_address ) : base( text_box )
 		{
-			AddressRow = address_row;
-			text_box.Multiline = true;
+			AddressRow = GetAddressRow( fk_address );
+		}
+		//___________________________________________________________________________________________________________________________________
+		public void DisplayAddressRow()
+		{
+			base.GetControl.Multiline = false;
+			InitialiseAddressComponents();
+			InsertLinearText();
+		}
+		//___________________________________________________________________________________________________________________________________
+		public void DisplayPersonAddressRows(int pk_person)
+		{
+			base.GetControl.Multiline = true;
+
+			Dictionary<int, BASE_ROW> rows = GetAddressRows( pk_person );
+			foreach ( KeyValuePair<int, BASE_ROW> row in rows )
+			{
+				AddressRow = ( XADDRESS_ROW )row;
+				DisplayAddressRow();
+			}
 		}
 		//___________________________________________________________________________________________________________________________________
 		/// <summary>
 		/// Gets/Sets the Address row defined by the x_address_row.
 		/// </summary>
-		public ADDRESS_ROW AddressRow
+		private ADDRESS_ROW AddressRow
 		{
 			get { return _AddressRow; }
-			set
-			{
-				_AddressRow = value;
-				InitialiseAddressComponents();
-				InsertTextValues();
-			}
+			set { _AddressRow = value; }
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void InitialiseAddressComponents()
@@ -62,16 +77,19 @@ namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.TEXTBOX
 			_PkNation	= new PK_NATION( AddressRow );
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private void InsertTextValues()
+		private void InsertLinearText()
 		{
-			base.PutText( _Street.Text );
-			base.PutText( _City.Text );
-			base.PutText( _Metro.Text );
-			base.PutText( _Postal.Text );
-			base.PutText( _Extensions.Text );
-			base.PutText( _Country.Text );
-			base.PutText( _PkAddress.Text );
-			base.PutText( _PkNation.Text );
+			string s =
+				$"{_Street.Text} " +
+				$"{_City.Text} " +
+				$"{_Metro.Text} " +
+				$"{_Postal.Text} " +
+				$"{_Extensions.Text} " +
+				$"{_Country.Text} " +
+				$"(PK Address = {_PkAddress.Text})" +
+				$"(PK Nation = {_PkNation.Text})";
+
+			base.PutText( s );
 		}
 	}
 }

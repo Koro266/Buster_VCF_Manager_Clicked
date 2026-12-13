@@ -1,6 +1,6 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
-using BASE_ROW = CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
+using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 //___________________________________________________________________________________________________________________________________________________
 //LOCAL
 using FK_ADDRESS	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Column.FK_Address;

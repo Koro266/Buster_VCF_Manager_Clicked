@@ -1,11 +1,9 @@
 ﻿
 //___________________________________________________________________________________________________________________________________________________
 using System.Data.OleDb;
-using static CONTACTS.LOCAL.PRIMARY.PERSON.Column;
-
 //GLOBAL
-using BASE_READER	= CONTACTS.GLOBAL.DATABASE.READ.BaseReader;
 using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
+using BASE_READER	= CONTACTS.GLOBAL.DATABASE.READ.BaseReader;
 //LOCAL
 using FIELD			= CONTACTS.LOCAL.PRIMARY.PERSON.Column;
 using ORDINAL		= CONTACTS.LOCAL.PRIMARY.PERSON.Constants.OrdinalByName;
