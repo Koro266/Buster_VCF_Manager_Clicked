@@ -1,13 +1,13 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //LOCAL
+using BASE_COLUMN	= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.BaseAddress;	
 using ADDRESS_ROW	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
-using BASE_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.BaseAddress;	
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS
 {
 	//___________________________________________________________________________________________________________________________________________
-	public class Col9_Notes : BASE_ROW
+	public class Col9_Notes : BASE_COLUMN
 	{
 		private static string _UnValue = "no notes";
 		

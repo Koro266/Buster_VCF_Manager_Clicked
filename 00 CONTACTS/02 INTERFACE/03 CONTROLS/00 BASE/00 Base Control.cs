@@ -129,6 +129,11 @@ namespace CONTACTS.INTERFACE.CONTROLS
 			TbxControl.Text = value;
 		}
 		//___________________________________________________________________________________________________________________________________________
+		public void PutLine( string value )
+		{
+			TbxControl.AppendText( value + Environment.NewLine );
+		}
+		//___________________________________________________________________________________________________________________________________________
 		private TextBox TbxControl
 		{
 			get { return ( TextBox )base.GetControl; }

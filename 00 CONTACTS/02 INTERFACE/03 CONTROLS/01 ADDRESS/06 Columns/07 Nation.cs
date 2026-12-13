@@ -3,13 +3,13 @@
 using CONST			= CONTACTS.GLOBAL.VALUES.CONSTANT.Preset;
 //LOCAL
 using ADDRESS_ROW	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
-using BASE_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.BaseAddress;	
+using BASE_COLUMN	= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.BaseAddress;	
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS
 {
 	//___________________________________________________________________________________________________________________________________________
-	public class Col7_Country : BASE_ROW
+	public class Col7_Country : BASE_COLUMN
 	{
 		//___________________________________________________________________________________________________________________________________________
 		public Col7_Country( ADDRESS_ROW address_row ) : base( address_row )

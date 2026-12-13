@@ -36,17 +36,18 @@ namespace CONTACTS.LOCAL.PRIMARY.PERSON.VCF
 		//___________________________________________________________________________________________________________________________________________
 		public void AppendLines( VCF_TEXT vcf_text )
 		{
-			Dictionary<int, XADDRESS_ROW> person_x_addresses = new SELECT_XADDRESS.ByPkPerson( _Person.PkPerson.Value ).Execute;
-			if ( person_x_addresses.Count == 0 )
-				return;
+			//TODO: This is a casting problem
+			//Dictionary<int, XADDRESS_ROW> person_x_addresses = new SELECT_XADDRESS.ByPkPerson( _Person.PkPerson.Value ).Execute;
+			//if ( person_x_addresses.Count == 0 )
+			//	return;
 
-			_VcfText = vcf_text;
-			foreach ( var kvp in person_x_addresses )
-			{
-				XADDRESS_ROW pxa = ( XADDRESS_ROW )kvp.Value;
-				_Address = new SELECT_ADDRESS.FullyQualifiedAddress( pxa.FkAddress.Value ).Execute;
-				AppendAddressLines( new VCF_ADDRESS( _Address ).RealiseAddressRule );
-			}
+			//_VcfText = vcf_text;
+			//foreach ( var kvp in person_x_addresses )
+			//{
+			//	XADDRESS_ROW pxa = ( XADDRESS_ROW )kvp.Value;
+			//	_Address = new SELECT_ADDRESS.FullyQualifiedAddress( pxa.FkAddress.Value ).Execute;
+			//	AppendAddressLines( new VCF_ADDRESS( _Address ).RealiseAddressRule );
+			//}
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void AppendAddressLines(string vcf_realisation )

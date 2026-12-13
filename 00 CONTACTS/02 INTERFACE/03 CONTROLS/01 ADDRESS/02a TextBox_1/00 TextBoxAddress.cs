@@ -4,15 +4,16 @@ using BASE_ROW			= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 //LOCAL
 using ADDRESS_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
 using XADDRESS_ROW		= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Row;
+//INTERFACE
 using TBX_CONTROL		= CONTACTS.INTERFACE.CONTROLS.TextBoxControl;
+using PK_ADDRESS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col0_PkAddress;
+using STREET			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col1_Street;
 using CITY				= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col2_City;
 using COUNTRY			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col7_Country;
 using EXTENSIONS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col5_Extensions;
 using METRO				= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col3_Metro;
-using PK_ADDRESS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col0_PkAddress;
 using PK_NATION			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col6_PkCountry;
 using POSTAL			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col4_Postal;
-using STREET			= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS.Col1_Street;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.TEXTBOX
@@ -20,6 +21,7 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.TEXTBOX
 	//___________________________________________________________________________________________________________________________________________
 	public partial class TextBoxAddress : TBX_CONTROL
 	{
+		private XADDRESS_ROW _XAddressRow;
 		private ADDRESS_ROW _AddressRow;
 
 		private STREET		_Street;
@@ -48,11 +50,15 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.TEXTBOX
 		{
 			base.GetControl.Multiline = true;
 
-			Dictionary<int, BASE_ROW> rows = GetAddressRows( pk_person );
-			foreach ( KeyValuePair<int, BASE_ROW> row in rows )
+			//This assembles a collection of Person_X_Address row
+			Dictionary<int, BASE_ROW> rows = GetPersonAddressRows( pk_person );
+			foreach ( KeyValuePair<int, BASE_ROW> kvp in rows )
 			{
-				AddressRow = ( XADDRESS_ROW )row;
-				DisplayAddressRow();
+				//This converts them to Address rows & display them.
+				XADDRESS_ROW xaddress_row = ( XADDRESS_ROW )kvp.Value;
+				AddressRow = GetAddressRow( xaddress_row.FkAddress.Value );
+				InitialiseAddressComponents();
+				InsertLinearText();
 			}
 		}
 		//___________________________________________________________________________________________________________________________________
@@ -63,6 +69,15 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.TEXTBOX
 		{
 			get { return _AddressRow; }
 			set { _AddressRow = value; }
+		}
+		//___________________________________________________________________________________________________________________________________
+		/// <summary>
+		/// Gets/Sets the Address row defined by the x_address_row.
+		/// </summary>
+		private XADDRESS_ROW XAddressRow
+		{
+			get { return _XAddressRow; }
+			set { _XAddressRow = value; }
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void InitialiseAddressComponents()
@@ -85,11 +100,11 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.TEXTBOX
 				$"{_Metro.Text} " +
 				$"{_Postal.Text} " +
 				$"{_Extensions.Text} " +
-				$"{_Country.Text} " +
-				$"(PK Address = {_PkAddress.Text})" +
-				$"(PK Nation = {_PkNation.Text})";
+				$"{_Country.Text}   " +
+				$"(PK Address = {_PkAddress.Text} " +
+				$"PK Nation = {_PkNation.Text})";
 
-			base.PutText( s );
+			base.PutLine( s );
 		}
 	}
 }

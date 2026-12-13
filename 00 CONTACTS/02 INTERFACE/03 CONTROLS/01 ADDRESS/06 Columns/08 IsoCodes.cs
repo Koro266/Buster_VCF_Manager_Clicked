@@ -2,14 +2,14 @@
 //GLOBAL
 using CONST			= CONTACTS.GLOBAL.VALUES.CONSTANT.Preset;
 //LOCAL
-using BASE_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.BaseAddress;	
+using BASE_COLUMN	= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.BaseAddress;	
 using ADDRESS_ROW	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS
 {
 	//___________________________________________________________________________________________________________________________________________
-	public class Col8_IsoCodes : BASE_ROW
+	public class Col8_IsoCodes : BASE_COLUMN
 	{
 		//___________________________________________________________________________________________________________________________________________
 		public Col8_IsoCodes( ADDRESS_ROW address_row ) : base( address_row )

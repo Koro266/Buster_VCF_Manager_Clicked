@@ -19,7 +19,7 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.TEXTBOX
 			return new ADDRESS_SELECT.ByPkAddress( fk_address ).Execute;
 		}
 		//___________________________________________________________________________________________________________________________________
-		private Dictionary<int, BASE_ROW> GetAddressRows( int fk_person )
+		private Dictionary<int, BASE_ROW> GetPersonAddressRows( int fk_person )
 		{
 			return new XADDRESS_SELECT.ByPkPerson( fk_person ).Execute;
 		}

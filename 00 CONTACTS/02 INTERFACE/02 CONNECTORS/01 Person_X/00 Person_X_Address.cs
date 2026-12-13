@@ -171,7 +171,6 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			_LbxAddress = new LBX_ADDRESS( lbx_Address, PkPerson );
 			_TbxAddress = new TBX_ADDRESS( tbx_Address_1, LbxAddress.AddressRow.PkAddress.Value );
 			AddressCount = LbxAddress.RowCountAsString;
-			DisplayPerson();
 			_TbxAddress.DisplayPersonAddressRows( PkPerson );
 		}
 		#endregion
