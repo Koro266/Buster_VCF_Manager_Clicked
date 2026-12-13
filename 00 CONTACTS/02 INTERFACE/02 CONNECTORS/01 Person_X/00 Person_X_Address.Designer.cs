@@ -45,7 +45,6 @@
 			mnu_ConnectPersonXAddress = new ToolStripMenuItem();
 			mnu_DisconnectPersonXAddress = new ToolStripMenuItem();
 			_Tool_Tips = new ToolTip( components );
-			tbx_Address_1 = new TextBox();
 			grp_Person.SuspendLayout();
 			grp_Address.SuspendLayout();
 			mnu_Strip.SuspendLayout();
@@ -115,7 +114,7 @@
 			grp_Address.Controls.Add( btn_PreviousAddress );
 			grp_Address.Controls.Add( lbx_Address );
 			grp_Address.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
-			grp_Address.Location = new Point( 3, 226 );
+			grp_Address.Location = new Point( 16, 118 );
 			grp_Address.Name = "grp_Address";
 			grp_Address.Size = new Size( 356, 222 );
 			grp_Address.TabIndex = 1;
@@ -150,7 +149,7 @@
 			// 
 			btn_Close.Font = new Font( "Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point );
 			btn_Close.ForeColor = Color.Maroon;
-			btn_Close.Location = new Point( 226, 487 );
+			btn_Close.Location = new Point( 239, 379 );
 			btn_Close.Name = "btn_Close";
 			btn_Close.Size = new Size( 133, 34 );
 			btn_Close.TabIndex = 8;
@@ -163,7 +162,7 @@
 			tbx_Messages.BackColor = Color.FromArgb(     255,     255,     192 );
 			tbx_Messages.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
 			tbx_Messages.ForeColor = Color.ForestGreen;
-			tbx_Messages.Location = new Point( 3, 456 );
+			tbx_Messages.Location = new Point( 16, 348 );
 			tbx_Messages.Name = "tbx_Messages";
 			tbx_Messages.Size = new Size( 356, 23 );
 			tbx_Messages.TabIndex = 142;
@@ -175,7 +174,7 @@
 			mnu_Strip.Location = new Point( 0, 0 );
 			mnu_Strip.Name = "mnu_Strip";
 			mnu_Strip.ShowItemToolTips = true;
-			mnu_Strip.Size = new Size( 935, 24 );
+			mnu_Strip.Size = new Size( 401, 24 );
 			mnu_Strip.TabIndex = 143;
 			mnu_Strip.Text = "menuStrip1";
 			// 
@@ -205,15 +204,6 @@
 			mnu_DisconnectPersonXAddress.ToolTipText = "Disconnect displayed Person from displayed Address.";
 			mnu_DisconnectPersonXAddress.Click +=  mnu_DisconnectPersonXAddress_Click ;
 			// 
-			// tbx_Address_1
-			// 
-			tbx_Address_1.Font = new Font( "Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_Address_1.Location = new Point( 16, 131 );
-			tbx_Address_1.Multiline = true;
-			tbx_Address_1.Name = "tbx_Address_1";
-			tbx_Address_1.Size = new Size( 891, 75 );
-			tbx_Address_1.TabIndex = 144;
-			// 
 			// Person_X_Address
 			// 
 			AcceptButton = btn_Close;
@@ -221,8 +211,7 @@
 			AutoScaleMode = AutoScaleMode.Font;
 			BackColor = Color.FromArgb(     255,     224,     192 );
 			CancelButton = btn_Close;
-			ClientSize = new Size( 935, 574 );
-			Controls.Add( tbx_Address_1 );
+			ClientSize = new Size( 401, 433 );
 			Controls.Add( tbx_Messages );
 			Controls.Add( btn_Close );
 			Controls.Add( grp_Address );
@@ -259,6 +248,5 @@
 		private Label label1;
 		private Button btn_NextAddress;
 		private Button btn_PreviousAddress;
-		private TextBox tbx_Address_1;
 	}
 }

@@ -50,7 +50,6 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.TEXTBOX
 		{
 			base.GetControl.Multiline = true;
 
-			//This assembles a collection of Person_X_Address row
 			Dictionary<int, BASE_ROW> rows = GetPersonAddressRows( pk_person );
 			foreach ( KeyValuePair<int, BASE_ROW> kvp in rows )
 			{

@@ -15,6 +15,8 @@ using NATIONS			= CONTACTS.LOCAL.TERTIARY.NATION.Table;
 //FORMS
 using ADDRESS_FINDER	= CONTACTS.INTERFACE.DIALOGS.DlgFindAddress;
 using CONNECT_PERSON	= CONTACTS.INTERFACE.CONNECTORS.Person_X_Address;
+using STREET_NAMES		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COMBOBOX.CbxUniqueStreetNames;
+
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.FORMS
@@ -1087,10 +1089,12 @@ namespace CONTACTS.INTERFACE.FORMS
 		//___________________________________________________________________________________________________________________________________________
 		private void PopulateComboBoxes()
 		{
+			new STREET_NAMES( cbx_StreetName ).AddItems();
+
 			cbx_Country.DataSource = all_Nations.NationsAsArray;
 
 			cbx_PostalCode.Items.AddRange( all_Addresses.PostalCodes );
-			cbx_StreetName.Items.AddRange( all_Addresses.StreetNames );
+			//cbx_StreetName.Items.AddRange( all_Addresses.StreetNames );
 			cbx_StreetType.Items.AddRange( all_Addresses.StreetTypes );
 			cbx_Suburb.Items.AddRange( all_Addresses.SuburbNames );
 			cbx_City.Items.AddRange( all_Addresses.CityNames );
