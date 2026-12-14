@@ -29,12 +29,13 @@
     <Compile Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\01 GROUP\01 X_DEVICE\05 VCF\**" />
     <Compile Remove="00 CONTACTS\02 INTERFACE\02 CONNECTORS\00 X_Manager\**" />
     <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\01 ListBox\01 Columns\**" />
-    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\05 VCF\Excluded files\**" />
+    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02b TextBox_M\**" />
     <Compile Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\00 ADDRESS\02 ROW\01 Realisation\05 Aggregates\**" />
     <Compile Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\00 ADDRESS\02 ROW\Abrogations\**" />
     <Compile Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\**" />
     <Compile Remove="00 CONTACTS\01 LOCAL\04 VCF\**" />
     <Compile Remove="00 CONTACTS\02 INTERFACE\00 FORMS\03 Families - Copy\**" />
+    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\05 VCF\Excluded files\**" />
     <Compile Remove="00 CONTACTS\02 INTERFACE\99 BUMPS\**" />
     <Compile Remove="00 CONTACTS\03 Code Workbooks\**" />
     <Compile Remove="00 CONTACTS\04 Garbage Pile\**" />
@@ -74,12 +75,13 @@
     <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\01 GROUP\01 X_DEVICE\05 VCF\**" />
     <EmbeddedResource Remove="00 CONTACTS\02 INTERFACE\02 CONNECTORS\00 X_Manager\**" />
     <EmbeddedResource Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\01 ListBox\01 Columns\**" />
-    <EmbeddedResource Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\05 VCF\Excluded files\**" />
+    <EmbeddedResource Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02b TextBox_M\**" />
     <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\00 ADDRESS\02 ROW\01 Realisation\05 Aggregates\**" />
     <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\00 ADDRESS\02 ROW\Abrogations\**" />
     <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\**" />
     <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\04 VCF\**" />
     <EmbeddedResource Remove="00 CONTACTS\02 INTERFACE\00 FORMS\03 Families - Copy\**" />
+    <EmbeddedResource Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\05 VCF\Excluded files\**" />
     <EmbeddedResource Remove="00 CONTACTS\02 INTERFACE\99 BUMPS\**" />
     <EmbeddedResource Remove="00 CONTACTS\03 Code Workbooks\**" />
     <EmbeddedResource Remove="00 CONTACTS\04 Garbage Pile\**" />
@@ -119,12 +121,13 @@
     <None Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\01 GROUP\01 X_DEVICE\05 VCF\**" />
     <None Remove="00 CONTACTS\02 INTERFACE\02 CONNECTORS\00 X_Manager\**" />
     <None Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\01 ListBox\01 Columns\**" />
-    <None Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\05 VCF\Excluded files\**" />
+    <None Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02b TextBox_M\**" />
     <None Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\00 ADDRESS\02 ROW\01 Realisation\05 Aggregates\**" />
     <None Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\00 ADDRESS\02 ROW\Abrogations\**" />
     <None Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\**" />
     <None Remove="00 CONTACTS\01 LOCAL\04 VCF\**" />
     <None Remove="00 CONTACTS\02 INTERFACE\00 FORMS\03 Families - Copy\**" />
+    <None Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\05 VCF\Excluded files\**" />
     <None Remove="00 CONTACTS\02 INTERFACE\99 BUMPS\**" />
     <None Remove="00 CONTACTS\03 Code Workbooks\**" />
     <None Remove="00 CONTACTS\04 Garbage Pile\**" />
@@ -193,11 +196,6 @@
     <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02a TextBox_1\06 Country.cs" />
     <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02a TextBox_1\07 PkAddress.cs" />
     <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02a TextBox_1\08 PkNation.cs" />
-    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\04 Excel\04 XmasAddress.cs" />
-    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\05 VCF\99 VCF Postal.cs" />
-    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\05 VCF\Item 00 BoxRd.cs" />
-    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\05 VCF\Item 01 Street.cs" />
-    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\05 VCF\Item 02 SuburbCity.cs" />
     <Compile Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\00 ADDRESS\02 ROW\12 Row, FORM Realisation %28Address%29.cs" />
     <Compile Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\00 ADDRESS\02 ROW\13 Row, The Seven Slots %28Address%29.cs" />
     <Compile Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\00 ADDRESS\02 ROW\17 Row, FINDER Realisation %28Address%29.cs" />
@@ -283,7 +281,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02b TextBox_M\" />
     <Folder Include="00 CONTACTS\02 INTERFACE\03 CONTROLS\02 NATION\00 VERTICAL\ComboBox\" />
     <Folder Include="CODE_Helpers\" />
   </ItemGroup>

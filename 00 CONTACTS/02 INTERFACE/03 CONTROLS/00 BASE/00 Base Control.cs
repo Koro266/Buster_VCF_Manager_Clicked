@@ -1,6 +1,4 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
-//SYSTEM
-
 //GLOBAL
 using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 using LVW_ITEM		= System.Windows.Forms.ListViewItem;
@@ -62,7 +60,6 @@ namespace CONTACTS.INTERFACE.CONTROLS
 		{
 			_ListViewItem = new LVW_ITEM( root_item_text );
 			_ListViewItem.Tag = base_row;
-			LvwControl.Items.Add( _ListViewItem );
 		}
 		//___________________________________________________________________________________________________________________________________________
 		protected string NextSubItem
@@ -147,8 +144,10 @@ namespace CONTACTS.INTERFACE.CONTROLS
 	public class ComboBoxControl : BaseControl<ComboBox>
 	{
 		//___________________________________________________________________________________________________________________________________________________
-		public ComboBoxControl( ComboBox combo_box ) : base( combo_box )
+		public ComboBoxControl( ComboBox combo_box, List<string> items ) : base( combo_box )
 		{
+			GetControl.Items.Clear();
+			GetControl.Items.AddRange( items.ToArray() );
 		}
 	}
 	#endregion

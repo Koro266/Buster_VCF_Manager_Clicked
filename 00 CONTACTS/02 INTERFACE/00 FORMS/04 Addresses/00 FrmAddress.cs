@@ -15,7 +15,7 @@ using NATIONS			= CONTACTS.LOCAL.TERTIARY.NATION.Table;
 //FORMS
 using ADDRESS_FINDER	= CONTACTS.INTERFACE.DIALOGS.DlgFindAddress;
 using CONNECT_PERSON	= CONTACTS.INTERFACE.CONNECTORS.Person_X_Address;
-using STREET_NAMES		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COMBOBOX.CbxUniqueStreetNames;
+using CBX_ADDRESS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COMBOBOX;
 
 
 //___________________________________________________________________________________________________________________________________________________
@@ -1061,8 +1061,6 @@ namespace CONTACTS.INTERFACE.FORMS
 		//___________________________________________________________________________________________________________________________________________
 		private void mnu_Person_Click( object sender, EventArgs e )
 		{
-			//CONNECT_PERSON connect_person = new CONNECT_PERSON( Address );
-			//connect_person.Show();
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void mnu_Group_Click( object sender, EventArgs e )
@@ -1089,18 +1087,16 @@ namespace CONTACTS.INTERFACE.FORMS
 		//___________________________________________________________________________________________________________________________________________
 		private void PopulateComboBoxes()
 		{
-			new STREET_NAMES( cbx_StreetName ).AddItems();
+			new CBX_ADDRESS.UniqueStreetNames( cbx_StreetName );
+			new CBX_ADDRESS.UniquePostalCodes( cbx_PostalCode );
+			new CBX_ADDRESS.UniqueStreetTypes( cbx_StreetType );
+			new CBX_ADDRESS.UniqueSuburbs( cbx_Suburb );
+			new CBX_ADDRESS.UniqueCities( cbx_City );
+			new CBX_ADDRESS.UniqueMetropolitans( cbx_Metropolitan );
+			new CBX_ADDRESS.UniqueProvinceNames( cbx_ProvinceName );
+			new CBX_ADDRESS.UniqueProvinceCodes( cbx_ProvinceCode );
 
 			cbx_Country.DataSource = all_Nations.NationsAsArray;
-
-			cbx_PostalCode.Items.AddRange( all_Addresses.PostalCodes );
-			//cbx_StreetName.Items.AddRange( all_Addresses.StreetNames );
-			cbx_StreetType.Items.AddRange( all_Addresses.StreetTypes );
-			cbx_Suburb.Items.AddRange( all_Addresses.SuburbNames );
-			cbx_City.Items.AddRange( all_Addresses.CityNames );
-			cbx_Metropolitan.Items.AddRange( all_Addresses.Metropolitans );
-			cbx_ProvinceName.Items.AddRange( all_Addresses.ProvinceNames );
-			cbx_ProvinceCode.Items.AddRange( all_Addresses.ProvinceCodes );
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void PutHeader()
@@ -1145,22 +1141,6 @@ namespace CONTACTS.INTERFACE.FORMS
 			tbx_ShortIsoCode.TabIndex = 28;
 			tbx_LongIsoCode.TabIndex = 29;
 
-			//btn_DefaultPostalRule.TabIndex = 30;
-			//tbx_VcfPostal.TabIndex = 31;
-			//tbx_PostalRealised.TabIndex = 32;
-
-			//btn_DefaultPhysicalRule.TabIndex = 33;
-			//tbx_VcfPhysical.TabIndex = 34;
-			//tbx_PhysicalRealised.TabIndex = 35;
-
-			//btn_DefaultExtendedRule.TabIndex = 36;
-			//tbx_VcfExtended.TabIndex = 37;
-			//tbx_ExtendedRealised.TabIndex = 38;
-
-			//btn_DefaultExcelRule.TabIndex = 39;
-			//tbx_ExcelPattern.TabIndex = 40;
-			//tbx_XL_RowRealised.TabIndex = 41;
-
 			tbx_Filter.TabIndex = 42;
 			btn_FirstAddress.TabIndex = 43;
 			btn_PreviousAddress.TabIndex = 44;
@@ -1181,11 +1161,7 @@ namespace CONTACTS.INTERFACE.FORMS
 
 			btn_CloseForm.TabIndex = 57;
 		}
-		#endregion
 
-		private void FrmAddress_Load( object sender, EventArgs e )
-		{
-			//TODO Use for initialisation? Yes, but do this as the next phase of work.
-		}
+		#endregion
 	}
 }

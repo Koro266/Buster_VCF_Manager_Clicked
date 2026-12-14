@@ -1006,7 +1006,6 @@
 			Name = "FrmAddress";
 			StartPosition = FormStartPosition.CenterScreen;
 			Text = "Addresses";
-			Load +=  FrmAddress_Load ;
 			ResumeLayout( false );
 			PerformLayout();
 

@@ -177,49 +177,5 @@ namespace CONTACTS.LOCAL.TERTIARY.ADDRESS
 			return new UPDATE( group_row ).Execute;
 		}
 		#endregion
-
-
-		#region UNIQUE-VALUE LISTS
-		//_______________________________________________________________________________________________________________________________________
-		public string[] StreetNames
-		{
-			get { return new UNIQUE.StreetNames().Execute.ToArray(); }
-		}
-		//_______________________________________________________________________________________________________________________________________
-		public string[] StreetTypes
-		{
-			get { return new UNIQUE.StreetTypes().Execute.ToArray(); }
-		}
-		//_______________________________________________________________________________________________________________________________________
-		public string[] SuburbNames
-		{
-			get { return new UNIQUE.Suburbs().Execute.ToArray(); }
-		}
-		//_______________________________________________________________________________________________________________________________________
-		public string[] CityNames
-		{
-			get { return new UNIQUE.Cities().Execute.ToArray(); }
-		}
-		//_______________________________________________________________________________________________________________________________________
-		public string[] Metropolitans
-		{
-			get { return new UNIQUE.Metropolitans().Execute.ToArray(); }
-		}
-		//_______________________________________________________________________________________________________________________________________
-		public string[] ProvinceNames
-		{
-			get { return new UNIQUE.ProvinceNames().Execute.ToArray(); }
-		}
-		//_______________________________________________________________________________________________________________________________________
-		public string[] ProvinceCodes
-		{
-			get { return new UNIQUE.ProvinceCodes().Execute.ToArray(); }
-		}
-		//_______________________________________________________________________________________________________________________________________
-		public string[] PostalCodes
-		{
-			get { return new UNIQUE.PostalCodes().Execute.ToArray(); }
-		}
-		#endregion
 	}
 }

@@ -1,15 +1,21 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
+using CONTACTS.GLOBAL.DATABASE.ROW;
+using System.Windows.Forms.Design;
+using BASE_ROW			= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow ;
+//INTERFACE
+using FIND_ADDRESS		= CONTACTS.INTERFACE.DIALOGS.DlgFindAddress;
+using LBX_ADDRESS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTBOX.ListBoxAddress;
+using LVW_ADDRESS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTVIEW.ConsolidatedAddress;
 using MESSENGER			= CONTACTS.GLOBAL.TOOLS.Messenger;
 //LOCAL:PERSON
 using PERSON_ROW		= CONTACTS.LOCAL.PRIMARY.PERSON.Row;
 using PERSON_SELECT		= CONTACTS.LOCAL.PRIMARY.PERSON.Database.Select;
 //LOCAL:PERSON_X_ADDRESS
+using XADDRESS_ROW		= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Row;
 using XADDRESS_COUNT	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Count.IsConnected;
 using XADDRESS_INSERT	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Insert.Persons_X_Address;
-//INTERFACE
-using FIND_ADDRESS		= CONTACTS.INTERFACE.DIALOGS.DlgFindAddress;
-using LBX_ADDRESS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTBOX.ListBoxAddress;
+using XADDRESS_SELECT	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Select;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONNECTORS
@@ -21,6 +27,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		private static MESSENGER _Messenger;
 
 		private PERSON_ROW _PersonRow = new PERSON_SELECT.DefaultPerson().Execute;
+		private LVW_ADDRESS _LvwAddress;
 		private LBX_ADDRESS _LbxAddress;
 
 		private string _FormHeaderText = "Person_X_Address Connector";
@@ -36,15 +43,15 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		{
 			//This constructor is not used in a 'production' context.
 			InitializeComponent();
-			Person = new PERSON_SELECT.DefaultPerson().Execute;
 			InitialiseForm();
+			Person = new PERSON_SELECT.DefaultPerson().Execute;
 		}
 		//___________________________________________________________________________________________________________________________________________________
 		public Person_X_Address( PERSON_ROW person_row )
 		{
 			InitializeComponent();
-			Person = person_row;
 			InitialiseForm();
+			Person = person_row;
 		}
 		#endregion
 
@@ -57,6 +64,9 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			set
 			{
 				_PersonRow = value;
+				Dictionary<int, BASE_ROW> person_x_address_rows = new XADDRESS_SELECT.ByPkPerson( PkPerson ).Execute;
+				_LvwAddress.DisplayAddresses( person_x_address_rows );
+
 				DisplayPerson();
 			}
 		}
@@ -89,11 +99,6 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		private string Message
 		{
 			set { Messenger.Message = value; }
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private string AddressCount
-		{
-			set { this.tbx_AddressCount.Text = value; }
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void FindAddress()
@@ -166,9 +171,20 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		{
 			FormHeader = _FormHeaderText;
 			_Messenger = new MESSENGER( this.tbx_Messages );
-			_LbxAddress = new LBX_ADDRESS( lbx_Address, PkPerson );
-			AddressCount = LbxAddress.RowCountAsString;
+			_LvwAddress = new LVW_ADDRESS( lvw_AttachedAddresses );
 		}
 		#endregion
+
+		//___________________________________________________________________________________________________________________________________________
+		private void lvw_AttachedAddresses_SelectedIndexChanged( object sender, EventArgs e )
+		{
+			if ( lvw_AttachedAddresses.SelectedItems.Count == 0 )
+				return;
+
+			if ( lvw_AttachedAddresses.SelectedItems[0].Tag is BASE_ROW selectedRow ) 
+			{
+			}
+
+		}
 	}
 }

@@ -38,7 +38,7 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTVIEW
 		{
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private void DisplayAddresses( Dictionary<int, BASE_ROW> base_rows )
+		protected void DisplayAddresses( Dictionary<int, BASE_ROW> base_rows )
 		{
 			base.InitialiseControl();
 
