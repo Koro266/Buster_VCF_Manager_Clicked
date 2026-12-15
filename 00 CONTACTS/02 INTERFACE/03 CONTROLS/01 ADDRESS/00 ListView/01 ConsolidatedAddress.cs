@@ -52,7 +52,7 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTVIEW
 				base.SetRootItem( _PkAddress.Text, address_row );
 
 				DisplayAddressRow();
-				base.IncrementIndex();
+				base.AddListViewItem();
 			}
 		}
 		//___________________________________________________________________________________________________________________________________________
@@ -85,9 +85,10 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTVIEW
 					$"{_Metro.Text} " +
 					$"{_Postal.Text} " +
 					$"{_Extensions.Text} " +
-					$"{_Country.Text}   " +
-					$"(PK Address = {_PkAddress.Text} " +
-					$"PK Nation = {_PkNation.Text})";
+					$"{_Country.Text}";
+				//+
+				//	$"(PK Address = {_PkAddress.Text} " +
+				//	$"PK Nation = {_PkNation.Text})";
 
 				return s;
 			}

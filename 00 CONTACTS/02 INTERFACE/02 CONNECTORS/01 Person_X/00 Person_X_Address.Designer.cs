@@ -33,7 +33,6 @@
 			grp_Person = new GroupBox();
 			label2 = new Label();
 			tbx_ActiveAddress = new TextBox();
-			lbx_Address = new ListBox();
 			tbx_PkPerson = new TextBox();
 			tbx_PersonName = new TextBox();
 			grp_Address = new GroupBox();
@@ -56,7 +55,6 @@
 			// 
 			grp_Person.Controls.Add( label2 );
 			grp_Person.Controls.Add( tbx_ActiveAddress );
-			grp_Person.Controls.Add( lbx_Address );
 			grp_Person.Controls.Add( tbx_PkPerson );
 			grp_Person.Controls.Add( tbx_PersonName );
 			grp_Person.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
@@ -82,23 +80,13 @@
 			tbx_ActiveAddress.Name = "tbx_ActiveAddress";
 			tbx_ActiveAddress.Size = new Size( 639, 23 );
 			tbx_ActiveAddress.TabIndex = 145;
-			_Tool_Tips.SetToolTip( tbx_ActiveAddress, "PK Address" );
-			// 
-			// lbx_Address
-			// 
-			lbx_Address.ForeColor = Color.FromArgb(     192,     0,     0 );
-			lbx_Address.FormattingEnabled = true;
-			lbx_Address.ItemHeight = 15;
-			lbx_Address.Location = new Point( 516, 22 );
-			lbx_Address.Name = "lbx_Address";
-			lbx_Address.Size = new Size( 107, 19 );
-			lbx_Address.TabIndex = 1;
-			_Tool_Tips.SetToolTip( lbx_Address, "Fully-qualified Address." );
+			_Tool_Tips.SetToolTip( tbx_ActiveAddress, "Active Address" );
 			// 
 			// tbx_PkPerson
 			// 
 			tbx_PkPerson.Location = new Point( 24, 22 );
 			tbx_PkPerson.Name = "tbx_PkPerson";
+			tbx_PkPerson.ReadOnly = true;
 			tbx_PkPerson.Size = new Size( 50, 23 );
 			tbx_PkPerson.TabIndex = 3;
 			_Tool_Tips.SetToolTip( tbx_PkPerson, "Person PK" );
@@ -107,6 +95,7 @@
 			// 
 			tbx_PersonName.Location = new Point( 79, 22 );
 			tbx_PersonName.Name = "tbx_PersonName";
+			tbx_PersonName.ReadOnly = true;
 			tbx_PersonName.Size = new Size( 264, 23 );
 			tbx_PersonName.TabIndex = 1;
 			_Tool_Tips.SetToolTip( tbx_PersonName, "Person Name" );
@@ -134,6 +123,7 @@
 			lvw_AttachedAddresses.Name = "lvw_AttachedAddresses";
 			lvw_AttachedAddresses.Size = new Size( 639, 97 );
 			lvw_AttachedAddresses.TabIndex = 4;
+			_Tool_Tips.SetToolTip( lvw_AttachedAddresses, "All addresses connected to person." );
 			lvw_AttachedAddresses.UseCompatibleStateImageBehavior = false;
 			lvw_AttachedAddresses.View = View.Details;
 			lvw_AttachedAddresses.SelectedIndexChanged +=  lvw_AttachedAddresses_SelectedIndexChanged ;
@@ -167,7 +157,7 @@
 			tbx_Messages.ForeColor = Color.ForestGreen;
 			tbx_Messages.Location = new Point( 40, 289 );
 			tbx_Messages.Name = "tbx_Messages";
-			tbx_Messages.Size = new Size( 461, 23 );
+			tbx_Messages.Size = new Size( 500, 23 );
 			tbx_Messages.TabIndex = 142;
 			tbx_Messages.TabStop = false;
 			// 
@@ -195,16 +185,15 @@
 			mnu_ConnectPersonXAddress.Name = "mnu_ConnectPersonXAddress";
 			mnu_ConnectPersonXAddress.Size = new Size( 64, 20 );
 			mnu_ConnectPersonXAddress.Text = "Connect";
-			mnu_ConnectPersonXAddress.ToolTipText = "Connect displayed Person to displayed Address.";
+			mnu_ConnectPersonXAddress.ToolTipText = "Connect displayed Person to Active Address.";
 			mnu_ConnectPersonXAddress.Click +=  mnu_ConnectPersonXAddress_Click ;
 			// 
 			// mnu_DisconnectPersonXAddress
 			// 
-			mnu_DisconnectPersonXAddress.Enabled = false;
 			mnu_DisconnectPersonXAddress.Name = "mnu_DisconnectPersonXAddress";
 			mnu_DisconnectPersonXAddress.Size = new Size( 78, 20 );
 			mnu_DisconnectPersonXAddress.Text = "Disconnect";
-			mnu_DisconnectPersonXAddress.ToolTipText = "Disconnect displayed Person from displayed Address.";
+			mnu_DisconnectPersonXAddress.ToolTipText = "Disconnect displayed Person from Active Address.";
 			mnu_DisconnectPersonXAddress.Click +=  mnu_DisconnectPersonXAddress_Click ;
 			// 
 			// Person_X_Address
@@ -239,7 +228,6 @@
 		private GroupBox grp_Address;
 		private Button btn_Close;
 		private TextBox tbx_PersonName;
-		private ListBox lbx_Address;
 		private TextBox tbx_PkPerson;
 		private TextBox tbx_Messages;
 		private MenuStrip mnu_Strip;

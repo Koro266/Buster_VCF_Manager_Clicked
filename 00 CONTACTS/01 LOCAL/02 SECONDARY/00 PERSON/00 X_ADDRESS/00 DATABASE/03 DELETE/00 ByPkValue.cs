@@ -1,8 +1,6 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
 using DB_CONNECTION		= CONTACTS.GLOBAL.DATABASE.CONNECTION.DbConnection;
-//LOCAL
-using PERSON_X_ADDRESS	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Row;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS
@@ -21,23 +19,19 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS
 			{
 				private const string sql_text =
 				@"
-					DELETE 
-						FROM 
-							TDF_Persons_X_Addresses
-						WHERE
-						(
-							((TDF_Persons_X_Addresses.pk_Person_X_Address) = @pk_person_x_address)
-						);
+					DELETE FROM TDF_Persons_X_Addresses
+					WHERE
+					(
+						((TDF_Persons_X_Addresses.fk_Person) = @fk_person)
+						AND 
+						((TDF_Persons_X_Addresses.fk_Address) = @fk_address)
+					);
 				";
 				//_______________________________________________________________________________________________________________________________
-				public ByPkValue( int pk_person_x_address ) : base( sql_text )
+				public ByPkValue( int fk_person, int fk_address ) : base( sql_text )
 				{
-					base.DbCommand.Parameters.Add( new Column.PK_Person_X_Address( pk_person_x_address ).DbParameter );
-				}
-				//_______________________________________________________________________________________________________________________________
-				public ByPkValue( PERSON_X_ADDRESS person_x_address ) : base( sql_text )
-				{
-					base.DbCommand.Parameters.Add( person_x_address.PkPerson_X_Address.DbParameter );
+					base.DbCommand.Parameters.Add( new Column.FK_Person( fk_person ).DbParameter );
+					base.DbCommand.Parameters.Add( new Column.FK_Address( fk_address ).DbParameter );
 				}
 				//_______________________________________________________________________________________________________________________________
 				/// <summary>

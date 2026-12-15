@@ -1,5 +1,6 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
+using System.Windows.Forms;
 using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 using LVW_ITEM		= System.Windows.Forms.ListViewItem;
 using SUB_ITEM		= System.Windows.Forms.ListViewItem.ListViewSubItem;
@@ -8,7 +9,7 @@ using VIEW_TYPE		= System.Windows.Forms.View;
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONTROLS
 {
-	//___________________________________________________________________________________________________________________________________________________
+	//_______________________________________________________________________________________________________________________________________________
 	public class BaseControl<TControl>
 		where TControl : Control
 	{
@@ -27,58 +28,60 @@ namespace CONTACTS.INTERFACE.CONTROLS
 	}
 
 	#region LIST_VIEW
-	//___________________________________________________________________________________________________________________________________________________
+	//_______________________________________________________________________________________________________________________________________________
 	public class ListViewControl : BaseControl<ListView>
 	{
 		private ListViewItem _ListViewItem;
-		private int _SubItemIndex;
 
-		//___________________________________________________________________________________________________________________________________________________
+		//___________________________________________________________________________________________________________________________________________
 		public ListViewControl( ListView list_view ) : base( list_view )
 		{
 			SetControlProperties();
 			InitialiseControl();
 		}
-		//___________________________________________________________________________________________________________________________________________________
-		protected void InitialiseControl()
-		{
-			_SubItemIndex = 0;
-			LvwControl.Items.Clear();
-		}
-		//___________________________________________________________________________________________________________________________________________________
-		private void SetControlProperties()
-		{
-			LvwControl.View = View.Details;
-		}
-		//___________________________________________________________________________________________________________________________________________________
-		protected void IncrementIndex()
-		{
-			_SubItemIndex += 1;
-		}
 		//___________________________________________________________________________________________________________________________________________
+		/// <summary>
+		/// Creates the ListViewItem, adds the root item and attachs base_row to the Tag property.
+		/// </summary>
 		public void SetRootItem( string root_item_text, BASE_ROW base_row )
 		{
 			_ListViewItem = new LVW_ITEM( root_item_text );
 			_ListViewItem.Tag = base_row;
 		}
 		//___________________________________________________________________________________________________________________________________________
-		protected string NextSubItem
+		/// <summary>
+		/// Adds the ListViewItem after it has been completely assembled.
+		/// </summary>
+		protected void AddListViewItem()
 		{
-			set 
-			{
-				SUB_ITEM sub_item = new SUB_ITEM( _ListViewItem, value );
-				LvwControl.Items[_SubItemIndex].SubItems.Add( sub_item ); 
-			}
+			LvwControl.Items.Add( _ListViewItem );
 		}
 		//___________________________________________________________________________________________________________________________________________
-		protected int SubItemIndex
+		/// <summary>
+		/// Creates a ListViewSubItem with supplied text and adds it to ListViewItem.SubItems.
+		/// </summary>
+		protected string NextSubItem
 		{
-			set { _SubItemIndex = value; }
+			set
+			{
+				SUB_ITEM sub_item = new SUB_ITEM( _ListViewItem, value );
+				_ListViewItem.SubItems.Add( sub_item );
+			}
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private ListView LvwControl
 		{
 			get { return ( ListView )base.GetControl; }
+		}
+		//___________________________________________________________________________________________________________________________________________________
+		protected void InitialiseControl()
+		{
+			LvwControl.Items.Clear();
+		}
+		//___________________________________________________________________________________________________________________________________________________
+		private void SetControlProperties()
+		{
+			LvwControl.View = View.Details;
 		}
 	}
 	#endregion

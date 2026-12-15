@@ -44,10 +44,13 @@ namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTVIEW
 
 			foreach ( BASE_ROW base_row in base_rows.Values )
 			{
-				ConstructColumns( ( ADDRESS_ROW )base_row );
-				base.SetRootItem( _PkAddress.Text, base_row );
+				ADDRESS_ROW address_row = ( ADDRESS_ROW )base_row;
+
+				ConstructColumns( address_row );
+				base.SetRootItem( _PkAddress.Text, address_row );
+
 				DisplayAddressRow();
-				base.IncrementIndex();
+				base.AddListViewItem();
 			}
 		}
 		//___________________________________________________________________________________________________________________________________________

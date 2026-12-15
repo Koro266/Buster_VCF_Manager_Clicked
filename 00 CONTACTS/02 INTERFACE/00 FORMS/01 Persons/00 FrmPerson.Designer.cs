@@ -28,6 +28,7 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
+			components = new System.ComponentModel.Container();
 			lbl_PersonPK = new Label();
 			lbl_Gender = new Label();
 			lbl_ProperSurname = new Label();
@@ -116,6 +117,7 @@
 			mnu_Person_X_Websites = new ToolStripMenuItem();
 			mnu_Person_X_Notes = new ToolStripMenuItem();
 			tbx_FindPk = new ToolStripTextBox();
+			tool_Tips = new ToolTip( components );
 			mnu_Strip.SuspendLayout();
 			SuspendLayout();
 			// 
@@ -452,6 +454,7 @@
 			btn_CurrencyNow.Size = new Size( 50, 25 );
 			btn_CurrencyNow.TabIndex = 15;
 			btn_CurrencyNow.Text = "Now";
+			tool_Tips.SetToolTip( btn_CurrencyNow, "Resets currency date to date/time now." );
 			btn_CurrencyNow.UseVisualStyleBackColor = true;
 			btn_CurrencyNow.Click +=  btn_CurrencyNow_Click ;
 			// 
@@ -844,6 +847,7 @@
 			btn_ElaborateNames.Size = new Size( 20, 20 );
 			btn_ElaborateNames.TabIndex = 2;
 			btn_ElaborateNames.TextAlign = ContentAlignment.TopCenter;
+			tool_Tips.SetToolTip( btn_ElaborateNames, "Clears fields (restart data entry)." );
 			btn_ElaborateNames.UseVisualStyleBackColor = false;
 			btn_ElaborateNames.Click +=  btn_ElaborateNames_Click ;
 			// 
@@ -858,6 +862,7 @@
 			btn_ClearWeddingDate.Size = new Size( 20, 20 );
 			btn_ClearWeddingDate.TabIndex = 13;
 			btn_ClearWeddingDate.TextAlign = ContentAlignment.TopCenter;
+			tool_Tips.SetToolTip( btn_ClearWeddingDate, "Clears wedding date." );
 			btn_ClearWeddingDate.UseVisualStyleBackColor = false;
 			btn_ClearWeddingDate.Click +=  btn_ClearWeddingDate_Click ;
 			// 
@@ -872,6 +877,7 @@
 			btn_ClearDeathDate.Size = new Size( 20, 20 );
 			btn_ClearDeathDate.TabIndex = 11;
 			btn_ClearDeathDate.TextAlign = ContentAlignment.TopCenter;
+			tool_Tips.SetToolTip( btn_ClearDeathDate, "Clears death date." );
 			btn_ClearDeathDate.UseVisualStyleBackColor = false;
 			btn_ClearDeathDate.Click +=  btn_ClearDeathDate_Click ;
 			// 
@@ -886,6 +892,7 @@
 			btn_ClearBirthDate.Size = new Size( 20, 20 );
 			btn_ClearBirthDate.TabIndex = 9;
 			btn_ClearBirthDate.TextAlign = ContentAlignment.TopCenter;
+			tool_Tips.SetToolTip( btn_ClearBirthDate, "Clears birthdate." );
 			btn_ClearBirthDate.UseVisualStyleBackColor = false;
 			btn_ClearBirthDate.Click +=  btn_ClearBirthDate_Click ;
 			// 
@@ -905,6 +912,7 @@
 			mnu_DbFunctions.Name = "mnu_DbFunctions";
 			mnu_DbFunctions.Size = new Size( 36, 23 );
 			mnu_DbFunctions.Text = "DB";
+			mnu_DbFunctions.ToolTipText = "New, INSERT, UPDATE functions.";
 			// 
 			// mnu_NewPerson
 			// 
@@ -930,8 +938,8 @@
 			// mnu_FindPerson
 			// 
 			mnu_FindPerson.Name = "mnu_FindPerson";
-			mnu_FindPerson.Size = new Size( 42, 23 );
-			mnu_FindPerson.Text = "Find";
+			mnu_FindPerson.Size = new Size( 83, 23 );
+			mnu_FindPerson.Text = "Find Person";
 			mnu_FindPerson.Click +=  mnu_FindPerson_Click ;
 			// 
 			// mnu_ExportPerson
@@ -940,6 +948,7 @@
 			mnu_ExportPerson.Name = "mnu_ExportPerson";
 			mnu_ExportPerson.Size = new Size( 56, 23 );
 			mnu_ExportPerson.Text = "Export";
+			mnu_ExportPerson.ToolTipText = "Export-to-VCF options";
 			// 
 			// mnu_ExportCurrentPerson
 			// 
@@ -981,6 +990,7 @@
 			mnu_FirstPerson.Name = "mnu_FirstPerson";
 			mnu_FirstPerson.Size = new Size( 48, 23 );
 			mnu_FirstPerson.Text = "{ n=1";
+			mnu_FirstPerson.ToolTipText = "Move to first person in Person table.";
 			mnu_FirstPerson.Click +=  mnu_FirstPerson_Click ;
 			// 
 			// mnu_NextPerson
@@ -988,6 +998,7 @@
 			mnu_NextPerson.Name = "mnu_NextPerson";
 			mnu_NextPerson.Size = new Size( 41, 23 );
 			mnu_NextPerson.Text = "n+1";
+			mnu_NextPerson.ToolTipText = "Move to the next person in the Person table.";
 			mnu_NextPerson.Click +=  mnu_NextPerson_Click ;
 			// 
 			// mnu_PreviousPerson
@@ -995,6 +1006,7 @@
 			mnu_PreviousPerson.Name = "mnu_PreviousPerson";
 			mnu_PreviousPerson.Size = new Size( 38, 23 );
 			mnu_PreviousPerson.Text = "n-1";
+			mnu_PreviousPerson.ToolTipText = "Move to the previous person in the Person table.";
 			mnu_PreviousPerson.Click +=  mnu_PreviousPerson_Click ;
 			// 
 			// mnu_LastPerson
@@ -1002,6 +1014,7 @@
 			mnu_LastPerson.Name = "mnu_LastPerson";
 			mnu_LastPerson.Size = new Size( 45, 23 );
 			mnu_LastPerson.Text = "nth }";
+			mnu_LastPerson.ToolTipText = "Move to the current last person in the Person table.";
 			mnu_LastPerson.Click +=  mnu_LastPerson_Click ;
 			// 
 			// mnu_Person_X
@@ -1010,6 +1023,7 @@
 			mnu_Person_X.Name = "mnu_Person_X";
 			mnu_Person_X.Size = new Size( 70, 23 );
 			mnu_Person_X.Text = "Person_X";
+			mnu_Person_X.ToolTipText = "Person_X ... connections.";
 			// 
 			// mnu_Person_X_Addresses
 			// 
@@ -1063,6 +1077,7 @@
 			tbx_FindPk.BorderStyle = BorderStyle.FixedSingle;
 			tbx_FindPk.Name = "tbx_FindPk";
 			tbx_FindPk.Size = new Size( 100, 23 );
+			tbx_FindPk.ToolTipText = "Insert PK + Return ...";
 			tbx_FindPk.TextChanged +=  tbx_FindPk_TextChanged ;
 			// 
 			// FrmPerson
@@ -1241,5 +1256,6 @@
 		private ToolStripMenuItem mnu_Person_X_Tags;
 		private ToolStripMenuItem mnu_Person_X_Websites;
 		private ToolStripMenuItem mnu_Person_X_Notes;
+		private ToolTip tool_Tips;
 	}
 }
