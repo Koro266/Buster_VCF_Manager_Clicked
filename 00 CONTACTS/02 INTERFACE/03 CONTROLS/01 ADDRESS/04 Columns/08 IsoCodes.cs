@@ -9,10 +9,10 @@ using ADDRESS_ROW	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
 namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS
 {
 	//___________________________________________________________________________________________________________________________________________
-	public class Col8_IsoCodes : BASE_COLUMN
+	public class C8_IsoCodes : BASE_COLUMN
 	{
 		//___________________________________________________________________________________________________________________________________________
-		public Col8_IsoCodes( ADDRESS_ROW address_row ) : base( address_row )
+		public C8_IsoCodes( ADDRESS_ROW address_row ) : base( address_row )
 		{
 		}
 		//___________________________________________________________________________________________________________________________________________

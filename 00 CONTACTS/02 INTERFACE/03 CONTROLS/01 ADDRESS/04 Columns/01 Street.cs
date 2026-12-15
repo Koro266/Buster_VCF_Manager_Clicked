@@ -10,12 +10,12 @@ using ADDRESS_ROW	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
 namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS
 {
 	//___________________________________________________________________________________________________________________________________________
-	public class Col1_Street : BASE_COLUMN
+	public class C1_Street : BASE_COLUMN
 	{
 		private static string _UnValue = "no street data";
 
 		//___________________________________________________________________________________________________________________________________________
-		public Col1_Street( ADDRESS_ROW address_row ) : base( address_row )
+		public C1_Street( ADDRESS_ROW address_row ) : base( address_row )
 		{
 		}
 		//___________________________________________________________________________________________________________________________________________

@@ -7,12 +7,12 @@ using ADDRESS_ROW	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
 namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS
 {
 	//___________________________________________________________________________________________________________________________________________
-	public class Col0_PkAddress : BASE_COLUMN
+	public class C0_PkAddress : BASE_COLUMN
 	{
 		private ADDRESS_ROW _Address;
 
 		//___________________________________________________________________________________________________________________________________________
-		public Col0_PkAddress( ADDRESS_ROW address_row ) : base( address_row )
+		public C0_PkAddress( ADDRESS_ROW address_row ) : base( address_row )
 		{
 			AddressRow = address_row;
 		}

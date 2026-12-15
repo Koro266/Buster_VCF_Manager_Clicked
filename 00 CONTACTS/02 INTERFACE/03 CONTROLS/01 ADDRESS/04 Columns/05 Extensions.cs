@@ -10,12 +10,12 @@ using ADDRESS_ROW	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
 namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS
 {
 	//___________________________________________________________________________________________________________________________________________
-	public class Col5_Extensions : BASE_COLUMN
+	public class C5_Extensions : BASE_COLUMN
 	{
 		private static string _UnValue = "no extensions";
 
 		//___________________________________________________________________________________________________________________________________________
-		public Col5_Extensions( ADDRESS_ROW address_row ) : base( address_row )
+		public C5_Extensions( ADDRESS_ROW address_row ) : base( address_row )
 		{
 		}
 		//___________________________________________________________________________________________________________________________________________

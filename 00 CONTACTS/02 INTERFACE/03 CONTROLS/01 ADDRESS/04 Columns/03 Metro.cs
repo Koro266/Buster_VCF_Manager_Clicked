@@ -11,12 +11,12 @@ using RECON			= CONTACTS.LOCAL.TERTIARY.ADDRESS.Constants.Reconstruction;
 namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS
 {
 	//___________________________________________________________________________________________________________________________________________
-	public class Col3_Metro : BASE_COLUMN
+	public class C3_Metro : BASE_COLUMN
 	{
 		private static string _UnValue = "no metro data";
 
 		//___________________________________________________________________________________________________________________________________________
-		public Col3_Metro( ADDRESS_ROW address_row ) : base( address_row )
+		public C3_Metro( ADDRESS_ROW address_row ) : base( address_row )
 		{
 		}
 		//___________________________________________________________________________________________________________________________________________

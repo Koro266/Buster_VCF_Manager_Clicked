@@ -9,10 +9,10 @@ using BASE_COLUMN	= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.BaseAddress;
 namespace CONTACTS.INTERFACE.CONTROLS.ADDRESS.COLUMNS
 {
 	//___________________________________________________________________________________________________________________________________________
-	public class Col7_Country : BASE_COLUMN
+	public class C7_Country : BASE_COLUMN
 	{
 		//___________________________________________________________________________________________________________________________________________
-		public Col7_Country( ADDRESS_ROW address_row ) : base( address_row )
+		public C7_Country( ADDRESS_ROW address_row ) : base( address_row )
 		{
 		}
 		//___________________________________________________________________________________________________________________________________________
