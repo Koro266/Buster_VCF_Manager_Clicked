@@ -15,8 +15,8 @@ using NATION_ROW	= CONTACTS.LOCAL.TERTIARY.NATION.Row;
 using NATION_ROWS	= CONTACTS.LOCAL.TERTIARY.NATION.Table;
 //INTERFACE
 using FIND_DEVICE	= CONTACTS.INTERFACE.DIALOGS.DlgFindDevice;
-using LIST_BOX		= CONTACTS.INTERFACE.CONTROLS.DEVICE.VERTICAL.LISTBOX.ListBoxDevice;
-using COMBO_BOX		= CONTACTS.INTERFACE.CONTROLS.DEVICE.VERTICAL.COMBOBOX.CbxCountryName;
+using LIST_BOX		= CONTACTS.INTERFACE.CONTROLS.DEVICE.LISTBOX.ListBoxDevice;
+using COMBO_BOX		= CONTACTS.INTERFACE.CONTROLS.DEVICE.COMBOBOX.CbxCountryName;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.FORMS

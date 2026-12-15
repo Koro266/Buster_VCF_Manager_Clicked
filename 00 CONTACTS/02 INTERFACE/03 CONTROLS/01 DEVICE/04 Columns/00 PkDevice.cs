@@ -3,20 +3,20 @@
 using DEVICE_ROW	= CONTACTS.LOCAL.TERTIARY.DEVICE.Row;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.HORIZONTAL.LISTVIEW
+namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.LISTVIEW
 {
 	//___________________________________________________________________________________________________________________________________________
-	public class Col0_PkDevice
+	public class C0_PkDevice
 	{
 		private DEVICE_ROW _Device;
 
 		//___________________________________________________________________________________________________________________________________________
-		public Col0_PkDevice( DEVICE_ROW device_row )
+		public C0_PkDevice( DEVICE_ROW device_row )
 		{
 			DeviceRow = device_row;
 		}
 		//___________________________________________________________________________________________________________________________________________
-		public string ColumnValue
+		public string Text
 		{
 			get { return DeviceRow.PkDevice.AsString; }
 		}

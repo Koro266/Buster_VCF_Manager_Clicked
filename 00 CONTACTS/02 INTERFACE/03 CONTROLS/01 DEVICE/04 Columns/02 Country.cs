@@ -7,23 +7,23 @@ using COUNTRY_ISO	= CONTACTS.LOCAL.TERTIARY.DEVICE.Column.ST_ShortIsoCode;
 using COUNTRY_CODE	= CONTACTS.LOCAL.TERTIARY.DEVICE.Column.ST_CountryCode;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.HORIZONTAL.LISTVIEW
+namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.LISTVIEW
 {
 	//___________________________________________________________________________________________________________________________________________
-	public class Col2_Country
+	public class C2_Country
 	{
 		private COUNTRY_ISO _ShortIsoCode;
 		private COUNTRY_CODE _CountryCode;
 		private static string _Rule = "#0, #1";
 
 		//___________________________________________________________________________________________________________________________________________
-		public Col2_Country( DEVICE_ROW device_row )
+		public C2_Country( DEVICE_ROW device_row )
 		{
 			_ShortIsoCode = device_row.ShortIsoCode;
 			_CountryCode = device_row.CountryCode;
 		}
 		//___________________________________________________________________________________________________________________________________________
-		public string ColumnValue
+		public string Text
 		{
 			get 
 			{

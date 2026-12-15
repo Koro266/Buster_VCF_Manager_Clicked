@@ -6,7 +6,7 @@ using DEVICE_ROW	= CONTACTS.LOCAL.TERTIARY.DEVICE.Row;
 using LIKE			= CONTACTS.LOCAL.TERTIARY.DEVICE.Database.Like;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.VERTICAL.LISTBOX
+namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.LISTBOX
 {
 	//_______________________________________________________________________________________________________________________________________________
 	public partial class ListBoxDevice

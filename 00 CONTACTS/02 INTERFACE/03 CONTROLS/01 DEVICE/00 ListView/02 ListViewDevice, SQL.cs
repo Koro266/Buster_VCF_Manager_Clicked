@@ -7,7 +7,7 @@ using SELECT_DEVICE		= CONTACTS.LOCAL.TERTIARY.DEVICE.Database.Select;
 using LIKE				= CONTACTS.LOCAL.TERTIARY.DEVICE.Database.Like;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.HORIZONTAL.LISTVIEW
+namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.LISTVIEW
 {
 	//_______________________________________________________________________________________________________________________________________________
 	public partial class ListViewDevice

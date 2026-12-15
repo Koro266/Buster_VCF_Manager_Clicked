@@ -7,23 +7,23 @@ using DEVICE_SHORT	= CONTACTS.LOCAL.TERTIARY.DEVICE.Column.ST_ShortAreaCode;
 using DEVICE_LONG	= CONTACTS.LOCAL.TERTIARY.DEVICE.Column.ST_LongAreaCode;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.HORIZONTAL.LISTVIEW
+namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.LISTVIEW
 {
 	//___________________________________________________________________________________________________________________________________________
-	public class Col3_AreaCode
+	public class C3_AreaCode
 	{
 		private DEVICE_SHORT _ShortAreaCode;
 		private DEVICE_LONG _LongAreaCode;
 		private static string _Rule = "#0, #1";
 
 		//___________________________________________________________________________________________________________________________________________
-		public Col3_AreaCode( DEVICE_ROW device_row )
+		public C3_AreaCode( DEVICE_ROW device_row )
 		{
 			_ShortAreaCode = device_row.ShortAreaCode;
 			_LongAreaCode = device_row.LongAreaCode;
 		}
 		//___________________________________________________________________________________________________________________________________________
-		public string ColumnValue
+		public string Text
 		{
 			get 
 			{

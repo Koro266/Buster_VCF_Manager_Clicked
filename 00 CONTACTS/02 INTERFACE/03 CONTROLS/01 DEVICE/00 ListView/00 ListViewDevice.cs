@@ -5,18 +5,18 @@ using BASE_ROW			= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow ;
 //LOCAL
 using DEVICE_ROW		= CONTACTS.LOCAL.TERTIARY.DEVICE.Row;
 //INTERFACE
-using PK_DEVICE			= CONTACTS.INTERFACE.CONTROLS.DEVICE.HORIZONTAL.LISTVIEW.Col0_PkDevice;
-using DIAL_NUMBER		= CONTACTS.INTERFACE.CONTROLS.DEVICE.HORIZONTAL.LISTVIEW.Col1_DialNumber;
-using COUNTRY			= CONTACTS.INTERFACE.CONTROLS.DEVICE.HORIZONTAL.LISTVIEW.Col2_Country;
-using AREA_CODE			= CONTACTS.INTERFACE.CONTROLS.DEVICE.HORIZONTAL.LISTVIEW.Col3_AreaCode;
-using LEADING_DIGITS	= CONTACTS.INTERFACE.CONTROLS.DEVICE.HORIZONTAL.LISTVIEW.Col4_LeadingDigits;
-using TRAILING_DIGITS	= CONTACTS.INTERFACE.CONTROLS.DEVICE.HORIZONTAL.LISTVIEW.Col5_TrailingDigits;
-using LOCATION			= CONTACTS.INTERFACE.CONTROLS.DEVICE.HORIZONTAL.LISTVIEW.Col6_Location;
-using TYPE				= CONTACTS.INTERFACE.CONTROLS.DEVICE.HORIZONTAL.LISTVIEW.Col7_Type;
-using NOTES				= CONTACTS.INTERFACE.CONTROLS.DEVICE.HORIZONTAL.LISTVIEW.Col8_Notes;
+using PK_DEVICE			= CONTACTS.INTERFACE.CONTROLS.DEVICE.LISTVIEW.C0_PkDevice;
+using DIAL_NUMBER		= CONTACTS.INTERFACE.CONTROLS.DEVICE.LISTVIEW.C1_DialNumber;
+using COUNTRY			= CONTACTS.INTERFACE.CONTROLS.DEVICE.LISTVIEW.C2_Country;
+using AREA_CODE			= CONTACTS.INTERFACE.CONTROLS.DEVICE.LISTVIEW.C3_AreaCode;
+using LEADING_DIGITS	= CONTACTS.INTERFACE.CONTROLS.DEVICE.LISTVIEW.C4_LeadingDigits;
+using TRAILING_DIGITS	= CONTACTS.INTERFACE.CONTROLS.DEVICE.LISTVIEW.C5_TrailingDigits;
+using LOCATION			= CONTACTS.INTERFACE.CONTROLS.DEVICE.LISTVIEW.C6_Location;
+using TYPE				= CONTACTS.INTERFACE.CONTROLS.DEVICE.LISTVIEW.C7_Type;
+using NOTES				= CONTACTS.INTERFACE.CONTROLS.DEVICE.LISTVIEW.C8_Notes;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.HORIZONTAL.LISTVIEW
+namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.LISTVIEW
 {
 	//_______________________________________________________________________________________________________________________________________________
 	public partial class ListViewDevice
@@ -64,19 +64,19 @@ namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.HORIZONTAL.LISTVIEW
 		public void DisplayDevice( DEVICE_ROW device_row )
 		{
 			ConstructColumns( device_row );
-			LIST_ITEM lvi = new LIST_ITEM( _PkDevice.ColumnValue );
+			LIST_ITEM lvi = new LIST_ITEM( _PkDevice.Text );
 
 			lvi.Tag = device_row;
 
 			_Control.Items.Add( lvi );
-			_Control.Items[lvi_Index].SubItems.Add( _Number.ColumnValue );
-			_Control.Items[lvi_Index].SubItems.Add( _Country.ColumnValue );
-			_Control.Items[lvi_Index].SubItems.Add( _AreaCode.ColumnValue );
-			_Control.Items[lvi_Index].SubItems.Add( _LeadingDigits.ColumnValue );
-			_Control.Items[lvi_Index].SubItems.Add( _TrailingDigits.ColumnValue );
-			_Control.Items[lvi_Index].SubItems.Add( _Location.ColumnValue );
-			_Control.Items[lvi_Index].SubItems.Add( _Type.ColumnValue );
-			_Control.Items[lvi_Index].SubItems.Add( _Notes.ColumnValue );
+			_Control.Items[lvi_Index].SubItems.Add( _Number.Text );
+			_Control.Items[lvi_Index].SubItems.Add( _Country.Text );
+			_Control.Items[lvi_Index].SubItems.Add( _AreaCode.Text );
+			_Control.Items[lvi_Index].SubItems.Add( _LeadingDigits.Text );
+			_Control.Items[lvi_Index].SubItems.Add( _TrailingDigits.Text );
+			_Control.Items[lvi_Index].SubItems.Add( _Location.Text );
+			_Control.Items[lvi_Index].SubItems.Add( _Type.Text );
+			_Control.Items[lvi_Index].SubItems.Add( _Notes.Text );
 		}
 		//___________________________________________________________________________________________________________________________________________
 		public void ConstructColumns( DEVICE_ROW device_row )

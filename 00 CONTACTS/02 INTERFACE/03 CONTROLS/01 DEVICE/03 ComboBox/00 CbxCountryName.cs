@@ -5,7 +5,7 @@ using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 using NATION_ROW	= CONTACTS.LOCAL.TERTIARY.NATION.Row;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.VERTICAL.COMBOBOX
+namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.COMBOBOX
 {
 	//_______________________________________________________________________________________________________________________________________________
 	public partial class CbxCountryName

@@ -5,7 +5,7 @@ using LIKE_ROW			= CONTACTS.GLOBAL.DATABASE.ROW.LikeRow;
 using DEVICE_ROW		= CONTACTS.LOCAL.TERTIARY.DEVICE.Row;
 using SELECT_DEVICE		= CONTACTS.LOCAL.TERTIARY.DEVICE.Database.Select;
 //LOCAL INTERFACE
-using LISTVIEW_DEVICE	= CONTACTS.INTERFACE.CONTROLS.DEVICE.HORIZONTAL.LISTVIEW.ListViewDevice;
+using LISTVIEW_DEVICE	= CONTACTS.INTERFACE.CONTROLS.DEVICE.LISTVIEW.ListViewDevice;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.DIALOGS

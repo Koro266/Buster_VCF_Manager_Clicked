@@ -15,7 +15,7 @@ using IDX08_OUT_LINE4	= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.HORIZONTAL.EXCE
 */
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.HORIZONTAL.EXCEL
+namespace CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.EXCEL
 {
 	//___________________________________________________________________________________________________________________________________________
 	public class ExcelAddress : BaseAddress
