@@ -26,7 +26,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		private static MESSENGER _Messenger;
 
 		private PERSON_ROW _PersonRow;
-		private LVW_DEVICE _LvwDevice;
+		//private LVW_DEVICE _LvwDevice;
 		private DEVICE_ROW _ActiveDevice;
 
 		private string _FormHeaderText			= "Person_X_Device Connector";
@@ -114,7 +114,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			if ( dlg_find_address.DialogResult == DialogResult.OK )
 			{
 				_ActiveDevice = dlg_find_address.SelectedDevice;
-//				tbx_ActiveDevice.Text = _ActiveDevice.LinearText;
+				tbx_ActiveDevice.Text = _ActiveDevice.DialNumber.AsIs;
 			}
 		}
 		//___________________________________________________________________________________________________________________________________________
