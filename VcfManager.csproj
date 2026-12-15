@@ -186,16 +186,18 @@
     <Compile Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\01 GROUP\02 X_EDDRESS\00 DATABASE\01 READ\01 SELECT\DefaultPersonEddress.cs" />
     <Compile Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\00 ADDRESS\00 DATABASE\00 READ\03 COUNT\02 MinPk.cs" />
     <Compile Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\00 ADDRESS\02 ROW\00 Row\02 Row, Lines.cs" />
+    <Compile Remove="00 CONTACTS\02 INTERFACE\02 CONNECTORS\01 Person_X\01 Person_X_Device_EX.cs" />
+    <Compile Remove="00 CONTACTS\02 INTERFACE\02 CONNECTORS\01 Person_X\01 Person_X_Device_EX.Designer.cs" />
     <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\00 BASE\ControlTestBed.cs" />
     <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\00 BASE\ControlTestBed.Designer.cs" />
-    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02a TextBox_1\01 Street.cs" />
-    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02a TextBox_1\02 City.cs" />
-    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02a TextBox_1\03 Metro.cs" />
-    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02a TextBox_1\04 Postal.cs" />
-    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02a TextBox_1\05 Extensions.cs" />
-    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02a TextBox_1\06 Country.cs" />
-    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02a TextBox_1\07 PkAddress.cs" />
-    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02a TextBox_1\08 PkNation.cs" />
+    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02 TextBox\01 Street.cs" />
+    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02 TextBox\02 City.cs" />
+    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02 TextBox\03 Metro.cs" />
+    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02 TextBox\04 Postal.cs" />
+    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02 TextBox\05 Extensions.cs" />
+    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02 TextBox\06 Country.cs" />
+    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02 TextBox\07 PkAddress.cs" />
+    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02 TextBox\08 PkNation.cs" />
     <Compile Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\00 ADDRESS\02 ROW\12 Row, FORM Realisation %28Address%29.cs" />
     <Compile Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\00 ADDRESS\02 ROW\13 Row, The Seven Slots %28Address%29.cs" />
     <Compile Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\00 ADDRESS\02 ROW\17 Row, FINDER Realisation %28Address%29.cs" />
@@ -205,8 +207,8 @@
     <Compile Remove="00 CONTACTS\02 INTERFACE\00 FORMS\01 Persons\04 FrmPerson.Constants.cs" />
     <Compile Remove="00 CONTACTS\02 INTERFACE\00 FORMS\02 Groups\03 FrmGroup.Constants.cs" />
     <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\01 ListBox\00 LbxAddress_EX.cs" />
-    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 DEVICE\01 VERTICAL\00 ListBox\01 ListBoxDevice, SQL.cs" />
-    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 DEVICE\01 VERTICAL\00 ListBox\02 TrailingDigits.cs" />
+    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 DEVICE\01 ListBox\01 ListBoxDevice, SQL.cs" />
+    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 DEVICE\01 ListBox\02 TrailingDigits.cs" />
     <Compile Remove="00 CONTACTS\03 FrmPerson.EnterChangeLeave.cs" />
     <Compile Remove="00 CONTACTS\04 FrmPerson.ClickPrompt.cs" />
     <Compile Remove="00 CONTACTS\05 FrmPerson.NavigationEtc.cs" />
@@ -231,6 +233,7 @@
 
   <ItemGroup>
     <EmbeddedResource Remove="00 CONTACTS\00 FrmPerson.resx" />
+    <EmbeddedResource Remove="00 CONTACTS\02 INTERFACE\02 CONNECTORS\01 Person_X\01 Person_X_Device_EX.resx" />
     <EmbeddedResource Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\00 BASE\ControlTestBed.resx" />
     <EmbeddedResource Remove="FORMS\FORM\FrmPerson_X_Connector.resx" />
     <EmbeddedResource Remove="FORMS\FrmInitialEntry.resx" />

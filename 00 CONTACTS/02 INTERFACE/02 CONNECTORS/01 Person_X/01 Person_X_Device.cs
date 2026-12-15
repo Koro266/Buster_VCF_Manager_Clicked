@@ -1,21 +1,20 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
-//GLOBAL: 
 using MESSENGER			= CONTACTS.GLOBAL.TOOLS.Messenger;
-using GLOBAL_DB			= CONTACTS.GLOBAL.DATABASE.CONNECTION.DbConnector;
+using BASE_ROW			= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow ;
 //LOCAL:PERSON
 using PERSON_ROW		= CONTACTS.LOCAL.PRIMARY.PERSON.Row;
-using SELECT_PERSON		= CONTACTS.LOCAL.PRIMARY.PERSON.Database.Select;
+using PERSON_SELECT		= CONTACTS.LOCAL.PRIMARY.PERSON.Database.Select;
 //LOCAL:PERSON_X_ADDRESS
-using XDEVICE_DB		= CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE.Database;
-using XDEVICE_ROW		= CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE.Row;
-using XDEVICE_INSERT	= CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE.Database.Insert;
-//LOCAL:DEVICE
+using XDEVICE_COUNT = CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE.Database;//.Count.IsConnected;
+using XDEVICE_INSERT	= CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE.Database.Insert.Persons_X_Device;
+using XDEVICE_SELECT	= CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE.Database.Select;
+using XDEVICE_DELETE	= CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE.Database;//.Delete.ByPkValue;
+//LOCAL:ADDRESS
 using DEVICE_ROW		= CONTACTS.LOCAL.TERTIARY.DEVICE.Row;
-using SELECT_DEVICE		= CONTACTS.LOCAL.TERTIARY.DEVICE.Database.Select;
-//using LISTBOX_DEVICE	= CONTACTS.LOCAL.TERTIARY.DEVICE.REALISER.VERTICAL.LISTBOX.ListBoxAddress;
-//INTERFACE:
+//INTERFACE
 using FIND_DEVICE		= CONTACTS.INTERFACE.DIALOGS.DlgFindDevice;
-using FIND_PERSON		= CONTACTS.INTERFACE.DIALOGS.DlgFindPerson;
+//using LVW_DEVICE		= CONTACTS.INTERFACE.CONTROLS.DEVICE..LISTVIEW.;//.ConsolidatedDevice;
+
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONNECTORS
@@ -24,15 +23,18 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 	public partial class Person_X_Device : Form
 	{
 		#region DECLARATIONS
-		private GLOBAL_DB db_Connector = new GLOBAL_DB();
 		private static MESSENGER _Messenger;
 
-		private PERSON_ROW _PersonRow = new SELECT_PERSON.DefaultPerson().Execute;
-		private DEVICE_ROW _DeviceRow = new SELECT_DEVICE.DefaultDevice().Execute;
-		private XDEVICE_ROW _PersonXDeviceRow;
+		private PERSON_ROW _PersonRow;
+		private LVW_DEVICE _LvwDevice;
+		private DEVICE_ROW _ActiveDevice;
 
+		private string _FormHeaderText			= "Person_X_Device Connector";
+		private string _MsgAlreadyConnected		= "Device already connected ... .";
 		private string _MsgConnectionSuccess	= "Connect Person to Device successful.";
-		private string _MsgConnectionFailed		= "Connect Person to Device failed.";
+		private string _MsgConnectionFailure	= "Connect Person to Device failed.";
+		private string _MsgDeleteSuccess		= "Disconnect Person_X_Device successful.";
+		private string _MsgDeleteFailure		= "Disconnect Person_X_Device failed.";
 		#endregion
 
 
@@ -40,35 +42,19 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		//___________________________________________________________________________________________________________________________________________________
 		public Person_X_Device()
 		{
+			//This constructor is not used in a 'production' context.
 			InitializeComponent();
 			InitialiseForm();
+			Person = new PERSON_SELECT.DefaultPerson().Execute;
+			ReLoad();
 		}
 		//___________________________________________________________________________________________________________________________________________________
 		public Person_X_Device( PERSON_ROW person_row )
 		{
 			InitializeComponent();
+			InitialiseForm();
 			Person = person_row;
-			InitialiseForm();
-		}
-		//___________________________________________________________________________________________________________________________________________________
-		public Person_X_Device( DEVICE_ROW device_row )
-		{
-			InitializeComponent();
-			Device = device_row;
-			InitialiseForm();
-		}
-		#endregion
-
-
-		#region INITIALISATION
-		//___________________________________________________________________________________________________________________________________________
-		private void InitialiseForm()
-		{
-			this.Text = db_Connector.PartiallyQualifiedFileName;
-			_Messenger = new MESSENGER( this.tbx_Messages );
-
-			DisplayPerson();
-			DisplayDevice();
+			ReLoad();
 		}
 		#endregion
 
@@ -85,105 +71,146 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			}
 		}
 		//___________________________________________________________________________________________________________________________________________
+		private int PkPerson
+		{
+			get { return Person.PkPerson.Value; }
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private int PkDevice
+		{
+			get { return _ActiveDevice.PkDevice.Value; }
+		}
+		//___________________________________________________________________________________________________________________________________________
 		private string PkPersonAsText
 		{
 			get { return Person.PkPerson.AsString; }
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private DEVICE_ROW Device
+		private MESSENGER Messenger
 		{
-			get { return _DeviceRow; }
-			set
-			{
-				_DeviceRow = value;
-				DisplayDevice();
-			}
+			get { return _Messenger; }
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private string PkAddressAsText
+		//private LVW_DEVICE LvwDevice
+		//{
+		//	get { return _LvwDevice; }
+		//}
+		//___________________________________________________________________________________________________________________________________________
+		private string FormHeader
 		{
-			get { return Device.PkDevice.AsString; }
+			set { this.Text = value; }
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private string Message
 		{
-			set { _Messenger.Message = value; }
+			set { Messenger.Message = value; }
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private void FindPerson()
+		private void FindDevice()
 		{
-			FIND_PERSON dlg_find_person = new FIND_PERSON();
+			FIND_DEVICE dlg_find_address = new FIND_DEVICE();
 
-			dlg_find_person.ShowDialog();
-			if ( dlg_find_person.DialogResult == DialogResult.OK )
+			dlg_find_address.ShowDialog();
+			if ( dlg_find_address.DialogResult == DialogResult.OK )
 			{
-				Person = dlg_find_person.SelectedPerson;
-				tbx_PkPerson.Text = PkPersonAsText;
-				return;
+				_ActiveDevice = dlg_find_address.SelectedDevice;
+//				tbx_ActiveDevice.Text = _ActiveDevice.LinearText;
 			}
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private void FindAddress()
+		private void ConnectDevice()
 		{
-			FIND_DEVICE dlg_find_device = new FIND_DEVICE();
+			//if ( new XDEVICE_COUNT( PkPerson, PkDevice ).Execute )
+			//{
+			//	Message = _MsgAlreadyConnected;
+			//	return;
+			//}
 
-			dlg_find_device.ShowDialog();
-			if ( dlg_find_device.DialogResult == DialogResult.OK )
-			{
-				//int pk = dlg_find_device.SelectedDevice;
-				//tbx_PkDevice.Text = PkDeviceAsText;
-				return;
-			}
+			//if ( new XDEVICE_INSERT( PkPerson, PkDevice ).Execute )
+			//	Message = _MsgConnectionSuccess;
+			//else
+			//	Message = _MsgConnectionFailure;
+
+			//ReLoad();
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void DisconnectDevice()
+		{
+			//XDEVICE_DELETE xaddress_delete = new XDEVICE_DELETE( PkPerson, PkDevice );
+			//if ( xaddress_delete.Execute )
+			//	Message = _MsgDeleteSuccess;
+			//else
+			//	Message = _MsgDeleteFailure;
+
+			//ReLoad();
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void SelectedDeviceChanged()
+		{
+			//if ( lvw_AttachedDevices.SelectedItems.Count == 0 )
+			//	return;
+
+			//_ActiveDevice = ( DEVICE_ROW )lvw_AttachedDevices.SelectedItems[0].Tag;
+			//tbx_ActiveDevice.Text = _ActiveDevice.LinearText;
 		}
 		#endregion
 
 
-		#region DISPLAY PERSON, ADDRESS, PERSON'S ADDRESSES, & ADDRESS' PERSONS
+		#region DISPLAY PERSON
 		//___________________________________________________________________________________________________________________________________________________
 		private void DisplayPerson()
 		{
 			tbx_PkPerson.Text = PkPersonAsText;
 			tbx_PersonName.Text = Person.NaturalName.AsIs;
 		}
-		//___________________________________________________________________________________________________________________________________________________
-		private void DisplayDevice()
-		{
-			//LISTBOX_DEVICE listbox_device = new LISTBOX_DEVICE( Device, lbx_Device );
-			//listbox_device.InsertLineValues();
-		}
 		#endregion
 
 
-		#region BUTTON CLICKS
+		#region BUTTON/MENU CLICKS
 		//___________________________________________________________________________________________________________________________________________________
 		private void btn_Close_Click( object sender, EventArgs e )
 		{
 			this.Close();
 		}
 		//___________________________________________________________________________________________________________________________________________________
-		private void btn_FindPerson_Click( object sender, EventArgs e )
+		private void mnu_FindDevice_Click( object sender, EventArgs e )
 		{
-			FindPerson();
+			FindDevice();
 		}
 		//___________________________________________________________________________________________________________________________________________________
-		private void btn_FindAddress_Click( object sender, EventArgs e )
+		private void mnu_ConnectPersonXDevice_Click( object sender, EventArgs e )
 		{
-			FindAddress();
+			ConnectDevice();
 		}
 		//___________________________________________________________________________________________________________________________________________________
-		private void btn_Connect_Click( object sender, EventArgs e )
+		private void mnu_DisconnectPersonXDevice_Click( object sender, EventArgs e )
 		{
-			XDEVICE_ROW xdevice_row = XDEVICE_DB.ConstructDeviceRow( Person.PkPerson.Value, Device.PkDevice.Value, "1", "LABEL" );
+			DisconnectDevice();
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void lvw_AttachedDevices_SelectedIndexChanged( object sender, EventArgs e )
+		{
+			SelectedDeviceChanged();
+		}
+		#endregion
 
-			if ( new XDEVICE_INSERT.Persons_X_Device( xdevice_row ).Execute )
-			{
-				Message = _MsgConnectionSuccess;
-			}
-			else
-			{
-				Message = _MsgConnectionFailed;
 
-			}
+		#region INITIALISATION
+		//___________________________________________________________________________________________________________________________________________
+		private void ReLoad()
+		{
+			//Dictionary<int, BASE_ROW> person_x_address_rows = new XDEVICE_SELECT.ByPkPerson( PkPerson ).Execute;
+			//LvwDevice.DisplayDevices( person_x_address_rows );
+
+			//_ActiveDevice = null;
+			//tbx_ActiveDevice.Clear();
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void InitialiseForm()
+		{
+			//FormHeader = _FormHeaderText;
+			//_Messenger = new MESSENGER( this.tbx_Messages );
+			//_LvwDevice = new LVW_DEVICE( lvw_AttachedDevices );
 		}
 		#endregion
 	}
