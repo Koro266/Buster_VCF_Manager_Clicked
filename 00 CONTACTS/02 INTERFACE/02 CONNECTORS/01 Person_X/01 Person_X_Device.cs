@@ -15,6 +15,7 @@ using DEVICE_ROW		= CONTACTS.LOCAL.TERTIARY.DEVICE.Row;
 //INTERFACE
 using FIND_DEVICE		= CONTACTS.INTERFACE.DIALOGS.DlgFindDevice;
 using FORM_DEVICE		= CONTACTS.INTERFACE.FORMS.FrmDevice;
+//CONTROLS
 using LVW_DEVICE		= CONTACTS.INTERFACE.CONTROLS.DEVICE.LISTVIEW.ConsolidatedDevice;
 
 //___________________________________________________________________________________________________________________________________________________
