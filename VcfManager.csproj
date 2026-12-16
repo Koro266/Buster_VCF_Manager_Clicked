@@ -36,6 +36,7 @@
     <Compile Remove="00 CONTACTS\01 LOCAL\04 VCF\**" />
     <Compile Remove="00 CONTACTS\02 INTERFACE\00 FORMS\03 Families - Copy\**" />
     <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\05 VCF\Excluded files\**" />
+    <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 DEVICE\04 Columns\**" />
     <Compile Remove="00 CONTACTS\02 INTERFACE\99 BUMPS\**" />
     <Compile Remove="00 CONTACTS\03 Code Workbooks\**" />
     <Compile Remove="00 CONTACTS\04 Garbage Pile\**" />
@@ -82,6 +83,7 @@
     <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\04 VCF\**" />
     <EmbeddedResource Remove="00 CONTACTS\02 INTERFACE\00 FORMS\03 Families - Copy\**" />
     <EmbeddedResource Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\05 VCF\Excluded files\**" />
+    <EmbeddedResource Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 DEVICE\04 Columns\**" />
     <EmbeddedResource Remove="00 CONTACTS\02 INTERFACE\99 BUMPS\**" />
     <EmbeddedResource Remove="00 CONTACTS\03 Code Workbooks\**" />
     <EmbeddedResource Remove="00 CONTACTS\04 Garbage Pile\**" />
@@ -128,6 +130,7 @@
     <None Remove="00 CONTACTS\01 LOCAL\04 VCF\**" />
     <None Remove="00 CONTACTS\02 INTERFACE\00 FORMS\03 Families - Copy\**" />
     <None Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\05 VCF\Excluded files\**" />
+    <None Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 DEVICE\04 Columns\**" />
     <None Remove="00 CONTACTS\02 INTERFACE\99 BUMPS\**" />
     <None Remove="00 CONTACTS\03 Code Workbooks\**" />
     <None Remove="00 CONTACTS\04 Garbage Pile\**" />
@@ -175,7 +178,9 @@
     <Compile Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\00 PERSON\00 X_ADDRESS\00 DATABASE\01 SELECT\DefaultPersonAddress.cs" />
     <Compile Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\00 PERSON\00 X_ADDRESS\00 DATABASE\03 DELETE\01 ByFkValues.cs" />
     <Compile Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\00 PERSON\00 X_ADDRESS\02 ROW\01 Row, Exporter %28Person_X_Address%29.cs" />
+    <Compile Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\00 PERSON\01 X_DEVICE\00 DATABASE\00 CONSTRUCT Person_X_Device.cs" />
     <Compile Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\00 PERSON\01 X_DEVICE\00 DATABASE\01 SELECT\DefaultPersonDevice.cs" />
+    <Compile Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\00 PERSON\01 X_DEVICE\00 DATABASE\03 DELETE\01 ByFkValues.cs" />
     <Compile Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\00 PERSON\01 X_DEVICE\02 ROW\01 Row, Exporter %28Person_X_Device%29.cs" />
     <Compile Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\00 PERSON\02 X_EDDRESS\00 DATABASE\00 READ\01 SELECT\DefaultPersonEddress.cs" />
     <Compile Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\00 PERSON\02 X_EDDRESS\00 DATABASE\00 READ\01 SELECT\DefaultPersonEddress2.cs" />

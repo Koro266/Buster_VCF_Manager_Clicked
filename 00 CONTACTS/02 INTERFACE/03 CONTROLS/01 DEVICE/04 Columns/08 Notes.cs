@@ -4,7 +4,7 @@ using DEVICE_ROW	= CONTACTS.LOCAL.TERTIARY.DEVICE.Row;
 using DEVICE_COL	= CONTACTS.LOCAL.TERTIARY.DEVICE.Column.ST_Notes;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.LISTVIEW
+namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.COLUMNS
 {
 	//___________________________________________________________________________________________________________________________________________
 	public class C8_Notes

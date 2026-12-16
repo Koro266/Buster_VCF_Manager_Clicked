@@ -7,7 +7,7 @@ using COUNTRY_ISO	= CONTACTS.LOCAL.TERTIARY.DEVICE.Column.ST_ShortIsoCode;
 using COUNTRY_CODE	= CONTACTS.LOCAL.TERTIARY.DEVICE.Column.ST_CountryCode;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.LISTVIEW
+namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.COLUMNS
 {
 	//___________________________________________________________________________________________________________________________________________
 	public class C2_Country

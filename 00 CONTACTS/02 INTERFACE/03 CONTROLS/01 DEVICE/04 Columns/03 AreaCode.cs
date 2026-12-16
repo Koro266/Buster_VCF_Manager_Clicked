@@ -7,7 +7,7 @@ using DEVICE_SHORT	= CONTACTS.LOCAL.TERTIARY.DEVICE.Column.ST_ShortAreaCode;
 using DEVICE_LONG	= CONTACTS.LOCAL.TERTIARY.DEVICE.Column.ST_LongAreaCode;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.LISTVIEW
+namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.COLUMNS
 {
 	//___________________________________________________________________________________________________________________________________________
 	public class C3_AreaCode

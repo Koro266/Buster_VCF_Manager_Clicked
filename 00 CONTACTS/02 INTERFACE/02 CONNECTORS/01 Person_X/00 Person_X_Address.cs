@@ -11,6 +11,7 @@ using XADDRESS_SELECT	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Select
 using XADDRESS_DELETE	= CONTACTS.LOCAL.SECONDARY.PERSON.XADDRESS.Database.Delete.ByPkValue;
 //LOCAL:ADDRESS
 using ADDRESS_ROW		= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
+using ADDRESS_SELECT	= CONTACTS.LOCAL.TERTIARY.ADDRESS.Database.Select;
 //INTERFACE
 using FIND_ADDRESS		= CONTACTS.INTERFACE.DIALOGS.DlgFindAddress;
 using LVW_ADDRESS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.LISTVIEW.ConsolidatedAddress;
@@ -71,6 +72,16 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			}
 		}
 		//___________________________________________________________________________________________________________________________________________
+		private ADDRESS_ROW ActiveAddress
+		{
+			get { return _ActiveAddress; }
+			set
+			{
+				_ActiveAddress = value;
+				tbx_ActiveAddress.Text = _ActiveAddress.LinearText;
+			}
+		}
+		//___________________________________________________________________________________________________________________________________________
 		private int PkPerson
 		{
 			get { return Person.PkPerson.Value; }
@@ -112,10 +123,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 
 			dlg_find_address.ShowDialog();
 			if ( dlg_find_address.DialogResult == DialogResult.OK )
-			{
-				_ActiveAddress = dlg_find_address.SelectedAddress;
-				tbx_ActiveAddress.Text = _ActiveAddress.LinearText;
-			}
+				ActiveAddress = dlg_find_address.SelectedAddress;
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void ConnectAddress()
@@ -202,7 +210,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			Dictionary<int, BASE_ROW> person_x_address_rows = new XADDRESS_SELECT.ByPkPerson( PkPerson ).Execute;
 			LvwAddress.DisplayAddresses( person_x_address_rows );
 
-			_ActiveAddress = null;
+			_ActiveAddress = new ADDRESS_SELECT.DefaultAddress().Execute;
 			tbx_ActiveAddress.Clear();
 		}
 		//___________________________________________________________________________________________________________________________________________

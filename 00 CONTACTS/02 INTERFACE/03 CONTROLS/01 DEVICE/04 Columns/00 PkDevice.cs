@@ -3,7 +3,7 @@
 using DEVICE_ROW	= CONTACTS.LOCAL.TERTIARY.DEVICE.Row;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.LISTVIEW
+namespace CONTACTS.INTERFACE.CONTROLS.DEVICE.COLUMNS
 {
 	//___________________________________________________________________________________________________________________________________________
 	public class C0_PkDevice

@@ -1,8 +1,6 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
 using DB_CONNECTION		= CONTACTS.GLOBAL.DATABASE.CONNECTION.DbConnection;
-//LOCAL
-using PERSON_X_DEVICE	= CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE.Row;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE
@@ -25,28 +23,19 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE
 						TDF_Persons_X_Devices
 						(
 							fk_Person,
-							fk_Device,
-							st_ListOrder,
-							st_Label,
-							is_Selected
+							fk_Device
 						)
 						VALUES
 						(
-							@fk_person,
-							@fk_address,
-							@st_ListOrder,
-							@st_Label,
-							@is_selected
+							= @fk_person,
+							= @fk_device
 						);	
 				";
 				//_______________________________________________________________________________________________________________________________
-				public Persons_X_Device( PERSON_X_DEVICE person_x_device ) : base( sql_text )
+				public Persons_X_Device( int fk_person, int fk_device ) : base( sql_text )
 				{
-					base.DbCommand.Parameters.Add( person_x_device.FkPerson.DbParameter );
-					base.DbCommand.Parameters.Add( person_x_device.FkDevice.DbParameter );
-					base.DbCommand.Parameters.Add( person_x_device.ListOrder.DbParameter );
-					base.DbCommand.Parameters.Add( person_x_device.Label.DbParameter );
-					base.DbCommand.Parameters.Add( person_x_device.Selected.DbParameter );
+					base.DbCommand.Parameters.Add( new Column.FK_Person( fk_person ).DbParameter );
+					base.DbCommand.Parameters.Add( new Column.FK_Device( fk_device ).DbParameter );
 				}
 				//_______________________________________________________________________________________________________________________________
 				/// <summary>

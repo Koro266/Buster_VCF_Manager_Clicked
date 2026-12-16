@@ -43,6 +43,9 @@
 			tbx_Messages = new TextBox();
 			mnu_Strip = new MenuStrip();
 			mnu_FindDevice = new ToolStripMenuItem();
+			findToolStripMenuItem = new ToolStripMenuItem();
+			mnu_EditDevice = new ToolStripMenuItem();
+			mnu_DeleteDevice = new ToolStripMenuItem();
 			mnu_ConnectPersonXDevice = new ToolStripMenuItem();
 			mnu_DisconnectPersonXDevice = new ToolStripMenuItem();
 			_Tool_Tips = new ToolTip( components );
@@ -58,9 +61,9 @@
 			grp_Person.Controls.Add( tbx_PkPerson );
 			grp_Person.Controls.Add( tbx_PersonName );
 			grp_Person.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
-			grp_Person.Location = new Point( 16, 27 );
+			grp_Person.Location = new Point( 9, 36 );
 			grp_Person.Name = "grp_Person";
-			grp_Person.Size = new Size( 677, 111 );
+			grp_Person.Size = new Size( 362, 111 );
 			grp_Person.TabIndex = 0;
 			grp_Person.TabStop = false;
 			grp_Person.Text = "Person";
@@ -104,7 +107,7 @@
 			// 
 			grp_Device.Controls.Add( lvw_AttachedDevices );
 			grp_Device.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
-			grp_Device.Location = new Point( 16, 144 );
+			grp_Device.Location = new Point( 9, 153 );
 			grp_Device.Name = "grp_Device";
 			grp_Device.Size = new Size( 677, 136 );
 			grp_Device.TabIndex = 1;
@@ -142,7 +145,7 @@
 			// 
 			btn_Close.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			btn_Close.ForeColor = Color.Maroon;
-			btn_Close.Location = new Point( 546, 313 );
+			btn_Close.Location = new Point( 539, 322 );
 			btn_Close.Name = "btn_Close";
 			btn_Close.Size = new Size( 133, 33 );
 			btn_Close.TabIndex = 8;
@@ -155,7 +158,7 @@
 			tbx_Messages.BackColor = Color.FromArgb(     255,     255,     192 );
 			tbx_Messages.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
 			tbx_Messages.ForeColor = Color.ForestGreen;
-			tbx_Messages.Location = new Point( 40, 313 );
+			tbx_Messages.Location = new Point( 33, 322 );
 			tbx_Messages.Multiline = true;
 			tbx_Messages.Name = "tbx_Messages";
 			tbx_Messages.Size = new Size( 500, 33 );
@@ -164,27 +167,49 @@
 			// 
 			// mnu_Strip
 			// 
+			mnu_Strip.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			mnu_Strip.Items.AddRange( new ToolStripItem[] { mnu_FindDevice, mnu_ConnectPersonXDevice, mnu_DisconnectPersonXDevice } );
 			mnu_Strip.Location = new Point( 0, 0 );
 			mnu_Strip.Name = "mnu_Strip";
 			mnu_Strip.ShowItemToolTips = true;
-			mnu_Strip.Size = new Size( 702, 24 );
+			mnu_Strip.Size = new Size( 705, 25 );
 			mnu_Strip.TabIndex = 143;
 			mnu_Strip.Text = "menuStrip";
 			// 
 			// mnu_FindDevice
 			// 
 			mnu_FindDevice.AutoToolTip = true;
+			mnu_FindDevice.DropDownItems.AddRange( new ToolStripItem[] { findToolStripMenuItem, mnu_EditDevice, mnu_DeleteDevice } );
 			mnu_FindDevice.Name = "mnu_FindDevice";
-			mnu_FindDevice.Size = new Size( 80, 20 );
-			mnu_FindDevice.Text = "Find Device";
+			mnu_FindDevice.Size = new Size( 61, 21 );
+			mnu_FindDevice.Text = "Device";
 			mnu_FindDevice.ToolTipText = "Retrieve device from database.";
-			mnu_FindDevice.Click +=  mnu_FindDevice_Click ;
+			// 
+			// findToolStripMenuItem
+			// 
+			findToolStripMenuItem.Name = "findToolStripMenuItem";
+			findToolStripMenuItem.Size = new Size( 180, 22 );
+			findToolStripMenuItem.Text = "Find";
+			findToolStripMenuItem.Click +=  mnu_FindDevice_Click ;
+			// 
+			// mnu_EditDevice
+			// 
+			mnu_EditDevice.Name = "mnu_EditDevice";
+			mnu_EditDevice.Size = new Size( 180, 22 );
+			mnu_EditDevice.Text = "Edit";
+			mnu_EditDevice.Click +=  mnu_EditDevice_Click ;
+			// 
+			// mnu_DeleteDevice
+			// 
+			mnu_DeleteDevice.Name = "mnu_DeleteDevice";
+			mnu_DeleteDevice.Size = new Size( 180, 22 );
+			mnu_DeleteDevice.Text = "Delete";
+			mnu_DeleteDevice.Click +=  mnu_DeleteDevice_Click ;
 			// 
 			// mnu_ConnectPersonXDevice
 			// 
 			mnu_ConnectPersonXDevice.Name = "mnu_ConnectPersonXDevice";
-			mnu_ConnectPersonXDevice.Size = new Size( 64, 20 );
+			mnu_ConnectPersonXDevice.Size = new Size( 70, 21 );
 			mnu_ConnectPersonXDevice.Text = "Connect";
 			mnu_ConnectPersonXDevice.ToolTipText = "Connect displayed Person to Active Device.";
 			mnu_ConnectPersonXDevice.Click +=  mnu_ConnectPersonXDevice_Click ;
@@ -192,7 +217,7 @@
 			// mnu_DisconnectPersonXDevice
 			// 
 			mnu_DisconnectPersonXDevice.Name = "mnu_DisconnectPersonXDevice";
-			mnu_DisconnectPersonXDevice.Size = new Size( 78, 20 );
+			mnu_DisconnectPersonXDevice.Size = new Size( 88, 21 );
 			mnu_DisconnectPersonXDevice.Text = "Disconnect";
 			mnu_DisconnectPersonXDevice.ToolTipText = "Disconnect displayed Person from Active Device.";
 			mnu_DisconnectPersonXDevice.Click +=  mnu_DisconnectPersonXDevice_Click ;
@@ -204,7 +229,7 @@
 			AutoScaleMode = AutoScaleMode.Font;
 			BackColor = Color.FromArgb(     255,     224,     192 );
 			CancelButton = btn_Close;
-			ClientSize = new Size( 702, 373 );
+			ClientSize = new Size( 705, 368 );
 			Controls.Add( tbx_Messages );
 			Controls.Add( btn_Close );
 			Controls.Add( grp_Device );
@@ -241,5 +266,8 @@
 		private TextBox tbx_ActiveDevice;
 		private ColumnHeader hdr_PrimaryKey;
 		private ColumnHeader hdr_Device;
+		private ToolStripMenuItem findToolStripMenuItem;
+		private ToolStripMenuItem mnu_EditDevice;
+		private ToolStripMenuItem mnu_DeleteDevice;
 	}
 }

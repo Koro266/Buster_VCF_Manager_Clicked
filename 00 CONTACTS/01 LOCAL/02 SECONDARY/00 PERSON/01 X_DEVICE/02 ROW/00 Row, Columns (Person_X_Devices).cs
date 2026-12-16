@@ -36,7 +36,7 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XDEVICE
 			get { return new PERSON_SELECT.ByPkPerson( FkPerson.Value ).Execute; }
 		}
 		//_______________________________________________________________________________________________________________________________________
-		public DEVICE_ROW AttachedAddress
+		public DEVICE_ROW AttachedDevice
 		{
 			get { return new DEVICE_SELECT.ByPkDevice( FkDevice.Value ).Execute; }
 		}

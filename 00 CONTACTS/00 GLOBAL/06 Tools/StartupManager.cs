@@ -1,4 +1,5 @@
-﻿//___________________________________________________________________________________________________________________________________________________
+﻿
+//___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.GLOBAL.TOOLS
 {
 	//___________________________________________________________________________________________________________________________________________________
@@ -24,7 +25,7 @@ namespace CONTACTS.GLOBAL.TOOLS
 		};
 
 #if DEBUG
-		private static StartupForm startup_Interface = StartupForm.Person_X_Device;
+		private static StartupForm startup_Interface = StartupForm.Person;
 #else
 		private static StartupForm startup_Interface = StartupForm.Overseer;
 #endif
