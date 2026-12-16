@@ -163,11 +163,12 @@
 			// 
 			// mnu_Strip
 			// 
+			mnu_Strip.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			mnu_Strip.Items.AddRange( new ToolStripItem[] { mnu_FindAddress, mnu_ConnectPersonXAddress, mnu_DisconnectPersonXAddress } );
 			mnu_Strip.Location = new Point( 0, 0 );
 			mnu_Strip.Name = "mnu_Strip";
 			mnu_Strip.ShowItemToolTips = true;
-			mnu_Strip.Size = new Size( 702, 24 );
+			mnu_Strip.Size = new Size( 702, 25 );
 			mnu_Strip.TabIndex = 143;
 			mnu_Strip.Text = "menuStrip1";
 			// 
@@ -175,7 +176,7 @@
 			// 
 			mnu_FindAddress.AutoToolTip = true;
 			mnu_FindAddress.Name = "mnu_FindAddress";
-			mnu_FindAddress.Size = new Size( 87, 20 );
+			mnu_FindAddress.Size = new Size( 100, 21 );
 			mnu_FindAddress.Text = "Find Address";
 			mnu_FindAddress.ToolTipText = "Retrieve address from database.";
 			mnu_FindAddress.Click +=  mnu_FindAddress_Click ;
@@ -183,7 +184,7 @@
 			// mnu_ConnectPersonXAddress
 			// 
 			mnu_ConnectPersonXAddress.Name = "mnu_ConnectPersonXAddress";
-			mnu_ConnectPersonXAddress.Size = new Size( 64, 20 );
+			mnu_ConnectPersonXAddress.Size = new Size( 70, 21 );
 			mnu_ConnectPersonXAddress.Text = "Connect";
 			mnu_ConnectPersonXAddress.ToolTipText = "Connect displayed Person to Active Address.";
 			mnu_ConnectPersonXAddress.Click +=  mnu_ConnectPersonXAddress_Click ;
@@ -191,7 +192,7 @@
 			// mnu_DisconnectPersonXAddress
 			// 
 			mnu_DisconnectPersonXAddress.Name = "mnu_DisconnectPersonXAddress";
-			mnu_DisconnectPersonXAddress.Size = new Size( 78, 20 );
+			mnu_DisconnectPersonXAddress.Size = new Size( 88, 21 );
 			mnu_DisconnectPersonXAddress.Text = "Disconnect";
 			mnu_DisconnectPersonXAddress.ToolTipText = "Disconnect displayed Person from Active Address.";
 			mnu_DisconnectPersonXAddress.Click +=  mnu_DisconnectPersonXAddress_Click ;

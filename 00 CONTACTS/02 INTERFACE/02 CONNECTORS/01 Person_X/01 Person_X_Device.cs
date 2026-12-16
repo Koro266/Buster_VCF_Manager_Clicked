@@ -181,12 +181,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		#endregion
 
 
-		#region BUTTON/MENU CLICKS
-		//___________________________________________________________________________________________________________________________________________________
-		private void btn_Close_Click( object sender, EventArgs e )
-		{
-			this.Close();
-		}
+		#region MENU CLICKS
 		//___________________________________________________________________________________________________________________________________________________
 		private void mnu_FindDevice_Click( object sender, EventArgs e )
 		{
@@ -235,6 +230,15 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			FormHeader = _FormHeaderText;
 			_Messenger = new MESSENGER( this.tbx_Messages );
 			_LvwDevice = new LVW_DEVICE( lvw_AttachedDevices );
+		}
+		#endregion
+
+
+		#region FINALISATION
+		//___________________________________________________________________________________________________________________________________________________
+		private void btn_Close_Click( object sender, EventArgs e )
+		{
+			this.Close();
 		}
 		#endregion
 	}
