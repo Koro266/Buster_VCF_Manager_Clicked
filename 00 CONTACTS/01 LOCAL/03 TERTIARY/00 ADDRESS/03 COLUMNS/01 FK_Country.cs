@@ -18,7 +18,7 @@ namespace CONTACTS.LOCAL.TERTIARY.ADDRESS
 		public class FK_Country : INT_32
 		{
 			#region DECLARATIONS
-			private static FACTORS column_factors = CONST.Factors[ORDINAL.PkAddress];
+			private static FACTORS column_factors = CONST.Factors[ORDINAL.FkCountry];
 			private static string no_VCF_Value = "fk";
 			private static string no_FINDER_Value = "fk";
 			private NULL_INT type_null_pair;

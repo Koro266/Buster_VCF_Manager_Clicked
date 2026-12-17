@@ -27,12 +27,14 @@
     <Compile Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\00 PERSON\04b GROUP\**" />
     <Compile Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\00 PERSON\05 X_NOTE\**" />
     <Compile Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\01 GROUP\01 X_DEVICE\05 VCF\**" />
+    <Compile Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\Constants\**" />
+    <Compile Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\Entity\**" />
+    <Compile Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\SQL\**" />
     <Compile Remove="00 CONTACTS\02 INTERFACE\02 CONNECTORS\00 X_Manager\**" />
     <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\01 ListBox\01 Columns\**" />
     <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02b TextBox_M\**" />
     <Compile Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\00 ADDRESS\02 ROW\01 Realisation\05 Aggregates\**" />
     <Compile Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\00 ADDRESS\02 ROW\Abrogations\**" />
-    <Compile Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\**" />
     <Compile Remove="00 CONTACTS\01 LOCAL\04 VCF\**" />
     <Compile Remove="00 CONTACTS\02 INTERFACE\00 FORMS\03 Families - Copy\**" />
     <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\05 VCF\Excluded files\**" />
@@ -74,12 +76,14 @@
     <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\00 PERSON\04b GROUP\**" />
     <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\00 PERSON\05 X_NOTE\**" />
     <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\01 GROUP\01 X_DEVICE\05 VCF\**" />
+    <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\Constants\**" />
+    <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\Entity\**" />
+    <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\SQL\**" />
     <EmbeddedResource Remove="00 CONTACTS\02 INTERFACE\02 CONNECTORS\00 X_Manager\**" />
     <EmbeddedResource Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\01 ListBox\01 Columns\**" />
     <EmbeddedResource Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02b TextBox_M\**" />
     <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\00 ADDRESS\02 ROW\01 Realisation\05 Aggregates\**" />
     <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\00 ADDRESS\02 ROW\Abrogations\**" />
-    <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\**" />
     <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\04 VCF\**" />
     <EmbeddedResource Remove="00 CONTACTS\02 INTERFACE\00 FORMS\03 Families - Copy\**" />
     <EmbeddedResource Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\05 VCF\Excluded files\**" />
@@ -121,12 +125,14 @@
     <None Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\00 PERSON\04b GROUP\**" />
     <None Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\00 PERSON\05 X_NOTE\**" />
     <None Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\01 GROUP\01 X_DEVICE\05 VCF\**" />
+    <None Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\Constants\**" />
+    <None Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\Entity\**" />
+    <None Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\SQL\**" />
     <None Remove="00 CONTACTS\02 INTERFACE\02 CONNECTORS\00 X_Manager\**" />
     <None Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\01 ListBox\01 Columns\**" />
     <None Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02b TextBox_M\**" />
     <None Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\00 ADDRESS\02 ROW\01 Realisation\05 Aggregates\**" />
     <None Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\00 ADDRESS\02 ROW\Abrogations\**" />
-    <None Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\**" />
     <None Remove="00 CONTACTS\01 LOCAL\04 VCF\**" />
     <None Remove="00 CONTACTS\02 INTERFACE\00 FORMS\03 Families - Copy\**" />
     <None Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\05 VCF\Excluded files\**" />
@@ -246,6 +252,8 @@
 
   <ItemGroup>
     <None Remove="00 CONTACTS\00 GLOBAL\06 TOOLS\TxtMsgs.txt" />
+    <None Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\Code Assistor, TAGS.xlsm" />
+    <None Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\Tdf_Tags details.txt" />
     <None Remove="2023.05.20.0000 TEST VCF Builder.accdb" />
     <None Remove="patch.diff" />
   </ItemGroup>

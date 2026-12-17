@@ -28,12 +28,29 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
-			this.components = new System.ComponentModel.Container();
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.ClientSize = new System.Drawing.Size( 800, 450 );
-			this.Text = "Person_X_Tags";
+			treeView1 = new TreeView();
+			SuspendLayout();
+			// 
+			// treeView1
+			// 
+			treeView1.Location = new Point( 28, 25 );
+			treeView1.Name = "treeView1";
+			treeView1.Size = new Size( 479, 564 );
+			treeView1.TabIndex = 0;
+			// 
+			// Person_X_Tags
+			// 
+			AutoScaleDimensions = new SizeF( 7F, 15F );
+			AutoScaleMode = AutoScaleMode.Font;
+			ClientSize = new Size( 745, 601 );
+			Controls.Add( treeView1 );
+			Name = "Person_X_Tags";
+			Text = "Person_X_Tags";
+			ResumeLayout( false );
 		}
 
 		#endregion
+
+		private TreeView treeView1;
 	}
 }

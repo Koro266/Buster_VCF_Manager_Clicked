@@ -1,0 +1,10 @@
+﻿pk_Tag	0	4	4	Tag	tag	PK	Pk	pk	Primary Key, AutoNum, int.	|	
+fk_ParentTag	1	4	4	ParentTag	parenttag	FK	Fk	fk	FK into self.pk_Tag. Required = True.	|	
+st_TagText	2	255	10	TagText	tagtext	ST	St	st	'Name', i.e., text, of the tag.	|	
+st_Notes	3	255	10	Notes	notes	ST	St	st	General-purpose text field. [255].	|	
+is_Selected	4	1	1	Selected	selected	IS	Is	is	General-purpose selection flag. Default value = False.	|	
+is_DirectAccess	5	1	1	DirectAccess	directaccess	IS	Is	is	TRUE = Tag is asscociated with a mechanism to provide direct access, i.e., selection without finding the underlying tag. Default value = False.	|	
+is_RootTag	6	1	1	RootTag	roottag	IS	Is	is	TRUE = Tag is the uppermost parent tag. Default value = False.	|	
+isRootChild	7	1	1	ootChild	ootchild	IS	Is	is	TRUE = Tag is a child node of  the root parent tag. Equivalent to superceded TDF_TagsSuperText. Default value = False.	|	
+fk_Supertext	8	4	4	Supertext	supertext	FK	Fk	fk	FK into TDF_TagsSuperText. Direct transition from 'flat' to hierarchical tag structure. To be removed.	|	
+fk_SubText	9	4	4	SubText	subtext	FK	Fk	fk	FK into TDF_TagsSubText. Direct transition from 'flat' to hierarchical tag structure. To be removed.	|	
