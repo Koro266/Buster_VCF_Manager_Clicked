@@ -1,4 +1,4 @@
-﻿namespace VcfManager._00_CONTACTS._02_INTERFACE._02_CONNECTORS._01_Person_X
+﻿namespace CONTACTS.INTERFACE.CONNECTORS
 {
 	partial class Person_X_Tags
 	{
@@ -28,22 +28,34 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
-			treeView1 = new TreeView();
+			TreeNode treeNode1 = new TreeNode( "Child 1" );
+			TreeNode treeNode2 = new TreeNode( "Child 2" );
+			TreeNode treeNode3 = new TreeNode( "ROOT", new TreeNode[] { treeNode1, treeNode2 } );
+			tvw_Tags = new TreeView();
 			SuspendLayout();
 			// 
-			// treeView1
+			// tvw_Tags
 			// 
-			treeView1.Location = new Point( 28, 25 );
-			treeView1.Name = "treeView1";
-			treeView1.Size = new Size( 479, 564 );
-			treeView1.TabIndex = 0;
+			tvw_Tags.ItemHeight = 20;
+			tvw_Tags.Location = new Point( 28, 25 );
+			tvw_Tags.Name = "tvw_Tags";
+			treeNode1.Name = "nde_RootChild_01";
+			treeNode1.Text = "Child 1";
+			treeNode2.Name = "nde_RootChild_02";
+			treeNode2.Text = "Child 2";
+			treeNode3.Name = "nde_Root";
+			treeNode3.NodeFont = new Font( "Rockwell", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
+			treeNode3.Text = "ROOT";
+			tvw_Tags.Nodes.AddRange( new TreeNode[] { treeNode3 } );
+			tvw_Tags.Size = new Size( 479, 564 );
+			tvw_Tags.TabIndex = 0;
 			// 
 			// Person_X_Tags
 			// 
 			AutoScaleDimensions = new SizeF( 7F, 15F );
 			AutoScaleMode = AutoScaleMode.Font;
 			ClientSize = new Size( 745, 601 );
-			Controls.Add( treeView1 );
+			Controls.Add( tvw_Tags );
 			Name = "Person_X_Tags";
 			Text = "Person_X_Tags";
 			ResumeLayout( false );
@@ -51,6 +63,6 @@
 
 		#endregion
 
-		private TreeView treeView1;
+		private TreeView tvw_Tags;
 	}
 }

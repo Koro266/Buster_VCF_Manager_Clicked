@@ -15,6 +15,7 @@ using FIND_DEVICE	= CONTACTS.INTERFACE.DIALOGS.DlgFindDevice;
 
 using PERSON_X_ADDRESS	= CONTACTS.INTERFACE.CONNECTORS.Person_X_Address;
 using PERSON_X_DEVICE	= CONTACTS.INTERFACE.CONNECTORS.Person_X_Device;
+using PERSON_X_TAGS		= CONTACTS.INTERFACE.CONNECTORS.Person_X_Tags;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace VcfManager
@@ -84,6 +85,10 @@ namespace VcfManager
 
 				case STARTUP_MAN.StartupForm.Person_X_Device:
 					Application.Run( new PERSON_X_DEVICE() );
+					break;
+
+				case STARTUP_MAN.StartupForm.Person_X_Tags:
+					Application.Run( new PERSON_X_TAGS() );
 					break;
 
 				default:

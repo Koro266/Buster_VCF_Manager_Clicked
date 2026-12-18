@@ -25,7 +25,7 @@ namespace CONTACTS.GLOBAL.DATABASE.CONNECTION
 			db_Command				= new OleDbCommand();
 			db_Command.Connection	= db_Connection;
 			db_Command.CommandType	= CommandType.Text;
-			db_Command.CommandText	= sql_text;
+			db_Command.CommandText	= sql_text; 
 		}
 		//___________________________________________________________________________________________________________________________________________
 		/// <summary>
