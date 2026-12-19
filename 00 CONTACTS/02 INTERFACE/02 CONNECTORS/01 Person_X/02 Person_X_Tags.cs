@@ -1,5 +1,6 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
+using System.Windows.Forms;
 using BASE_ROW = CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 //LOCAL:DEVICE
 using TAG_ROW = CONTACTS.LOCAL.TERTIARY.TAGS.Row;
@@ -12,15 +13,29 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 	public partial class Person_X_Tags : Form
 	{
 		private Dictionary<int, TreeNode> _NodeMap;
-		TAG_ROW _TagRow;
-		TreeNode _TreeNode;
-		TreeNode _ParentNode;
-		TreeNode _CurrentNode;
+		private TAG_ROW _TagRow;
+		private TreeNode _TreeNode;
+		private TreeNode _ParentNode;
+		private TreeNode _CurrentNode;
+
+		private TreeNode _RootNode;
+
+		private Font _FontRootTag;
+		private Font _FontAttachedTag;
+		private Font _FontUnattachedTag;
+
+		private Color _ColourAttachedTag = Color.FromArgb( 192, 0, 0 );
+		private Color _ColourUnattachedTag = Color.FromArgb( 192, 0, 0 );
 
 		//___________________________________________________________________________________________________________________________________________________
 		public Person_X_Tags()
 		{
 			InitializeComponent();
+
+			_FontRootTag = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
+			_FontAttachedTag = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
+			_FontUnattachedTag = new Font( "Microsoft Sans Serif", 8.25F, FontStyle.Regular, GraphicsUnit.Point );
+
 			LoadTreeView();
 		}
 		//___________________________________________________________________________________________________________________________________________________
@@ -50,6 +65,9 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 				_TreeNode.Name = _TagRow.PkTag.AsString;
 				_TreeNode.Tag = _TagRow;
 
+				if ( _TagRow.PkTag.Value == 1 )
+					RootNode = _TreeNode;
+
 				_NodeMap[_TagRow.PkTag.Value] = _TreeNode;
 			}
 		}
@@ -74,5 +92,16 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 				}
 			}
 		}
+		//___________________________________________________________________________________________________________________________________________
+		private TreeNode RootNode
+		{
+			get { return _RootNode; }
+			set
+			{
+				_RootNode = value;
+				_RootNode.NodeFont = _FontRootTag;
+				_RootNode.ForeColor = Color.Blue;
+			}
+		}	
 	}
 }
