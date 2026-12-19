@@ -36,8 +36,9 @@
 			// 
 			// tvw_Tags
 			// 
+			tvw_Tags.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			tvw_Tags.ItemHeight = 20;
-			tvw_Tags.Location = new Point( 28, 25 );
+			tvw_Tags.Location = new Point( 12, 23 );
 			tvw_Tags.Name = "tvw_Tags";
 			treeNode1.Name = "nde_RootChild_01";
 			treeNode1.Text = "Child 1";
@@ -47,14 +48,14 @@
 			treeNode3.NodeFont = new Font( "Rockwell", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			treeNode3.Text = "ROOT";
 			tvw_Tags.Nodes.AddRange( new TreeNode[] { treeNode3 } );
-			tvw_Tags.Size = new Size( 479, 564 );
+			tvw_Tags.Size = new Size( 603, 564 );
 			tvw_Tags.TabIndex = 0;
 			// 
 			// Person_X_Tags
 			// 
 			AutoScaleDimensions = new SizeF( 7F, 15F );
 			AutoScaleMode = AutoScaleMode.Font;
-			ClientSize = new Size( 745, 601 );
+			ClientSize = new Size( 629, 603 );
 			Controls.Add( tvw_Tags );
 			Name = "Person_X_Tags";
 			Text = "Person_X_Tags";

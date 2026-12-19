@@ -11,29 +11,68 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 	//___________________________________________________________________________________________________________________________________________________
 	public partial class Person_X_Tags : Form
 	{
+		private Dictionary<int, TreeNode> _NodeMap;
+		TAG_ROW _TagRow;
+		TreeNode _TreeNode;
+		TreeNode _ParentNode;
+		TreeNode _CurrentNode;
+
 		//___________________________________________________________________________________________________________________________________________________
 		public Person_X_Tags()
 		{
 			InitializeComponent();
-			Dictionary<int, BASE_ROW> tag_rows = new TAG_SELECT.AllTags().Execute;
-			LoadTreeView( tag_rows );
+			LoadTreeView();
 		}
 		//___________________________________________________________________________________________________________________________________________________
-		public void LoadTreeView( Dictionary<int, BASE_ROW> tag_rows )
+		private void LoadTreeView()
 		{
 			tvw_Tags.BeginUpdate();
 			tvw_Tags.Nodes.Clear();
 
-			TAG_ROW root_row = ( TAG_ROW )tag_rows.Values.First();
-			TreeNode root_Node = new TreeNode( root_row.TagText.AsIs );
-			this.tvw_Tags.Nodes.Add( root_Node );
+			Dictionary<int, BASE_ROW> _TagRows = new TAG_SELECT.AllTags().Execute;
 
-			//foreach ( var row in tag_rows.Values )
-			//{
-			//	TAG_ROW tag_row = ( TAG_ROW )row;
-			//}
+			_NodeMap = new Dictionary<int, TreeNode>( _TagRows.Count() );
+
+			LoadTreeView_FirstPass( _TagRows );
+			LoadTreeView_SecondPass( _TagRows );
+
 
 			tvw_Tags.EndUpdate();
+		}
+		//___________________________________________________________________________________________________________________________________________________
+		private void LoadTreeView_FirstPass( Dictionary<int, BASE_ROW> tag_rows )
+		{
+			foreach ( BASE_ROW tag_row in tag_rows.Values )
+			{
+				_TagRow = ( TAG_ROW )tag_row;
+
+				_TreeNode = new TreeNode( _TagRow.TagText.AsIs );
+				_TreeNode.Name = _TagRow.PkTag.AsString;
+				_TreeNode.Tag = _TagRow;
+
+				_NodeMap[_TagRow.PkTag.Value] = _TreeNode;
+			}
+		}
+		//___________________________________________________________________________________________________________________________________________________
+		private void LoadTreeView_SecondPass( Dictionary<int, BASE_ROW> tag_rows )
+		{
+			foreach ( BASE_ROW tag_row in tag_rows.Values )
+			{
+				_TagRow = ( TAG_ROW )tag_row;
+				int primary_key = _TagRow.PkTag.Value;
+				int parent_key = _TagRow.FkParentTag.Value;
+
+				_CurrentNode = _NodeMap[primary_key];
+
+				if ( parent_key == 0 || !_NodeMap.TryGetValue(parent_key, out _ParentNode ) )
+				{
+					tvw_Tags.Nodes.Add( _CurrentNode );
+				}
+				else 
+				{
+					_ParentNode.Nodes.Add( _CurrentNode );
+				}
+			}
 		}
 	}
 }

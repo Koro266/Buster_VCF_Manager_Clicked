@@ -44,7 +44,6 @@
     <Compile Remove="00 CONTACTS\04 Garbage Pile\**" />
     <Compile Remove="00 CONTACTS\Garbage Pile\**" />
     <Compile Remove="ABROGATED\**" />
-    <Compile Remove="CODE_Helpers\**" />
     <Compile Remove="Common\**" />
     <Compile Remove="DbConnector\**" />
     <Compile Remove="GLOBAL\Constants\**" />
@@ -93,7 +92,6 @@
     <EmbeddedResource Remove="00 CONTACTS\04 Garbage Pile\**" />
     <EmbeddedResource Remove="00 CONTACTS\Garbage Pile\**" />
     <EmbeddedResource Remove="ABROGATED\**" />
-    <EmbeddedResource Remove="CODE_Helpers\**" />
     <EmbeddedResource Remove="Common\**" />
     <EmbeddedResource Remove="DbConnector\**" />
     <EmbeddedResource Remove="GLOBAL\Constants\**" />
@@ -142,7 +140,6 @@
     <None Remove="00 CONTACTS\04 Garbage Pile\**" />
     <None Remove="00 CONTACTS\Garbage Pile\**" />
     <None Remove="ABROGATED\**" />
-    <None Remove="CODE_Helpers\**" />
     <None Remove="Common\**" />
     <None Remove="DbConnector\**" />
     <None Remove="GLOBAL\Constants\**" />
@@ -301,7 +298,6 @@
     <Folder Include="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\00 DATABASE\01 WRITE\02 UPDATE\" />
     <Folder Include="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\NewFolder\" />
     <Folder Include="00 CONTACTS\02 INTERFACE\03 CONTROLS\02 NATION\00 VERTICAL\ComboBox\" />
-    <Folder Include="CODE_Helpers\" />
   </ItemGroup>
 
 </Project>
