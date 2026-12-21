@@ -26,27 +26,17 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 				READER person_tag_reader;
 				private const string sql_text =
 				@"
-					SELECT 
+					SELECT
 						TDF_Persons_X_Tags.pk_Person_X_Tag,
-						TDF_Persons.pk_Person,
-						TDF_TagsSupertext.pk_Tag,
-						TDF_TagsSubtext.pk_Tag,
-						TDF_TagsSupertext.st_TagText,
-						TDF_TagsSubtext.st_TagText 
-					FROM 
-						(
-							(
-								TDF_Persons 
-								INNER JOIN TDF_Persons_X_Tags ON TDF_Persons.pk_Person = TDF_Persons_X_Tags.fk_Person
-							)
-							INNER JOIN TDF_TagsSupertext ON TDF_Persons_X_Tags.fk_SuperText = TDF_TagsSupertext.pk_Tag
-						)
-						INNER JOIN TDF_TagsSubtext ON TDF_Persons_X_Tags.fk_Subtext = TDF_TagsSubtext.pk_Tag 
-					WHERE 
-						(((TDF_Persons.pk_Person) = @pk_person)) 
-					ORDER BY
-						TDF_TagsSupertext.st_TagText,
-						TDF_TagsSubtext.st_TagText;
+						TDF_Persons_X_Tags.fk_Person,
+						TDF_Persons_X_Tags.fk_Tag,
+						TDF_Persons_X_Tags.st_Notes,
+						TDF_Persons_X_Tags.is_Selected
+					FROM
+						TDF_Persons_X_Tags
+						INNER JOIN TDF_Tags ON TDF_Persons_X_Tags.fk_Tag = TDF_Tags.pk_Tag
+					WHERE
+						(((TDF_Persons_X_Tags.fk_Person) = @fk_person));
 				";
 
 				//___________________________________________________________________________________________________________________________________

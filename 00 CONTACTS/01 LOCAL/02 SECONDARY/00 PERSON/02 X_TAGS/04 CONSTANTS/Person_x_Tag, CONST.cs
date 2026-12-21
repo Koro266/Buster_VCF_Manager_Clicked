@@ -12,72 +12,56 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 		//_______________________________________________________________________________________________________________________________________
 		public class OrdinalByName
 		{
-			public const int PkPerson_X_Tag = 0;
-			public const int PkPerson			= 1;
-			public const int PkSuperTag			= 2;
-			public const int PkSubTag			= 3;
-			public const int SuperTag			= 4;
-			public const int SubTag				= 5;
+			public const int PkPerson_X_Tag		= 0;
+			public const int FkPerson			= 1;
+			public const int FkTag				= 2;
+			public const int Note				= 3;
+			public const int Selected			= 4;
 		}
 		//___________________________________________________________________________________________________________________________________		
 		public static int[] OrdinalByValue =
 		{
 			0,	//PkPerson_X_Tag
-			1,	//PkPerson
-			2,	//PkSuperTag
-			3,	//PkSubTag
-			4,	//SuperTag
-			5	//SubTag
+			1,	//FkPerson
+			2,	//FkTag
+			4,	//Note
+			5	//Selected
 		};
 		//_______________________________________________________________________________________________________________________________________
 		public static string[] Names =
 		{
-			"PkPerson",
 			"PkPerson_X_Tag",
-			"PkSuperTag",
-			"PkSubTag",
-			"SuperTag",
-			"SubTag"
+			"FkPerson",
+			"FkSuperTag",
+			"StNote",
+			"IsSelected"
 		};
 		//___________________________________________________________________________________________________________________________________	
 		public static string[] FieldNames =
 		{
-			"pk_Person",
 			"pk_Person_X_Tag",
-			"pk_Tag",
-			"pk_Tag",
-			"st_TagText",
-			"st_TagText"
+			"fk_Person",
+			"fk_Tag",
+			"st_Note",
+			"is_Selected"
 		};
 		//_______________________________________________________________________________________________________________________________________
 		public static string[] ParameterNames =
 		{
-			"@pk_person",
 			"@pk_person_x_tag",
-			"@pk_tag",
-			"@pk_tag",
-			"@st_tagtext",
-			"@st_tagtext"
+			"@fk_person",
+			"@fk_tag",
+			"@st_note",
+			"@is_selected"
 		};
 		//_______________________________________________________________________________________________________________________________________
 		public static int[] FieldWidths =
 		{
-			4,		//PkPerson
 			4,		//PkPerson_X_Tag
-			4,		//PkSuperTag
-			4,		//PkSubTag
-			80,		//SuperText
-			80		//SubText
-		};
-		//_______________________________________________________________________________________________________________________________________
-		public static string[] Prompts =
-		{
-			"PkPerson",
-			"PkPerson_X_Tag",
-			"PkSuperTag",
-			"PkSubTag",
-			"SuperText",
-			"SubText"
+			4,		//FkPerson
+			4,		//FkSuperTag
+			255,	//Note
+			1		//Selected
 		};
 		#endregion
 
