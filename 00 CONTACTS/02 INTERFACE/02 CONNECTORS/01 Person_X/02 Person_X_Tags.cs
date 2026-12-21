@@ -4,6 +4,7 @@ using MESSENGER		= CONTACTS.GLOBAL.TOOLS.Messenger;
 using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 //LOCAL:PERSON
 using PERSON_ROW	= CONTACTS.LOCAL.PRIMARY.PERSON.Row;
+using PERSON_SELECT = CONTACTS.LOCAL.PRIMARY.PERSON.Database.Select;
 //LOCAL:TAGS
 using TAG_ROW		= CONTACTS.LOCAL.TERTIARY.TAGS.Row;
 using TAG_SELECT	= CONTACTS.LOCAL.TERTIARY.TAGS.Database.Select;
@@ -39,20 +40,23 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		public Person_X_Tags()
 		{
 			InitializeComponent();
+			Person = new PERSON_SELECT.DefaultPerson().Execute;
 
 			_FontRootTag = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
 			_FontAttachedTag = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
 			_FontUnattachedTag = new Font( "Microsoft Sans Serif", 8.25F, FontStyle.Regular, GraphicsUnit.Point );
 
-			LoadTreeView();
+			ReLoad();
 		}
 		//___________________________________________________________________________________________________________________________________________________
 		public Person_X_Tags( PERSON_ROW person_row )
 		{
 			InitializeComponent();
-			//InitialiseForm();
 			Person = person_row;
-			//ReLoad();
+
+			_FontRootTag = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
+
+			ReLoad();
 		}
 		#endregion
 
@@ -100,6 +104,25 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		}
 		#endregion
 
+		//___________________________________________________________________________________________________________________________________________
+		private TreeNode RootNode
+		{
+			get { return _RootNode; }
+			set
+			{
+				_RootNode = value;
+				_RootNode.NodeFont = _FontRootTag;
+				_RootNode.ForeColor = Color.Blue;
+			}
+		}
+
+
+		#region DISPLAY TREE/PERSON
+		//___________________________________________________________________________________________________________________________________________________
+		private void ReLoad()
+		{
+			LoadTreeView();
+		}
 		//___________________________________________________________________________________________________________________________________________________
 		private void LoadTreeView()
 		{
@@ -155,20 +178,6 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 				}
 			}
 		}
-		//___________________________________________________________________________________________________________________________________________
-		private TreeNode RootNode
-		{
-			get { return _RootNode; }
-			set
-			{
-				_RootNode = value;
-				_RootNode.NodeFont = _FontRootTag;
-				_RootNode.ForeColor = Color.Blue;
-			}
-		}
-
-
-		#region DISPLAY PERSON
 		//___________________________________________________________________________________________________________________________________________________
 		private void DisplayPerson()
 		{

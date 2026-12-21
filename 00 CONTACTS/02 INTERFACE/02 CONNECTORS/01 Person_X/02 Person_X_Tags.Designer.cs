@@ -56,10 +56,11 @@
 			// tvw_Tags
 			// 
 			tvw_Tags.BackColor = Color.WhiteSmoke;
+			tvw_Tags.CheckBoxes = true;
 			tvw_Tags.ContextMenuStrip = ctx_Menu;
 			tvw_Tags.Font = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
 			tvw_Tags.ItemHeight = 20;
-			tvw_Tags.Location = new Point( 24, 31 );
+			tvw_Tags.Location = new Point( 24, 26 );
 			tvw_Tags.Name = "tvw_Tags";
 			treeNode1.Name = "nde_RootChild_01";
 			treeNode1.NodeFont = new Font( "Microsoft Sans Serif", 8.25F, FontStyle.Regular, GraphicsUnit.Point );
@@ -73,7 +74,7 @@
 			treeNode3.NodeFont = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
 			treeNode3.Text = "ROOT";
 			tvw_Tags.Nodes.AddRange( new TreeNode[] { treeNode3 } );
-			tvw_Tags.Size = new Size( 392, 340 );
+			tvw_Tags.Size = new Size( 392, 343 );
 			tvw_Tags.TabIndex = 0;
 			// 
 			// ctx_Menu
@@ -124,6 +125,7 @@
 			grp_Person.Controls.Add( tbx_PersonName );
 			grp_Person.Controls.Add( tbx_PkPerson );
 			grp_Person.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
+			grp_Person.ForeColor = Color.Blue;
 			grp_Person.Location = new Point( 12, 33 );
 			grp_Person.Name = "grp_Person";
 			grp_Person.Size = new Size( 429, 113 );
@@ -134,7 +136,7 @@
 			// label2
 			// 
 			label2.AutoSize = true;
-			label2.Location = new Point( 24, 58 );
+			label2.Location = new Point( 24, 55 );
 			label2.Name = "label2";
 			label2.Size = new Size( 85, 17 );
 			label2.TabIndex = 148;
@@ -167,6 +169,7 @@
 			// 
 			groupBox1.Controls.Add( tvw_Tags );
 			groupBox1.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
+			groupBox1.ForeColor = Color.Blue;
 			groupBox1.Location = new Point( 12, 164 );
 			groupBox1.Name = "groupBox1";
 			groupBox1.Size = new Size( 429, 387 );
@@ -205,7 +208,7 @@
 			AutoScaleMode = AutoScaleMode.Font;
 			BackColor = Color.FromArgb(     255,     224,     192 );
 			CancelButton = btn_Close;
-			ClientSize = new Size( 456, 602 );
+			ClientSize = new Size( 456, 609 );
 			Controls.Add( mnu_Strip );
 			Controls.Add( groupBox1 );
 			Controls.Add( tbx_Messages );

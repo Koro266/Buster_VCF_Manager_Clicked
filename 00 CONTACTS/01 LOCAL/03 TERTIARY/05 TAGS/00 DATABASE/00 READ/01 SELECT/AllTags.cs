@@ -1,10 +1,6 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
-using System.Data.OleDb;
 //GLOBAL
 using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
-//LOCAL
-using TAG_ROW		= CONTACTS.LOCAL.TERTIARY.TAGS.Row;
-using COLUMNS		= CONTACTS.LOCAL.TERTIARY.TAGS.Column;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.LOCAL.TERTIARY.TAGS
