@@ -1,10 +1,12 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
-using System.Windows.Forms;
-using BASE_ROW = CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
-//LOCAL:DEVICE
-using TAG_ROW = CONTACTS.LOCAL.TERTIARY.TAGS.Row;
-using TAG_SELECT = CONTACTS.LOCAL.TERTIARY.TAGS.Database.Select;
+using MESSENGER		= CONTACTS.GLOBAL.TOOLS.Messenger;
+using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
+//LOCAL:PERSON
+using PERSON_ROW	= CONTACTS.LOCAL.PRIMARY.PERSON.Row;
+//LOCAL:TAGS
+using TAG_ROW		= CONTACTS.LOCAL.TERTIARY.TAGS.Row;
+using TAG_SELECT	= CONTACTS.LOCAL.TERTIARY.TAGS.Database.Select;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONNECTORS
@@ -12,13 +14,17 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 	//___________________________________________________________________________________________________________________________________________________
 	public partial class Person_X_Tags : Form
 	{
+		#region DECLARATIONS
+		private static MESSENGER _Messenger;
 		private Dictionary<int, TreeNode> _NodeMap;
+
+		private PERSON_ROW _PersonRow;
 		private TAG_ROW _TagRow;
-		private TreeNode _TreeNode;
-		private TreeNode _ParentNode;
-		private TreeNode _CurrentNode;
 
 		private TreeNode _RootNode;
+		private TreeNode _TreeNode;
+		private TreeNode _ParentNode;
+		private TreeNode _SelectedNode;
 
 		private Font _FontRootTag;
 		private Font _FontAttachedTag;
@@ -26,7 +32,9 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 
 		private Color _ColourAttachedTag = Color.FromArgb( 192, 0, 0 );
 		private Color _ColourUnattachedTag = Color.FromArgb( 192, 0, 0 );
+		#endregion
 
+		#region CONSTRUCTORS
 		//___________________________________________________________________________________________________________________________________________________
 		public Person_X_Tags()
 		{
@@ -38,6 +46,60 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 
 			LoadTreeView();
 		}
+		//___________________________________________________________________________________________________________________________________________________
+		public Person_X_Tags( PERSON_ROW person_row )
+		{
+			InitializeComponent();
+			//InitialiseForm();
+			Person = person_row;
+			//ReLoad();
+		}
+		#endregion
+
+
+		#region RESPONDERS
+		//___________________________________________________________________________________________________________________________________________
+		private PERSON_ROW Person
+		{
+			get { return _PersonRow; }
+			set
+			{
+				_PersonRow = value;
+				DisplayPerson();
+			}
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private TAG_ROW SelectedTag
+		{
+			get { return _TagRow; }
+			set
+			{
+				_TagRow = value;
+				tbx_SelectedTag.Text = _TagRow.TagText.AsIs;
+			}
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private int PkPerson
+		{
+			get { return Person.PkPerson.Value; }
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private int PkTag
+		{
+			get { return _TagRow.PkTag.Value; }
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private string PkPersonAsText
+		{
+			get { return Person.PkPerson.AsString; }
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private MESSENGER Messenger
+		{
+			get { return _Messenger; }
+		}
+		#endregion
+
 		//___________________________________________________________________________________________________________________________________________________
 		private void LoadTreeView()
 		{
@@ -51,6 +113,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			LoadTreeView_FirstPass( _TagRows );
 			LoadTreeView_SecondPass( _TagRows );
 
+			RootNode.Expand();
 
 			tvw_Tags.EndUpdate();
 		}
@@ -80,15 +143,15 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 				int primary_key = _TagRow.PkTag.Value;
 				int parent_key = _TagRow.FkParentTag.Value;
 
-				_CurrentNode = _NodeMap[primary_key];
+				_SelectedNode = _NodeMap[primary_key];
 
-				if ( parent_key == 0 || !_NodeMap.TryGetValue(parent_key, out _ParentNode ) )
+				if ( parent_key == 0 || !_NodeMap.TryGetValue( parent_key, out _ParentNode ) )
 				{
-					tvw_Tags.Nodes.Add( _CurrentNode );
+					tvw_Tags.Nodes.Add( _SelectedNode );
 				}
-				else 
+				else
 				{
-					_ParentNode.Nodes.Add( _CurrentNode );
+					_ParentNode.Nodes.Add( _SelectedNode );
 				}
 			}
 		}
@@ -102,6 +165,22 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 				_RootNode.NodeFont = _FontRootTag;
 				_RootNode.ForeColor = Color.Blue;
 			}
-		}	
+		}
+
+
+		#region DISPLAY PERSON
+		//___________________________________________________________________________________________________________________________________________________
+		private void DisplayPerson()
+		{
+			tbx_PkPerson.Text = PkPersonAsText;
+			tbx_PersonName.Text = Person.NaturalName.AsIs;
+		}
+		#endregion
+
+		//___________________________________________________________________________________________________________________________________________
+		private void btn_Close_Click( object sender, EventArgs e )
+		{
+			this.Close();
+		}
 	}
 }

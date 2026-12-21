@@ -1019,7 +1019,7 @@
 			// 
 			// mnu_Person_X
 			// 
-			mnu_Person_X.DropDownItems.AddRange( new ToolStripItem[] { mnu_Person_X_Addresses, mnu_Person_X_Devices, mnu_Person_X_Eddresses, mnu_Person_X_Tags, mnu_Person_X_Websites, mnu_Person_X_Notes } );
+			mnu_Person_X.DropDownItems.AddRange( new ToolStripItem[] { mnu_Person_X_Addresses, mnu_Person_X_Devices, mnu_Person_X_Tags, mnu_Person_X_Eddresses, mnu_Person_X_Websites, mnu_Person_X_Notes } );
 			mnu_Person_X.Name = "mnu_Person_X";
 			mnu_Person_X.Size = new Size( 70, 23 );
 			mnu_Person_X.Text = "Person_X";
@@ -1049,7 +1049,6 @@
 			// 
 			// mnu_Person_X_Tags
 			// 
-			mnu_Person_X_Tags.Enabled = false;
 			mnu_Person_X_Tags.Name = "mnu_Person_X_Tags";
 			mnu_Person_X_Tags.Size = new Size( 180, 22 );
 			mnu_Person_X_Tags.Text = "Tag";

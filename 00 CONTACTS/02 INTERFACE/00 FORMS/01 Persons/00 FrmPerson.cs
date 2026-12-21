@@ -18,6 +18,7 @@ using PERSON_COUNT		= CONTACTS.LOCAL.PRIMARY.PERSON.Database.Count;
 //INTERFACE
 using CONNECT_ADDRESS	= CONTACTS.INTERFACE.CONNECTORS.Person_X_Address;
 using CONNECT_DEVICE	= CONTACTS.INTERFACE.CONNECTORS.Person_X_Device;
+using CONNECT_TAGS		= CONTACTS.INTERFACE.CONNECTORS.Person_X_Tags;
 using FIND_PERSON		= CONTACTS.INTERFACE.DIALOGS.DlgFindPerson;
 
 //___________________________________________________________________________________________________________________________________________________
@@ -1032,12 +1033,13 @@ namespace CONTACTS.INTERFACE.FORMS
 			connect_device.ShowDialog();
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private void mnu_Person_X_Eddresses_Click( object sender, EventArgs e )
+		private void mnu_Person_X_Tags_Click( object sender, EventArgs e )
 		{
-
+			CONNECT_TAGS connect_tags = new CONNECT_TAGS( Person );
+			connect_tags.ShowDialog();
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private void mnu_Person_X_Tags_Click( object sender, EventArgs e )
+		private void mnu_Person_X_Eddresses_Click( object sender, EventArgs e )
 		{
 
 		}
