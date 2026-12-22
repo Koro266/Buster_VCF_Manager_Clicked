@@ -1,4 +1,5 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
+using FACTORS = CONTACTS.GLOBAL.TOOLS.ColumnFactors;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
@@ -6,7 +7,7 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 	//___________________________________________________________________________________________________________________________________________
 	public class Constants
 	{
-		public const int ColumnCount = 6;
+		public const int ColumnCount = 5;
 
 		#region LISTS
 		//_______________________________________________________________________________________________________________________________________
@@ -60,48 +61,23 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 			4,		//PkPerson_X_Tag
 			4,		//FkPerson
 			4,		//FkSuperTag
-			255,	//Note
+			100,	//Note
 			1		//Selected
 		};
 		#endregion
 
 
+
 		#region COLUMN FACTORS
 		//_______________________________________________________________________________________________________________________________________
-		public static ColumnFactors[] Factors =
+		public static FACTORS[] Factors =
 		{
-			new ColumnFactors( 0),
-			new ColumnFactors( 1),
-			new ColumnFactors( 2),
-			new ColumnFactors( 3),
-			new ColumnFactors( 4),
-			new ColumnFactors( 5)
+			new FACTORS(  0, FieldWidths[ 0], FieldNames[ 0], ParameterNames[ 0] ), //PkPerson_X_Tag
+			new FACTORS(  1, FieldWidths[ 1], FieldNames[ 1], ParameterNames[ 1] ), //FkPerson
+			new FACTORS(  2, FieldWidths[ 2], FieldNames[ 2], ParameterNames[ 2] ), //FkSuperTag
+			new FACTORS(  3, FieldWidths[ 3], FieldNames[ 3], ParameterNames[ 3] ), //Note
+			new FACTORS(  4, FieldWidths[ 4], FieldNames[ 4], ParameterNames[ 4] ), //Selected
 		};
-		//_______________________________________________________________________________________________________________________________________
-		public class ColumnFactors
-		{
-			private int		i_Ordinal;
-			private	string	s_FieldName;
-			private	string	s_ParameterName;
-			private	int		i_FieldWidth;
-			private	string	s_Prompt;
-
-			//___________________________________________________________________________________________________________________________________
-			public ColumnFactors( int ordinal )
-			{
-				this.i_Ordinal		 = ordinal;
-				this.s_FieldName	 = FieldNames[ordinal];
-				this.s_ParameterName = ParameterNames[ordinal];
-				this.i_FieldWidth	 = FieldWidths[ordinal];
-				this.s_Prompt		 = Prompts[ordinal];
-			}
-			//___________________________________________________________________________________________________________________________________
-			public int Ordinal			{ get { return i_Ordinal; } }
-			public string FieldName		{ get { return s_FieldName; } }
-			public string ParameterName	{ get { return s_ParameterName; } }
-			public int FieldWidth		{ get { return i_FieldWidth; } }
-			public string Prompt		{ get { return s_Prompt; } }
-		}
 		#endregion
 	}
 }

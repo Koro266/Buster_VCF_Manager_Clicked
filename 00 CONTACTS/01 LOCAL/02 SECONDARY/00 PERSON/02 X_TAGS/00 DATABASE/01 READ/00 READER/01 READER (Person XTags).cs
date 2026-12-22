@@ -83,8 +83,8 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 				PERSON_XTAG_ROW person_x_tag = new PERSON_XTAG_ROW();
 
 				person_x_tag.Append( new COLUMNS.PK_Person_X_Tag	( base.GetPrimaryKey	( ORDINAL.PkPerson_X_Tag )	) );
-				person_x_tag.Append( new COLUMNS.PK_Person			( base.GetForeignKey	( ORDINAL.PkPerson )		) );
-				person_x_tag.Append( new COLUMNS.PK_SuperTag		( base.GetForeignKey	( ORDINAL.PkSuperTag )		) );
+				person_x_tag.Append( new COLUMNS.FK_Person			( base.GetForeignKey	( ORDINAL.PkPerson )		) );
+				person_x_tag.Append( new COLUMNS.FK_SuperTag		( base.GetForeignKey	( ORDINAL.PkSuperTag )		) );
 				person_x_tag.Append( new COLUMNS.PK_SubTag			( base.GetForeignKey	( ORDINAL.PkSubTag )		) );
 				person_x_tag.Append( new COLUMNS.ST_SuperTag		( base.GetShortText		( ORDINAL.SuperTag )		) );
 				person_x_tag.Append( new COLUMNS.ST_SubTag			( base.GetShortText		( ORDINAL.SubTag )			) );

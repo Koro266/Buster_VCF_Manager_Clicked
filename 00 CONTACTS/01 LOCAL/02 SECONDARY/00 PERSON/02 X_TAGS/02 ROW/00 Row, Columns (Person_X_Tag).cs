@@ -17,7 +17,7 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 		}
 		//_________________________________________________________(_CASTING TYPE_)______________________________________________________________
 		public FIELD.PK_Person_X_Tag PkPerson_X_Tag	{ get { return ( FIELD.PK_Person_X_Tag )	base.GetField( CONST.OrdinalByName.PkPerson_X_Tag ); } }
-		public FIELD.PK_Person PkPerson				{ get { return ( FIELD.PK_Person )			base.GetField( CONST.OrdinalByName.PkPerson ); } }
+		public FIELD.FK_Person PkPerson				{ get { return ( FIELD.PK_Person )			base.GetField( CONST.OrdinalByName.PkPerson ); } }
 		public FIELD.PK_SuperTag PkSuperTag			{ get { return ( FIELD.PK_SuperTag )		base.GetField( CONST.OrdinalByName.PkSuperTag ); } }
 		public FIELD.PK_SubTag PksubTag				{ get { return ( FIELD.PK_SubTag )			base.GetField( CONST.OrdinalByName.PkSubTag ); } }
 		public FIELD.ST_SuperTag SuperTag			{ get { return ( FIELD.ST_SuperTag )		base.GetField( CONST.OrdinalByName.SuperTag ); } }
