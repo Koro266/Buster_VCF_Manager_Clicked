@@ -1,13 +1,12 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 using System.Data.OleDb;
 //GLOBAL
-using SHORT_TXT = CONTACTS.GLOBAL.DATABASE.COLUMN.Short_Text;
-using NULL_TEXT = CONTACTS.GLOBAL.DATABASE.COLUMN.TypeNullPair<string>;
-using NULLITY	= CONTACTS.GLOBAL.Nullity;
+using BOOL		= CONTACTS.GLOBAL.DATABASE.COLUMN.True_False;
+using NULL_BOOL = CONTACTS.GLOBAL.DATABASE.COLUMN.TypeNullPair<bool>;
+using FACTORS	= CONTACTS.GLOBAL.TOOLS.ColumnFactors;
 //LOCAL
 using CONST		= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Constants;
 using ORDINAL	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Constants.OrdinalByName;
-using FACTORS	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Constants.ColumnFactors;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
@@ -16,21 +15,21 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 	public partial class Column
 	{
 		//___________________________________________________________________________________________________________________________________________
-		public class ST_SuperTag : SHORT_TXT
+		public class IS_Selected : BOOL
 		{
 			#region DECLARATIONS
-			private static FACTORS _columnFactors = CONST.Factors[ORDINAL.SuperTag];
-			private NULL_TEXT type_null_pair;
+			private static FACTORS _columnFactors = CONST.Factors[ORDINAL.Selected];
+			private NULL_BOOL type_null_pair;
 			#endregion
 
 
 			#region CONSTRUCTORS
 			//_______________________________________________________________________________________________________________________________________
-			public ST_SuperTag( string value ) : base( value )
+			public IS_Selected( bool value ) : base( value )
 			{
 			}
 			//_______________________________________________________________________________________________________________________________________
-			public ST_SuperTag( NULL_TEXT tnp ) : base( tnp )
+			public IS_Selected( NULL_BOOL tnp ) : base( tnp )
 			{
 				type_null_pair = tnp;
 			}
@@ -52,35 +51,6 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 			override public string ToString()
 			{
 				return base.Value.ToString();
-			}
-			//___________________________________________________________________________________________________________________________________________				
-			/// <summary>				
-			/// Returns AddressType formatted for use in a VCF file.				
-			/// </summary>				
-			override public string VcfValue
-			{
-				get { return base.AsIs; }
-			}
-			//___________________________________________________________________________________________________________________________________________				
-			/// <summary>				
-			/// Returns true iff person has a valid AddressType value.				
-			/// </summary>				
-			override public bool IsVcfValue
-			{
-				get
-				{
-					switch ( base.NullState )
-					{
-						case NULLITY.DbNull:
-							return false;
-
-						case NULLITY.NotNull:
-							return true;
-
-						default:
-							return false;
-					}
-				}
 			}
 			#endregion
 

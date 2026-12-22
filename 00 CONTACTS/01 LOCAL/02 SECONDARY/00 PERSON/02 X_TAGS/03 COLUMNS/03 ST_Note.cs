@@ -1,12 +1,12 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 using System.Data.OleDb;
 //GLOBAL
-using INT_32	= CONTACTS.GLOBAL.DATABASE.COLUMN.Integer_32;
-using NULL_INT	= CONTACTS.GLOBAL.DATABASE.COLUMN.TypeNullPair<int>;
+using SHORT_TXT = CONTACTS.GLOBAL.DATABASE.COLUMN.Short_Text;
+using NULL_TEXT = CONTACTS.GLOBAL.DATABASE.COLUMN.TypeNullPair<string>;
+using FACTORS	= CONTACTS.GLOBAL.TOOLS.ColumnFactors;
 //LOCAL
 using CONST		= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Constants;
 using ORDINAL	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Constants.OrdinalByName;
-using FACTORS	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Constants.ColumnFactors;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
@@ -15,21 +15,21 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 	public partial class Column
 	{
 		//___________________________________________________________________________________________________________________________________________
-		public class PK_SubTag : INT_32
+		public class ST_Note : SHORT_TXT
 		{
 			#region DECLARATIONS
-			private static FACTORS column_factors = CONST.Factors[ORDINAL.PkSubTag];
-			private NULL_INT type_null_pair;
+			private static FACTORS column_factors = CONST.Factors[ORDINAL.Note];
+			private NULL_TEXT type_null_pair;
 			#endregion
 
 
 			#region CONSTRUCTORS
 			//_______________________________________________________________________________________________________________________________________
-			public PK_SubTag( int value ) : base( value )
+			public ST_Note( string value ) : base( value )
 			{
 			}
 			//_______________________________________________________________________________________________________________________________________
-			public PK_SubTag( NULL_INT tnp ) : base( tnp )
+			public ST_Note( NULL_TEXT tnp ) : base( tnp )
 			{
 				type_null_pair = tnp;
 			}

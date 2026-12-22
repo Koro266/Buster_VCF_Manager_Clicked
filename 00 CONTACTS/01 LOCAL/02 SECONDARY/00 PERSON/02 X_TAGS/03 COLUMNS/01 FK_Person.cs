@@ -3,10 +3,10 @@ using System.Data.OleDb;
 //GLOBAL
 using INT_32	= CONTACTS.GLOBAL.DATABASE.COLUMN.Integer_32;
 using NULL_INT	= CONTACTS.GLOBAL.DATABASE.COLUMN.TypeNullPair<int>;
+using FACTORS	= CONTACTS.GLOBAL.TOOLS.ColumnFactors;
 //LOCAL
 using CONST		= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Constants;
 using ORDINAL	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Constants.OrdinalByName;
-using FACTORS	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Constants.ColumnFactors;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
@@ -15,7 +15,7 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 	public partial class Column
 	{
 		//___________________________________________________________________________________________________________________________________________
-		public class FK_Tag : INT_32
+		public class FK_Person : INT_32
 		{
 			#region DECLARATIONS
 			private static FACTORS column_factors = CONST.Factors[ORDINAL.FkPerson];
@@ -25,11 +25,11 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 
 			#region CONSTRUCTORS
 			//_______________________________________________________________________________________________________________________________________
-			public FK_Tag( int value ) : base( value )
+			public FK_Person( int value ) : base( value )
 			{
 			}
 			//_______________________________________________________________________________________________________________________________________
-			public FK_Tag( NULL_INT tnp ) : base( tnp )
+			public FK_Person( NULL_INT tnp ) : base( tnp )
 			{
 				type_null_pair = tnp;
 			}
