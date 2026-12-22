@@ -25,8 +25,8 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 			0,	//PkPerson_X_Tag
 			1,	//FkPerson
 			2,	//FkTag
-			4,	//Note
-			5	//Selected
+			3,	//Note
+			4	//Selected
 		};
 		//_______________________________________________________________________________________________________________________________________
 		public static string[] Names =
