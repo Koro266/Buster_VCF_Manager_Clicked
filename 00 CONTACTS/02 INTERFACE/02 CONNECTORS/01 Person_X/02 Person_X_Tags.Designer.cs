@@ -43,24 +43,22 @@
 			tbx_SelectedTag = new TextBox();
 			tbx_PersonName = new TextBox();
 			tbx_PkPerson = new TextBox();
-			groupBox1 = new GroupBox();
 			mnu_ConnectPersonXAddress = new ToolStripMenuItem();
 			mnu_DisconnectPersonXAddress = new ToolStripMenuItem();
 			mnu_Strip = new MenuStrip();
+			label1 = new Label();
 			ctx_Menu.SuspendLayout();
 			grp_Person.SuspendLayout();
-			groupBox1.SuspendLayout();
 			mnu_Strip.SuspendLayout();
 			SuspendLayout();
 			// 
 			// tvw_Tags
 			// 
 			tvw_Tags.BackColor = Color.WhiteSmoke;
-			tvw_Tags.CheckBoxes = true;
 			tvw_Tags.ContextMenuStrip = ctx_Menu;
 			tvw_Tags.Font = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
 			tvw_Tags.ItemHeight = 20;
-			tvw_Tags.Location = new Point( 24, 26 );
+			tvw_Tags.Location = new Point( 36, 180 );
 			tvw_Tags.Name = "tvw_Tags";
 			treeNode1.Name = "nde_RootChild_01";
 			treeNode1.NodeFont = new Font( "Microsoft Sans Serif", 8.25F, FontStyle.Regular, GraphicsUnit.Point );
@@ -74,8 +72,10 @@
 			treeNode3.NodeFont = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
 			treeNode3.Text = "ROOT";
 			tvw_Tags.Nodes.AddRange( new TreeNode[] { treeNode3 } );
-			tvw_Tags.Size = new Size( 392, 343 );
+			tvw_Tags.Size = new Size( 392, 399 );
 			tvw_Tags.TabIndex = 0;
+			tvw_Tags.AfterSelect +=  tvw_Tags_AfterSelect ;
+			tvw_Tags.NodeMouseClick +=  tvw_Tags_NodeMouseClick ;
 			// 
 			// ctx_Menu
 			// 
@@ -100,9 +100,9 @@
 			tbx_Messages.BackColor = Color.FromArgb(     255,     255,     192 );
 			tbx_Messages.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
 			tbx_Messages.ForeColor = Color.ForestGreen;
-			tbx_Messages.Location = new Point( 36, 559 );
+			tbx_Messages.Location = new Point( 36, 594 );
 			tbx_Messages.Name = "tbx_Messages";
-			tbx_Messages.Size = new Size( 301, 23 );
+			tbx_Messages.Size = new Size( 283, 23 );
 			tbx_Messages.TabIndex = 145;
 			tbx_Messages.TabStop = false;
 			// 
@@ -110,7 +110,7 @@
 			// 
 			btn_Close.Font = new Font( "Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point );
 			btn_Close.ForeColor = Color.Maroon;
-			btn_Close.Location = new Point( 343, 557 );
+			btn_Close.Location = new Point( 330, 586 );
 			btn_Close.Name = "btn_Close";
 			btn_Close.Size = new Size( 98, 33 );
 			btn_Close.TabIndex = 144;
@@ -146,7 +146,7 @@
 			// 
 			tbx_SelectedTag.Location = new Point( 24, 76 );
 			tbx_SelectedTag.Name = "tbx_SelectedTag";
-			tbx_SelectedTag.Size = new Size( 283, 25 );
+			tbx_SelectedTag.Size = new Size( 392, 25 );
 			tbx_SelectedTag.TabIndex = 147;
 			// 
 			// tbx_PersonName
@@ -164,18 +164,6 @@
 			tbx_PkPerson.ReadOnly = true;
 			tbx_PkPerson.Size = new Size( 50, 25 );
 			tbx_PkPerson.TabIndex = 3;
-			// 
-			// groupBox1
-			// 
-			groupBox1.Controls.Add( tvw_Tags );
-			groupBox1.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
-			groupBox1.ForeColor = Color.Blue;
-			groupBox1.Location = new Point( 12, 164 );
-			groupBox1.Name = "groupBox1";
-			groupBox1.Size = new Size( 429, 387 );
-			groupBox1.TabIndex = 146;
-			groupBox1.TabStop = false;
-			groupBox1.Text = "Tags";
 			// 
 			// mnu_ConnectPersonXAddress
 			// 
@@ -198,9 +186,19 @@
 			mnu_Strip.Location = new Point( 0, 0 );
 			mnu_Strip.Name = "mnu_Strip";
 			mnu_Strip.ShowItemToolTips = true;
-			mnu_Strip.Size = new Size( 456, 25 );
+			mnu_Strip.Size = new Size( 466, 25 );
 			mnu_Strip.TabIndex = 147;
 			mnu_Strip.Text = "menuStrip1";
+			// 
+			// label1
+			// 
+			label1.AutoSize = true;
+			label1.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
+			label1.Location = new Point( 17, 160 );
+			label1.Name = "label1";
+			label1.Size = new Size( 110, 17 );
+			label1.TabIndex = 149;
+			label1.Text = "Unattached Tags";
 			// 
 			// Person_X_Tags
 			// 
@@ -208,9 +206,10 @@
 			AutoScaleMode = AutoScaleMode.Font;
 			BackColor = Color.FromArgb(     255,     224,     192 );
 			CancelButton = btn_Close;
-			ClientSize = new Size( 456, 609 );
+			ClientSize = new Size( 466, 653 );
+			Controls.Add( label1 );
+			Controls.Add( tvw_Tags );
 			Controls.Add( mnu_Strip );
-			Controls.Add( groupBox1 );
 			Controls.Add( tbx_Messages );
 			Controls.Add( btn_Close );
 			Controls.Add( grp_Person );
@@ -219,7 +218,6 @@
 			ctx_Menu.ResumeLayout( false );
 			grp_Person.ResumeLayout( false );
 			grp_Person.PerformLayout();
-			groupBox1.ResumeLayout( false );
 			mnu_Strip.ResumeLayout( false );
 			mnu_Strip.PerformLayout();
 			ResumeLayout( false );
@@ -234,7 +232,6 @@
 		private GroupBox grp_Person;
 		private TextBox tbx_PkPerson;
 		private TextBox tbx_PersonName;
-		private GroupBox groupBox1;
 		private ContextMenuStrip ctx_Menu;
 		private ToolStripMenuItem itm_Attach;
 		private ToolStripMenuItem itm_Detach;
@@ -243,5 +240,8 @@
 		private ToolStripMenuItem mnu_ConnectPersonXAddress;
 		private ToolStripMenuItem mnu_DisconnectPersonXAddress;
 		private MenuStrip mnu_Strip;
+		private TreeView treeView1;
+		private Label label1;
+		private Label label3;
 	}
 }
