@@ -6,8 +6,8 @@ using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 using PERSON_ROW	= CONTACTS.LOCAL.PRIMARY.PERSON.Row;
 using PERSON_SELECT = CONTACTS.LOCAL.PRIMARY.PERSON.Database.Select;
 //LOCAL:TAGS
-using TAG_ROW		= CONTACTS.LOCAL.TERTIARY.TAGS.Row;
-using TAG_SELECT	= CONTACTS.LOCAL.TERTIARY.TAGS.Database.Select;
+using TAG_ROW		= CONTACTS.LOCAL.TERTIARY.TAG.Row;
+using TAG_SELECT	= CONTACTS.LOCAL.TERTIARY.TAG.Database.Select;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONNECTORS

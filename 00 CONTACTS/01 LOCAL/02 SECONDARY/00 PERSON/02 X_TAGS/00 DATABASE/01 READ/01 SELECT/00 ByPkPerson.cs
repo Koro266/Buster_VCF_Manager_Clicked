@@ -33,22 +33,16 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 						TDF_Persons_X_Tags.st_Notes,
 						TDF_Persons_X_Tags.is_Selected
 					FROM
-						TDF_Persons_X_Tags
-						INNER JOIN TDF_Tags ON TDF_Persons_X_Tags.fk_Tag = TDF_Tags.pk_Tag
+						TDF_Persons_X_Tags 
 					WHERE
 						(((TDF_Persons_X_Tags.fk_Person) = @fk_person));
 				";
 
 				//___________________________________________________________________________________________________________________________________
-				public ByPkPerson( int pk )
+				public ByPkPerson( int fk )
 				{
-					COLUMNS.PK_Person pk_column = new COLUMNS.PK_Person( pk );
-					person_tag_reader = new READER( sql_text, pk_column.DbParameter );
-				}
-				//___________________________________________________________________________________________________________________________________
-				public ByPkPerson( OleDbParameter parameter )
-				{
-					person_tag_reader = new READER( sql_text, parameter );
+					COLUMNS.FK_Person fk_column = new COLUMNS.FK_Person( fk );
+					person_tag_reader = new READER( sql_text, fk_column.DbParameter );
 				}
 				//___________________________________________________________________________________________________________________________________
 				public Dictionary<int, BASE_ROW> Execute

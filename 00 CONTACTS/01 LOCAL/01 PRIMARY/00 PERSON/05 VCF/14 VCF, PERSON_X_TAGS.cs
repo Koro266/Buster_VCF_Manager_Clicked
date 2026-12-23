@@ -30,7 +30,7 @@ namespace CONTACTS.LOCAL.PRIMARY.PERSON.VCF
 		//___________________________________________________________________________________________________________________________________________
 		public void AppendLines( VCF_TEXT vcf_text )
 		{
-			Dictionary<int, BASE_ROW> person_x_tags = new SELECT_XTAG.ByPkPerson( _Person.PkPerson.DbParameter ).Execute;
+			Dictionary<int, BASE_ROW> person_x_tags = new SELECT_XTAG.ByPkPerson( _Person.PkPerson.Value ).Execute;
 			
 			if ( person_x_tags.Count == 0 )
 				return;
@@ -42,9 +42,9 @@ namespace CONTACTS.LOCAL.PRIMARY.PERSON.VCF
 				XTAG_ROW person_tag_row = ( XTAG_ROW )kvp.Value;
 
 				string s = LINE;
-				s = s.Replace( PRESET.S0, person_tag_row.SuperTag.VcfValue );
-				s = s.Replace( PRESET.S1, person_tag_row.SubTag.VcfValue );
-				s = s.Replace( PRESET.S2, person_tag_row.PkPerson_X_Tag.VcfValue );
+				//s = s.Replace( PRESET.S0, person_tag_row.SuperTag.VcfValue );
+				//s = s.Replace( PRESET.S1, person_tag_row.SubTag.VcfValue );
+				//s = s.Replace( PRESET.S2, person_tag_row.PkPerson_X_Tag.VcfValue );
 				vcf_text.NextNote = s;
 			}
 

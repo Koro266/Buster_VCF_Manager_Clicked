@@ -3,7 +3,7 @@
 using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.LOCAL.TERTIARY.TAGS
+namespace CONTACTS.LOCAL.TERTIARY.TAG
 {
 	//___________________________________________________________________________________________________________________________________________
 	public partial class Database

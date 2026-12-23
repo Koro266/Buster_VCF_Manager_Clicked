@@ -5,11 +5,11 @@ using INT_32	= CONTACTS.GLOBAL.DATABASE.COLUMN.Integer_32;
 using NULL_INT	= CONTACTS.GLOBAL.DATABASE.COLUMN.TypeNullPair<int>;
 using FACTORS	= CONTACTS.GLOBAL.TOOLS.ColumnFactors;
 //LOCAL
-using CONST		= CONTACTS.LOCAL.TERTIARY.TAGS.Constants;
-using ORDINAL	= CONTACTS.LOCAL.TERTIARY.TAGS.Constants.OrdinalByName;
+using CONST		= CONTACTS.LOCAL.TERTIARY.TAG.Constants;
+using ORDINAL	= CONTACTS.LOCAL.TERTIARY.TAG.Constants.OrdinalByName;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.LOCAL.TERTIARY.TAGS
+namespace CONTACTS.LOCAL.TERTIARY.TAG
 {
 	//___________________________________________________________________________________________________________________________________________
 	public partial class Column

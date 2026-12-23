@@ -2,12 +2,12 @@
 //GLOBAL
 using BASE_ROW	= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 //LOCAL
-using CONST		= CONTACTS.LOCAL.TERTIARY.TAGS.Constants;
-using ORDINAL	= CONTACTS.LOCAL.TERTIARY.TAGS.Constants.OrdinalByName;
-using FIELD		= CONTACTS.LOCAL.TERTIARY.TAGS.Column;
+using CONST		= CONTACTS.LOCAL.TERTIARY.TAG.Constants;
+using ORDINAL	= CONTACTS.LOCAL.TERTIARY.TAG.Constants.OrdinalByName;
+using FIELD		= CONTACTS.LOCAL.TERTIARY.TAG.Column;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.LOCAL.TERTIARY.TAGS
+namespace CONTACTS.LOCAL.TERTIARY.TAG
 {
 	//___________________________________________________________________________________________________________________________________________
 	public partial class Row : BASE_ROW

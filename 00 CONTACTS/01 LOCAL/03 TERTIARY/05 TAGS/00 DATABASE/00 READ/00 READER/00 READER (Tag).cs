@@ -4,12 +4,12 @@ using System.Data.OleDb;
 using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 using BASE_READER	= CONTACTS.GLOBAL.DATABASE.READ.BaseReader;
 //LOCAL
-using TAG_ROW		= CONTACTS.LOCAL.TERTIARY.TAGS.Row;
-using FIELD			= CONTACTS.LOCAL.TERTIARY.TAGS.Column;
-using ORDINAL		= CONTACTS.LOCAL.TERTIARY.TAGS.Constants.OrdinalByName;
+using TAG_ROW		= CONTACTS.LOCAL.TERTIARY.TAG.Row;
+using FIELD			= CONTACTS.LOCAL.TERTIARY.TAG.Column;
+using ORDINAL		= CONTACTS.LOCAL.TERTIARY.TAG.Constants.OrdinalByName;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.LOCAL.TERTIARY.TAGS
+namespace CONTACTS.LOCAL.TERTIARY.TAG
 {
 	//___________________________________________________________________________________________________________________________________________
 	public partial class Database

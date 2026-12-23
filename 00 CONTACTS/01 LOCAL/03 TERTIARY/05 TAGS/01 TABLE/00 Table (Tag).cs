@@ -2,12 +2,12 @@
 //GLOBAL
 using BASE_TABLE	= CONTACTS.GLOBAL.DATABASE.TABLE.BaseTable;
 //LOCAL
-using TAG_ROW		= CONTACTS.LOCAL.TERTIARY.TAGS.Row;
-//using INSERT		= CONTACTS.LOCAL.TERTIARY.TAGS.Database.Insert.Device;
-//using SELECT		= CONTACTS.LOCAL.TERTIARY.TAGS.Database.Select;
-//using UNIQUE		= CONTACTS.LOCAL.TERTIARY.TAGS.Database.Select.Unique;
-//using UPDATE		= CONTACTS.LOCAL.TERTIARY.TAGS.Database.Update.Device;
-//using MAX_PK		= CONTACTS.LOCAL.TERTIARY.TAGS.Database.Count.MaxPk;
+using TAG_ROW		= CONTACTS.LOCAL.TERTIARY.TAG.Row;
+//using INSERT		= CONTACTS.LOCAL.TERTIARY.TAG.Database.Insert.Device;
+//using SELECT		= CONTACTS.LOCAL.TERTIARY.TAG.Database.Select;
+//using UNIQUE		= CONTACTS.LOCAL.TERTIARY.TAG.Database.Select.Unique;
+//using UPDATE		= CONTACTS.LOCAL.TERTIARY.TAG.Database.Update.Device;
+//using MAX_PK		= CONTACTS.LOCAL.TERTIARY.TAG.Database.Count.MaxPk;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.LOCAL.TAGS.DEVICE
