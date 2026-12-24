@@ -49,6 +49,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			InitializeComponent();
 			Person = person_row;
 			_TagNodes = new TagNodes( tvw_Tags, PkPerson );
+			_Messenger = new MESSENGER( this.tbx_Messages );
 
 			ReLoad();
 		}
