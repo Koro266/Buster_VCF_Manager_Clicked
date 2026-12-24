@@ -21,16 +21,16 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 	{
 		#region DECLARATIONS
 		private static MESSENGER _Messenger;
-		private Dictionary<int, TreeNode> _NodeMap;
 		private Dictionary<int, BASE_ROW> _TagRows;
 		private Dictionary<int, BASE_ROW> _PersonXTags;
 		private Dictionary<int, BASE_ROW> _AttachedTags;
 
 		private PERSON_ROW _PersonRow;
 		private TAG_ROW _TagRow;
+		private TagNodes _TagNodes;
 
-		private TreeNode _RootNode;
-		private TreeNode _TreeNode;
+
+		//private TreeNode _TreeNode;
 		//private TreeNode _ParentNode;
 		private TreeNode _SelectedNode;
 
@@ -50,10 +50,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		{
 			InitializeComponent();
 			Person = new PERSON_SELECT.DefaultPerson().Execute;
-
-			_FontRootTag = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
-			_FontAttachedTag = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
-			_FontUnattachedTag = new Font( "Microsoft Sans Serif", 8.25F, FontStyle.Regular, GraphicsUnit.Point );
+			_TagNodes = new TagNodes( tvw_Tags, PkPerson );
 
 			ReLoad();
 			PersonTags = new XTAG_SELECT( PkPerson ).Execute;
@@ -64,8 +61,8 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		{
 			InitializeComponent();
 			Person = person_row;
+			_TagNodes = new TagNodes( tvw_Tags, PkPerson );
 
-			_FontRootTag = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
 
 			ReLoad();
 			PersonTags = new XTAG_SELECT( PkPerson ).Execute;
@@ -139,12 +136,6 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			get { return _Messenger; }
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private TreeNode RootNode
-		{
-			get { return _RootNode; }
-			set { _RootNode = value; }
-		}
-		//___________________________________________________________________________________________________________________________________________
 		private TAG_ROW TagRow
 		{
 			get { return _TagRow; }
@@ -157,18 +148,11 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			set { _TagRows = value; }
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private Dictionary<int, TreeNode> NodeMap
-		{
-			get { return _NodeMap; }
-			set { _NodeMap = value; }
-		}
-		//___________________________________________________________________________________________________________________________________________
 		private TreeView TagView
 		{
 			get { return tvw_Tags; }
 		}
 		#endregion
-
 
 
 		#region DISPLAY TREE/PERSON
@@ -184,47 +168,47 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			TagView.Nodes.Clear();
 
 			Dictionary<int, BASE_ROW> tag_rows = new TAG_SELECT.AllTags().Execute;
-			Dictionary<int, TreeNode> node_map = LoadTreeView_FirstPass( tag_rows );
-			LoadTreeView_SecondPass( tag_rows, node_map );
+			Dictionary<int, TagNode> node_map = _TagNodes.ConstructNodeMap();
+			_TagNodes.ConstructTagNodes( tag_rows, node_map );
 
 			node_map[1].Expand();
 
 			TagView.EndUpdate();
 		}
+		////___________________________________________________________________________________________________________________________________________________
+		//private Dictionary<int, TagNode> LoadTreeView_FirstPass( Dictionary<int, BASE_ROW> base_rows)
+		//{
+		//	Dictionary<int, TagNode> node_map = new Dictionary<int, TagNode>( base_rows.Count() );
+
+		//	foreach ( BASE_ROW base_row in base_rows.Values )
+		//	{
+		//		TagNode tag_node = new TagNode( ( TAG_ROW )base_row );
+		//		node_map[tag_node.Index] = tag_node;
+		//	}
+
+		//	return node_map;
+		//}
 		//___________________________________________________________________________________________________________________________________________________
-		private Dictionary<int, TreeNode> LoadTreeView_FirstPass( Dictionary<int, BASE_ROW> base_rows)
-		{
-			Dictionary<int, TreeNode> node_map = new Dictionary<int, TreeNode>( base_rows.Count() );
+		//private void LoadTreeView_SecondPass( Dictionary<int, BASE_ROW> base_rows, Dictionary<int, TagNode> node_map )
+		//{
+		//	TagNode parent_node;
 
-			foreach ( BASE_ROW base_row in base_rows.Values )
-			{
-				TagNode tag_node = new TagNode( ( TAG_ROW )base_row );
-				node_map[tag_node.Index] = tag_node;
-			}
+		//	foreach ( BASE_ROW base_row in base_rows.Values )
+		//	{
+		//		TAG_ROW tag_row = ( TAG_ROW )base_row;
 
-			return node_map;
-		}
-		//___________________________________________________________________________________________________________________________________________________
-		private void LoadTreeView_SecondPass( Dictionary<int, BASE_ROW> base_rows, Dictionary<int, TreeNode> node_map )
-		{
-			TreeNode parent_node;
+		//		int primary_key = tag_row.PkTag.Value;
+		//		int parent_key = tag_row.FkParentTag.Value;
 
-			foreach ( BASE_ROW base_row in base_rows.Values )
-			{
-				TAG_ROW tag_row = ( TAG_ROW )base_row;
+		//		TagNode tag_node = (TagNode)node_map[primary_key];
 
-				int primary_key = tag_row.PkTag.Value;
-				int parent_key = tag_row.FkParentTag.Value;
-
-				TagNode tag_node = (TagNode)_NodeMap[primary_key];
-
-				if ( tag_node.IsRootNode )
-					tvw_Tags.Nodes.Add( tag_node );
+		//		if ( tag_node.IsRootNode )
+		//			tvw_Tags.Nodes.Add( tag_node );
 				
-				if ( NodeMap.TryGetValue( parent_key, out parent_node ) )
-					parent_node.Nodes.Add( tag_node );
-			}
-		}
+		//		if ( node_map.TryGetValue( parent_key, out parent_node ) )
+		//			parent_node.Nodes.Add( tag_node );
+		//	}
+		//}
 		//___________________________________________________________________________________________________________________________________________________
 		private void DisplayPerson()
 		{
@@ -262,11 +246,103 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		}
 	}
 	//___________________________________________________________________________________________________________________________________________________
+	public class TagNodes 
+	{
+		#region DECLARATIONS
+		private TreeView _TreeView;
+		private TreeNode _RootNode;
+		private TAG_ROW _TagRow;
+		private Dictionary<int, BASE_ROW> _TagRows;
+		private Dictionary<int, BASE_ROW> _PersonXTags;
+
+		private Font _FontRootTag;
+		private Font _FontAttachedTag;
+		private Font _FontUnattachedTag;
+
+		private Color _ColourAttachedTag = Color.FromArgb( 192, 0, 0 );
+		private Color _ColourUnattachedTag = Color.FromArgb( 192, 0, 0 );
+		#endregion
+
+
+		#region CONSTRUCTORS
+		//___________________________________________________________________________________________________________________________________________________
+		public TagNodes( TreeView tvw_tags, int pk_person )
+		{
+			_TreeView = tvw_tags;
+			TagRows = new TAG_SELECT.AllTags().Execute;
+			PersonXTags = new XTAG_SELECT( pk_person ).Execute;
+
+			//_FontRootTag = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
+			//_FontAttachedTag = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
+			//_FontUnattachedTag = new Font( "Microsoft Sans Serif", 8.25F, FontStyle.Regular, GraphicsUnit.Point );
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private TreeNode RootNode
+		{
+			get { return _RootNode; }
+			set { _RootNode = value; }
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private TAG_ROW TagRow
+		{
+			get { return _TagRow; }
+			set { _TagRow = value; }
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private Dictionary<int, BASE_ROW> TagRows
+		{
+			get { return _TagRows; }
+			set { _TagRows = value; }
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private Dictionary<int, BASE_ROW> PersonXTags
+		{
+			get { return _PersonXTags; }
+			set { _PersonXTags = value; }
+		}
+		//___________________________________________________________________________________________________________________________________________________
+		public Dictionary<int, TagNode> ConstructNodeMap()
+		{
+			Dictionary<int, TagNode> node_map = new Dictionary<int, TagNode>( TagRows.Count() );
+
+			foreach ( BASE_ROW base_row in TagRows.Values )
+			{
+				TagNode tag_node = new TagNode( ( TAG_ROW )base_row );
+				node_map[tag_node.Index] = tag_node;
+			}
+
+			return node_map;
+		}
+		//___________________________________________________________________________________________________________________________________________________
+		public TreeNode ConstructTagNodes( Dictionary<int, BASE_ROW> base_rows, Dictionary<int, TagNode> node_map )
+		{
+			TagNode parent_node;
+
+			foreach ( BASE_ROW base_row in base_rows.Values )
+			{
+				TAG_ROW tag_row = ( TAG_ROW )base_row;
+
+				int primary_key = tag_row.PkTag.Value;
+				int parent_key = tag_row.FkParentTag.Value;
+
+				TagNode tag_node = ( TagNode )node_map[primary_key];
+
+				if ( tag_node.IsRootNode )
+					_TreeView.Nodes.Add( tag_node );
+
+				if ( node_map.TryGetValue( parent_key, out parent_node ) )
+					parent_node.Nodes.Add( tag_node );
+			}
+			return RootNode;
+		}
+		#endregion
+	}
+	//___________________________________________________________________________________________________________________________________________________
 	public class TagNode : TreeNode
 	{
 		private TAG_ROW _TagRow;
-		private bool is_RootNode = false;
-		private int index_RootNode = 1;
+		private bool _Is_RootNode = false;
+		private int _Index_RootNode = 1;
 
 		#region CONSTRUCTORS
 		//___________________________________________________________________________________________________________________________________________________
@@ -277,7 +353,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			base.Name = TagRow.PkTag.AsString;
 			base.Tag = TagRow;
 
-			is_RootNode = TagRow.PkTag.Value == index_RootNode;
+			IsRootNode = Index == _Index_RootNode;
 		}
 		//___________________________________________________________________________________________________________________________________________________
 		public TAG_ROW TagRow
@@ -293,7 +369,8 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		//___________________________________________________________________________________________________________________________________________________
 		public bool IsRootNode
 		{
-			get { return is_RootNode; }
+			get { return _Is_RootNode; }
+			set { _Is_RootNode = value; }
 		}
 		#endregion
 	}
