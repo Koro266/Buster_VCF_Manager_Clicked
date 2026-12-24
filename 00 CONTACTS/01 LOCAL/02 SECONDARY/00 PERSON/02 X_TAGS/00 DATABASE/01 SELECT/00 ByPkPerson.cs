@@ -30,6 +30,7 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 						TDF_Persons_X_Tags.pk_Person_X_Tag,
 						TDF_Persons_X_Tags.fk_Person,
 						TDF_Persons_X_Tags.fk_Tag,
+						TDF_Persons_X_Tags.st_ExpandedTag,
 						TDF_Persons_X_Tags.st_Notes,
 						TDF_Persons_X_Tags.is_Selected
 					FROM
