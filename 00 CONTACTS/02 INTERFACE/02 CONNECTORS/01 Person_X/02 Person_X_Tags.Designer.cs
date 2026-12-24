@@ -29,9 +29,9 @@
 		private void InitializeComponent()
 		{
 			components = new System.ComponentModel.Container();
-			TreeNode treeNode4 = new TreeNode( "Child 1" );
-			TreeNode treeNode5 = new TreeNode( "Child 2" );
-			TreeNode treeNode6 = new TreeNode( "ROOT", new TreeNode[] { treeNode4, treeNode5 } );
+			TreeNode treeNode1 = new TreeNode( "Child 1" );
+			TreeNode treeNode2 = new TreeNode( "Child 2" );
+			TreeNode treeNode3 = new TreeNode( "ROOT", new TreeNode[] { treeNode1, treeNode2 } );
 			tvw_Tags = new TreeView();
 			ctx_Menu = new ContextMenuStrip( components );
 			itm_Attach = new ToolStripMenuItem();
@@ -60,18 +60,18 @@
 			tvw_Tags.ItemHeight = 20;
 			tvw_Tags.Location = new Point( 36, 180 );
 			tvw_Tags.Name = "tvw_Tags";
-			treeNode4.Name = "nde_RootChild_01";
-			treeNode4.NodeFont = new Font( "Microsoft Sans Serif", 8.25F, FontStyle.Regular, GraphicsUnit.Point );
-			treeNode4.Text = "Child 1";
-			treeNode5.ForeColor = Color.FromArgb(     192,     0,     0 );
-			treeNode5.Name = "nde_RootChild_02";
-			treeNode5.NodeFont = new Font( "Microsoft Sans Serif", 11.25F, FontStyle.Bold, GraphicsUnit.Point );
-			treeNode5.Text = "Child 2";
-			treeNode6.ForeColor = Color.Blue;
-			treeNode6.Name = "nde_Root";
-			treeNode6.NodeFont = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
-			treeNode6.Text = "ROOT";
-			tvw_Tags.Nodes.AddRange( new TreeNode[] { treeNode6 } );
+			treeNode1.Name = "nde_RootChild_01";
+			treeNode1.NodeFont = new Font( "Microsoft Sans Serif", 8.25F, FontStyle.Regular, GraphicsUnit.Point );
+			treeNode1.Text = "Child 1";
+			treeNode2.ForeColor = Color.FromArgb(     192,     0,     0 );
+			treeNode2.Name = "nde_RootChild_02";
+			treeNode2.NodeFont = new Font( "Microsoft Sans Serif", 11.25F, FontStyle.Bold, GraphicsUnit.Point );
+			treeNode2.Text = "Child 2";
+			treeNode3.ForeColor = Color.Blue;
+			treeNode3.Name = "nde_Root";
+			treeNode3.NodeFont = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
+			treeNode3.Text = "ROOT";
+			tvw_Tags.Nodes.AddRange( new TreeNode[] { treeNode3 } );
 			tvw_Tags.Size = new Size( 392, 399 );
 			tvw_Tags.TabIndex = 0;
 			tvw_Tags.AfterSelect +=  tvw_Tags_AfterSelect ;
@@ -215,6 +215,7 @@
 			Controls.Add( btn_Close );
 			Controls.Add( grp_Person );
 			Name = "Person_X_Tags";
+			StartPosition = FormStartPosition.CenterParent;
 			Text = "Person_X_Tags";
 			ctx_Menu.ResumeLayout( false );
 			grp_Person.ResumeLayout( false );
