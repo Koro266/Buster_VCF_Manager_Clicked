@@ -31,7 +31,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 
 		private TreeNode _RootNode;
 		private TreeNode _TreeNode;
-		private TreeNode _ParentNode;
+		//private TreeNode _ParentNode;
 		private TreeNode _SelectedNode;
 
 		private bool is_Ready = false;
@@ -101,6 +101,12 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			get { return _SelectedNode; }
 			set { _SelectedNode = value; }
 		}
+		//___________________________________________________________________________________________________________________________________________
+		//private TreeNode ParentNode
+		//{
+		//	get { return _ParentNode; }
+		//	set { _ParentNode = value; }
+		//}
 		//___________________________________________________________________________________________________________________________________________
 		private string SelectedTagText
 		{
@@ -177,54 +183,46 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			TagView.BeginUpdate();
 			TagView.Nodes.Clear();
 
-			TagRows = new TAG_SELECT.AllTags().Execute;
-			NodeMap = new Dictionary<int, TreeNode>( TagRows.Count() );
+			Dictionary<int, BASE_ROW> tag_rows = new TAG_SELECT.AllTags().Execute;
+			Dictionary<int, TreeNode> node_map = LoadTreeView_FirstPass( tag_rows );
+			LoadTreeView_SecondPass( tag_rows, node_map );
 
-			LoadTreeView_FirstPass( TagRows );
-			LoadTreeView_SecondPass( TagRows );
-
-			RootNode.Expand();
+			node_map[1].Expand();
 
 			TagView.EndUpdate();
 		}
 		//___________________________________________________________________________________________________________________________________________________
-		private void LoadTreeView_FirstPass( Dictionary<int, BASE_ROW> tag_rows )
+		private Dictionary<int, TreeNode> LoadTreeView_FirstPass( Dictionary<int, BASE_ROW> base_rows)
 		{
-			TreeNode tree_node;
+			Dictionary<int, TreeNode> node_map = new Dictionary<int, TreeNode>( base_rows.Count() );
 
-			foreach ( BASE_ROW tag_row in tag_rows.Values )
+			foreach ( BASE_ROW base_row in base_rows.Values )
 			{
-				TagRow = ( TAG_ROW )tag_row;
-
-				tree_node = new TreeNode( TagRow.TagText.AsIs );
-				tree_node.Name = TagRow.PkTag.AsString;
-				tree_node.Tag = TagRow;
-
-				if ( TagRow.PkTag.Value == 1 )
-					RootNode = tree_node;
-
-				_NodeMap[_TagRow.PkTag.Value] = tree_node;
+				TagNode tag_node = new TagNode( ( TAG_ROW )base_row );
+				node_map[tag_node.Index] = tag_node;
 			}
+
+			return node_map;
 		}
 		//___________________________________________________________________________________________________________________________________________________
-		private void LoadTreeView_SecondPass( Dictionary<int, BASE_ROW> tag_rows )
+		private void LoadTreeView_SecondPass( Dictionary<int, BASE_ROW> base_rows, Dictionary<int, TreeNode> node_map )
 		{
-			foreach ( BASE_ROW tag_row in tag_rows.Values )
+			TreeNode parent_node;
+
+			foreach ( BASE_ROW base_row in base_rows.Values )
 			{
-				TagRow = ( TAG_ROW )tag_row;
-				int primary_key = TagRow.PkTag.Value;
-				int parent_key = TagRow.FkParentTag.Value;
+				TAG_ROW tag_row = ( TAG_ROW )base_row;
 
-				SelectedNode = NodeMap[primary_key];
+				int primary_key = tag_row.PkTag.Value;
+				int parent_key = tag_row.FkParentTag.Value;
 
-				if ( parent_key == 0 || !NodeMap.TryGetValue( parent_key, out _ParentNode ) )
-				{
-					tvw_Tags.Nodes.Add( _SelectedNode );
-				}
-				else
-				{
-					_ParentNode.Nodes.Add( _SelectedNode );
-				}
+				TagNode tag_node = (TagNode)_NodeMap[primary_key];
+
+				if ( tag_node.IsRootNode )
+					tvw_Tags.Nodes.Add( tag_node );
+				
+				if ( NodeMap.TryGetValue( parent_key, out parent_node ) )
+					parent_node.Nodes.Add( tag_node );
 			}
 		}
 		//___________________________________________________________________________________________________________________________________________________
@@ -256,12 +254,47 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			do
 			{
 				child_node = child_node.Parent;
-				s = child_node.Text + " | " + s;
+				s = child_node.Text + " > " + s;
 			}
 			while ( child_node.Text != "TAGS" );
 
 			tbx_SelectedTag.Text = s;
-
 		}
+	}
+	//___________________________________________________________________________________________________________________________________________________
+	public class TagNode : TreeNode
+	{
+		private TAG_ROW _TagRow;
+		private bool is_RootNode = false;
+		private int index_RootNode = 1;
+
+		#region CONSTRUCTORS
+		//___________________________________________________________________________________________________________________________________________________
+		public TagNode( TAG_ROW tag_row ) : base( tag_row.TagText.AsIs )
+		{
+			TagRow = tag_row;
+
+			base.Name = TagRow.PkTag.AsString;
+			base.Tag = TagRow;
+
+			is_RootNode = TagRow.PkTag.Value == index_RootNode;
+		}
+		//___________________________________________________________________________________________________________________________________________________
+		public TAG_ROW TagRow
+		{
+			get { return _TagRow; }
+			set { _TagRow = value; }
+		}
+		//___________________________________________________________________________________________________________________________________________________
+		public int Index
+		{
+			get { return _TagRow.PkTag.Value; }
+		}
+		//___________________________________________________________________________________________________________________________________________________
+		public bool IsRootNode
+		{
+			get { return is_RootNode; }
+		}
+		#endregion
 	}
 }
