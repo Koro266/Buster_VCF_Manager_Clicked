@@ -21,9 +21,9 @@ namespace CONTACTS.LOCAL.TERTIARY.TAG
 		public FIELD.FK_ParentTag		FkParentTag		{ get { return ( FIELD.FK_ParentTag )		base.GetField( ORDINAL.FkParentTag ); } }
 		public FIELD.ST_TagText			TagText			{ get { return ( FIELD.ST_TagText )			base.GetField( ORDINAL.TagText ); } }
 		public FIELD.ST_Notes			Notes			{ get { return ( FIELD.ST_Notes )			base.GetField( ORDINAL.Notes ); } }
-		public FIELD.IS_Selected		Selected		{ get { return ( FIELD.IS_Selected )		base.GetField( ORDINAL.Selected ); } }
-		public FIELD.IS_DirectAccess	DirectAccess	{ get { return ( FIELD.IS_DirectAccess )	base.GetField( ORDINAL.DirectAccess ); } }
-		public FIELD.IS_RootTag			RootTag			{ get { return ( FIELD.IS_RootTag )			base.GetField( ORDINAL.RootTag ); } }
-		public FIELD.IS_RootChild		RootChild		{ get { return ( FIELD.IS_RootChild )		base.GetField( ORDINAL.RootChild ); } }
+		public FIELD.IS_Selected		IsSelected		{ get { return ( FIELD.IS_Selected )		base.GetField( ORDINAL.Selected ); } }
+		public FIELD.IS_DirectAccess	IsDirectAccess	{ get { return ( FIELD.IS_DirectAccess )	base.GetField( ORDINAL.DirectAccess ); } }
+		public FIELD.IS_RootTag			IsRootTag		{ get { return ( FIELD.IS_RootTag )			base.GetField( ORDINAL.RootTag ); } }
+		public FIELD.IS_RootChild		IsRootChild		{ get { return ( FIELD.IS_RootChild )		base.GetField( ORDINAL.RootChild ); } }
 	}
 }

@@ -29,9 +29,9 @@
 		private void InitializeComponent()
 		{
 			components = new System.ComponentModel.Container();
-			TreeNode treeNode1 = new TreeNode( "Child 1" );
-			TreeNode treeNode2 = new TreeNode( "Child 2" );
-			TreeNode treeNode3 = new TreeNode( "ROOT", new TreeNode[] { treeNode1, treeNode2 } );
+			TreeNode treeNode4 = new TreeNode( "Child 1" );
+			TreeNode treeNode5 = new TreeNode( "Child 2" );
+			TreeNode treeNode6 = new TreeNode( "ROOT", new TreeNode[] { treeNode4, treeNode5 } );
 			tvw_Tags = new TreeView();
 			ctx_Menu = new ContextMenuStrip( components );
 			itm_Attach = new ToolStripMenuItem();
@@ -60,22 +60,21 @@
 			tvw_Tags.ItemHeight = 20;
 			tvw_Tags.Location = new Point( 36, 180 );
 			tvw_Tags.Name = "tvw_Tags";
-			treeNode1.Name = "nde_RootChild_01";
-			treeNode1.NodeFont = new Font( "Microsoft Sans Serif", 8.25F, FontStyle.Regular, GraphicsUnit.Point );
-			treeNode1.Text = "Child 1";
-			treeNode2.ForeColor = Color.FromArgb(     192,     0,     0 );
-			treeNode2.Name = "nde_RootChild_02";
-			treeNode2.NodeFont = new Font( "Microsoft Sans Serif", 11.25F, FontStyle.Bold, GraphicsUnit.Point );
-			treeNode2.Text = "Child 2";
-			treeNode3.ForeColor = Color.Blue;
-			treeNode3.Name = "nde_Root";
-			treeNode3.NodeFont = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
-			treeNode3.Text = "ROOT";
-			tvw_Tags.Nodes.AddRange( new TreeNode[] { treeNode3 } );
+			treeNode4.Name = "nde_RootChild_01";
+			treeNode4.NodeFont = new Font( "Microsoft Sans Serif", 8.25F, FontStyle.Regular, GraphicsUnit.Point );
+			treeNode4.Text = "Child 1";
+			treeNode5.ForeColor = Color.FromArgb(     192,     0,     0 );
+			treeNode5.Name = "nde_RootChild_02";
+			treeNode5.NodeFont = new Font( "Microsoft Sans Serif", 11.25F, FontStyle.Bold, GraphicsUnit.Point );
+			treeNode5.Text = "Child 2";
+			treeNode6.ForeColor = Color.Blue;
+			treeNode6.Name = "nde_Root";
+			treeNode6.NodeFont = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
+			treeNode6.Text = "ROOT";
+			tvw_Tags.Nodes.AddRange( new TreeNode[] { treeNode6 } );
 			tvw_Tags.Size = new Size( 392, 399 );
 			tvw_Tags.TabIndex = 0;
 			tvw_Tags.AfterSelect +=  tvw_Tags_AfterSelect ;
-			tvw_Tags.NodeMouseClick +=  tvw_Tags_NodeMouseClick ;
 			// 
 			// ctx_Menu
 			// 
@@ -171,6 +170,7 @@
 			mnu_ConnectPersonXAddress.Size = new Size( 96, 21 );
 			mnu_ConnectPersonXAddress.Text = "Connect Tag";
 			mnu_ConnectPersonXAddress.ToolTipText = "Connect displayed Person to Selected Tag.";
+			mnu_ConnectPersonXAddress.Click +=  mnu_ConnectPersonXAddress_Click ;
 			// 
 			// mnu_DisconnectPersonXAddress
 			// 
@@ -178,6 +178,7 @@
 			mnu_DisconnectPersonXAddress.Size = new Size( 114, 21 );
 			mnu_DisconnectPersonXAddress.Text = "Disconnect Tag";
 			mnu_DisconnectPersonXAddress.ToolTipText = "Disconnect displayed Person from Selected Tag.";
+			mnu_DisconnectPersonXAddress.Click +=  mnu_DisconnectPersonXAddress_Click ;
 			// 
 			// mnu_Strip
 			// 

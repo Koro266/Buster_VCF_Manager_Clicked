@@ -1,17 +1,18 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
-using System.Windows.Forms;
 using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 using MESSENGER		= CONTACTS.GLOBAL.TOOLS.Messenger;
 //LOCAL:PERSON
 using PERSON_ROW	= CONTACTS.LOCAL.PRIMARY.PERSON.Row;
 using PERSON_SELECT = CONTACTS.LOCAL.PRIMARY.PERSON.Database.Select;
 //LOCAL:TAGS
-using TAG_ROW		= CONTACTS.LOCAL.TERTIARY.TAG.Row;
-using TAG_SELECT	= CONTACTS.LOCAL.TERTIARY.TAG.Database.Select;
-//LOCAL:TAGS
 using XTAG_ROW		= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Row;
 using XTAG_SELECT	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Database.Select.ByPkPerson;
+using XTAG_INSERT	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Database.Insert.Person_X_Tag;
+using XTAG_DELETE	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Database.Delete.ByPkValue;
+//LOCAL:TAGS
+using TAG_ROW		= CONTACTS.LOCAL.TERTIARY.TAG.Row;
+using TAG_SELECT	= CONTACTS.LOCAL.TERTIARY.TAG.Database.Select;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONNECTORS
@@ -23,26 +24,13 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		private static MESSENGER _Messenger;
 		private Dictionary<int, BASE_ROW> _TagRows;
 		private Dictionary<int, BASE_ROW> _PersonXTags;
-		private Dictionary<int, BASE_ROW> _AttachedTags;
 
 		private PERSON_ROW _PersonRow;
 		private TAG_ROW _TagRow;
 		private TagNodes _TagNodes;
-
-
-		//private TreeNode _TreeNode;
-		//private TreeNode _ParentNode;
 		private TreeNode _SelectedNode;
-
-		private bool is_Ready = false;
-
-		private Font _FontRootTag;
-		private Font _FontAttachedTag;
-		private Font _FontUnattachedTag;
-
-		private Color _ColourAttachedTag = Color.FromArgb( 192, 0, 0 );
-		private Color _ColourUnattachedTag = Color.FromArgb( 192, 0, 0 );
 		#endregion
+
 
 		#region CONSTRUCTORS
 		//___________________________________________________________________________________________________________________________________________________
@@ -51,10 +39,9 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			InitializeComponent();
 			Person = new PERSON_SELECT.DefaultPerson().Execute;
 			_TagNodes = new TagNodes( tvw_Tags, PkPerson );
+			_Messenger = new MESSENGER( this.tbx_Messages );
 
 			ReLoad();
-			PersonTags = new XTAG_SELECT( PkPerson ).Execute;
-			is_Ready = true;
 		}
 		//___________________________________________________________________________________________________________________________________________________
 		public Person_X_Tags( PERSON_ROW person_row )
@@ -63,10 +50,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			Person = person_row;
 			_TagNodes = new TagNodes( tvw_Tags, PkPerson );
 
-
 			ReLoad();
-			PersonTags = new XTAG_SELECT( PkPerson ).Execute;
-			is_Ready = true;
 		}
 		#endregion
 
@@ -93,17 +77,16 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			}
 		}
 		//___________________________________________________________________________________________________________________________________________
+		private int SelectedPrimaryKey
+		{
+			get { return SelectedTag.PkTag.Value; }
+		}
+		//___________________________________________________________________________________________________________________________________________
 		private TreeNode SelectedNode
 		{
 			get { return _SelectedNode; }
 			set { _SelectedNode = value; }
 		}
-		//___________________________________________________________________________________________________________________________________________
-		//private TreeNode ParentNode
-		//{
-		//	get { return _ParentNode; }
-		//	set { _ParentNode = value; }
-		//}
 		//___________________________________________________________________________________________________________________________________________
 		private string SelectedTagText
 		{
@@ -123,7 +106,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		//___________________________________________________________________________________________________________________________________________
 		private int PkTag
 		{
-			get { return _TagRow.PkTag.Value; }
+			get { return TagRow.PkTag.Value; }
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private string PkPersonAsText
@@ -159,6 +142,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		//___________________________________________________________________________________________________________________________________________________
 		private void ReLoad()
 		{
+			_TagNodes = new TagNodes( tvw_Tags, PkPerson );
 			LoadTreeView();
 		}
 		//___________________________________________________________________________________________________________________________________________________
@@ -170,45 +154,12 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			Dictionary<int, BASE_ROW> tag_rows = new TAG_SELECT.AllTags().Execute;
 			Dictionary<int, TagNode> node_map = _TagNodes.ConstructNodeMap();
 			_TagNodes.ConstructTagNodes( tag_rows, node_map );
+			_TagNodes.HighlitePersonTags();
 
 			node_map[1].Expand();
 
 			TagView.EndUpdate();
 		}
-		////___________________________________________________________________________________________________________________________________________________
-		//private Dictionary<int, TagNode> LoadTreeView_FirstPass( Dictionary<int, BASE_ROW> base_rows)
-		//{
-		//	Dictionary<int, TagNode> node_map = new Dictionary<int, TagNode>( base_rows.Count() );
-
-		//	foreach ( BASE_ROW base_row in base_rows.Values )
-		//	{
-		//		TagNode tag_node = new TagNode( ( TAG_ROW )base_row );
-		//		node_map[tag_node.Index] = tag_node;
-		//	}
-
-		//	return node_map;
-		//}
-		//___________________________________________________________________________________________________________________________________________________
-		//private void LoadTreeView_SecondPass( Dictionary<int, BASE_ROW> base_rows, Dictionary<int, TagNode> node_map )
-		//{
-		//	TagNode parent_node;
-
-		//	foreach ( BASE_ROW base_row in base_rows.Values )
-		//	{
-		//		TAG_ROW tag_row = ( TAG_ROW )base_row;
-
-		//		int primary_key = tag_row.PkTag.Value;
-		//		int parent_key = tag_row.FkParentTag.Value;
-
-		//		TagNode tag_node = (TagNode)node_map[primary_key];
-
-		//		if ( tag_node.IsRootNode )
-		//			tvw_Tags.Nodes.Add( tag_node );
-				
-		//		if ( node_map.TryGetValue( parent_key, out parent_node ) )
-		//			parent_node.Nodes.Add( tag_node );
-		//	}
-		//}
 		//___________________________________________________________________________________________________________________________________________________
 		private void DisplayPerson()
 		{
@@ -217,35 +168,66 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		}
 		#endregion
 
+
+		#region INTERFACE INTERACTION
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_ConnectPersonXAddress_Click( object sender, EventArgs e )
+		{
+			if ( new XTAG_INSERT( PkPerson, PkTag ).Execute )
+				_Messenger.Message = "CONNECT succeeded.";
+			else
+				_Messenger.Message = "CONNECT failed.";
+
+			ReLoad();
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_DisconnectPersonXAddress_Click( object sender, EventArgs e )
+		{
+			if ( new XTAG_DELETE( PkPerson, PkTag ).Execute )
+				_Messenger.Message = "DETTACH succeeded.";
+			else
+				_Messenger.Message = "DETTACH failed.";
+
+			ReLoad();
+		}
 		//___________________________________________________________________________________________________________________________________________
 		private void btn_Close_Click( object sender, EventArgs e )
 		{
 			this.Close();
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private void tvw_Tags_NodeMouseClick( object sender, TreeNodeMouseClickEventArgs e )
-		{
-		}
-		//___________________________________________________________________________________________________________________________________________
 		private void tvw_Tags_AfterSelect( object sender, TreeViewEventArgs e )
 		{
+			TreeNode child_node;
+			string separator = " > ";
+			TAG_ROW tag_row;
+
 			SelectedNode = tvw_Tags.SelectedNode;
-			if ( SelectedNode.Text == "TAGS" )
+
+			child_node = SelectedNode;
+			TagRow = ( TAG_ROW )child_node.Tag;
+			tag_row = TagRow;
+			if ( tag_row.IsRootTag.Value )
 				return;
 
-			TreeNode child_node = SelectedNode;
+			child_node = SelectedNode;
 			string s = child_node.Text;
 			do
 			{
 				child_node = child_node.Parent;
-				s = child_node.Text + " > " + s;
+				s = child_node.Text + separator + s;
+
+				tag_row = ( TAG_ROW )child_node.Tag;
 			}
-			while ( child_node.Text != "TAGS" );
+			while ( !tag_row.IsRootTag.Value );
 
 			tbx_SelectedTag.Text = s;
 		}
+		#endregion
 	}
-	//___________________________________________________________________________________________________________________________________________________
+
+	//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 	public class TagNodes 
 	{
 		#region DECLARATIONS
@@ -254,13 +236,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		private TAG_ROW _TagRow;
 		private Dictionary<int, BASE_ROW> _TagRows;
 		private Dictionary<int, BASE_ROW> _PersonXTags;
-
-		private Font _FontRootTag;
-		private Font _FontAttachedTag;
-		private Font _FontUnattachedTag;
-
-		private Color _ColourAttachedTag = Color.FromArgb( 192, 0, 0 );
-		private Color _ColourUnattachedTag = Color.FromArgb( 192, 0, 0 );
+		private Dictionary<int, TagNode> _NodeMap;
 		#endregion
 
 
@@ -271,11 +247,11 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			_TreeView = tvw_tags;
 			TagRows = new TAG_SELECT.AllTags().Execute;
 			PersonXTags = new XTAG_SELECT( pk_person ).Execute;
-
-			//_FontRootTag = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
-			//_FontAttachedTag = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
-			//_FontUnattachedTag = new Font( "Microsoft Sans Serif", 8.25F, FontStyle.Regular, GraphicsUnit.Point );
 		}
+		#endregion
+
+
+		#region RESPONDERS
 		//___________________________________________________________________________________________________________________________________________
 		private TreeNode RootNode
 		{
@@ -300,18 +276,40 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			get { return _PersonXTags; }
 			set { _PersonXTags = value; }
 		}
+		#endregion
+
+
+		#region DISPLAY TAGS
+		//___________________________________________________________________________________________________________________________________________________
+		public void HighlitePersonTags()
+		{
+			TagNode tag_node;
+
+			foreach ( BASE_ROW base_row in _PersonXTags.Values )
+			{
+				XTAG_ROW xtag_row = ( XTAG_ROW )base_row;
+				TreeNode tree_node = ( TreeNode )_NodeMap[xtag_row.FkTag.Value];
+
+				do
+				{
+					tree_node.ForeColor = Color.Red;
+					tree_node = tree_node.Parent;
+
+				} while ( tree_node != null );
+			}
+		}
 		//___________________________________________________________________________________________________________________________________________________
 		public Dictionary<int, TagNode> ConstructNodeMap()
 		{
-			Dictionary<int, TagNode> node_map = new Dictionary<int, TagNode>( TagRows.Count() );
+			_NodeMap = new Dictionary<int, TagNode>( TagRows.Count() );
 
 			foreach ( BASE_ROW base_row in TagRows.Values )
 			{
 				TagNode tag_node = new TagNode( ( TAG_ROW )base_row );
-				node_map[tag_node.Index] = tag_node;
+				_NodeMap[tag_node.Index] = tag_node;
 			}
 
-			return node_map;
+			return _NodeMap;
 		}
 		//___________________________________________________________________________________________________________________________________________________
 		public TreeNode ConstructTagNodes( Dictionary<int, BASE_ROW> base_rows, Dictionary<int, TagNode> node_map )
@@ -337,7 +335,10 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		}
 		#endregion
 	}
-	//___________________________________________________________________________________________________________________________________________________
+
+
+	//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 	public class TagNode : TreeNode
 	{
 		private TAG_ROW _TagRow;
