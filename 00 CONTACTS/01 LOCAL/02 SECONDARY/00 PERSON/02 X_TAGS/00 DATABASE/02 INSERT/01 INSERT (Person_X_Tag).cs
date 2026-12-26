@@ -1,6 +1,6 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
-using DB_CONNECTION		= CONTACTS.GLOBAL.DATABASE.CONNECTION.DbConnection;
+using DB_CONNECTION	= CONTACTS.GLOBAL.DATABASE.CONNECTION.DbConnection;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
@@ -23,19 +23,25 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 						TDF_Persons_X_Tags
 						(
 							fk_Person,
-							fk_Tag
+							fk_Tag,
+							st_ExpandedTag,
+							st_Note
 						)
 						VALUES
 						(
 							= @fk_person,
-							= @fk_tag
+							= @fk_tag,
+							= @st_expandedtag,
+							= @st_note
 						);	
 				";
 				//_______________________________________________________________________________________________________________________________
-				public Person_X_Tag( int fk_person, int fk_tag ) : base( sql_text )
+				public Person_X_Tag( int fk_person, int fk_tag, string expanded_tag, string notes ) : base( sql_text )
 				{
 					base.DbCommand.Parameters.Add( new Column.FK_Person( fk_person ).DbParameter );
 					base.DbCommand.Parameters.Add( new Column.FK_Tag( fk_tag ).DbParameter );
+					base.DbCommand.Parameters.Add( new Column.ST_ExpandedTag( expanded_tag ).DbParameter );
+					base.DbCommand.Parameters.Add( new Column.ST_Note( notes ).DbParameter );
 				}
 				//_______________________________________________________________________________________________________________________________
 				/// <summary>
