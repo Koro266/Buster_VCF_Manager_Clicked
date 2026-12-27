@@ -31,9 +31,9 @@
 			components = new System.ComponentModel.Container();
 			GroupBox grp_Person;
 			GroupBox grp_Tags;
-			TreeNode treeNode1 = new TreeNode( "Child 1" );
-			TreeNode treeNode2 = new TreeNode( "Child 2" );
-			TreeNode treeNode3 = new TreeNode( "ROOT", new TreeNode[] { treeNode1, treeNode2 } );
+			TreeNode treeNode4 = new TreeNode( "Child 1" );
+			TreeNode treeNode5 = new TreeNode( "Child 2" );
+			TreeNode treeNode6 = new TreeNode( "ROOT", new TreeNode[] { treeNode4, treeNode5 } );
 			GroupBox grp_SelectedTag;
 			tbx_PersonName = new TextBox();
 			tbx_PkPerson = new TextBox();
@@ -50,8 +50,8 @@
 			mnu_Disconnect_Person_X_Tag = new ToolStripMenuItem();
 			mnu_Strip = new MenuStrip();
 			mnu_DirectAccess_Person_X_Tag = new ToolStripMenuItem();
-			genderMaleToolStripMenuItem = new ToolStripMenuItem();
-			genderFemaleToolStripMenuItem = new ToolStripMenuItem();
+			mnu_GenderMale = new ToolStripMenuItem();
+			mnu_GenderFemale = new ToolStripMenuItem();
 			grp_Person = new GroupBox();
 			grp_Tags = new GroupBox();
 			grp_SelectedTag = new GroupBox();
@@ -132,18 +132,18 @@
 			tvw_Tags.ItemHeight = 20;
 			tvw_Tags.Location = new Point( 11, 84 );
 			tvw_Tags.Name = "tvw_Tags";
-			treeNode1.Name = "nde_RootChild_01";
-			treeNode1.NodeFont = new Font( "Microsoft Sans Serif", 8.25F, FontStyle.Regular, GraphicsUnit.Point );
-			treeNode1.Text = "Child 1";
-			treeNode2.ForeColor = Color.FromArgb(     192,     0,     0 );
-			treeNode2.Name = "nde_RootChild_02";
-			treeNode2.NodeFont = new Font( "Microsoft Sans Serif", 11.25F, FontStyle.Bold, GraphicsUnit.Point );
-			treeNode2.Text = "Child 2";
-			treeNode3.ForeColor = Color.Blue;
-			treeNode3.Name = "nde_Root";
-			treeNode3.NodeFont = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
-			treeNode3.Text = "ROOT";
-			tvw_Tags.Nodes.AddRange( new TreeNode[] { treeNode3 } );
+			treeNode4.Name = "nde_RootChild_01";
+			treeNode4.NodeFont = new Font( "Microsoft Sans Serif", 8.25F, FontStyle.Regular, GraphicsUnit.Point );
+			treeNode4.Text = "Child 1";
+			treeNode5.ForeColor = Color.FromArgb(     192,     0,     0 );
+			treeNode5.Name = "nde_RootChild_02";
+			treeNode5.NodeFont = new Font( "Microsoft Sans Serif", 11.25F, FontStyle.Bold, GraphicsUnit.Point );
+			treeNode5.Text = "Child 2";
+			treeNode6.ForeColor = Color.Blue;
+			treeNode6.Name = "nde_Root";
+			treeNode6.NodeFont = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
+			treeNode6.Text = "ROOT";
+			tvw_Tags.Nodes.AddRange( new TreeNode[] { treeNode6 } );
 			tvw_Tags.Size = new Size( 405, 364 );
 			tvw_Tags.TabIndex = 0;
 			tvw_Tags.AfterSelect +=  tvw_Tags_AfterSelect ;
@@ -238,22 +238,22 @@
 			// 
 			// mnu_DirectAccess_Person_X_Tag
 			// 
-			mnu_DirectAccess_Person_X_Tag.DropDownItems.AddRange( new ToolStripItem[] { genderMaleToolStripMenuItem, genderFemaleToolStripMenuItem } );
+			mnu_DirectAccess_Person_X_Tag.DropDownItems.AddRange( new ToolStripItem[] { mnu_GenderMale, mnu_GenderFemale } );
 			mnu_DirectAccess_Person_X_Tag.Name = "mnu_DirectAccess_Person_X_Tag";
 			mnu_DirectAccess_Person_X_Tag.Size = new Size( 101, 21 );
 			mnu_DirectAccess_Person_X_Tag.Text = "Direct Access";
 			// 
-			// genderMaleToolStripMenuItem
+			// mnu_GenderMale
 			// 
-			genderMaleToolStripMenuItem.Name = "genderMaleToolStripMenuItem";
-			genderMaleToolStripMenuItem.Size = new Size( 180, 22 );
-			genderMaleToolStripMenuItem.Text = "Gender:Male";
+			mnu_GenderMale.Name = "mnu_GenderMale";
+			mnu_GenderMale.Size = new Size( 180, 22 );
+			mnu_GenderMale.Text = "Gender:Male";
 			// 
-			// genderFemaleToolStripMenuItem
+			// mnu_GenderFemale
 			// 
-			genderFemaleToolStripMenuItem.Name = "genderFemaleToolStripMenuItem";
-			genderFemaleToolStripMenuItem.Size = new Size( 180, 22 );
-			genderFemaleToolStripMenuItem.Text = "Gender:Female";
+			mnu_GenderFemale.Name = "mnu_GenderFemale";
+			mnu_GenderFemale.Size = new Size( 180, 22 );
+			mnu_GenderFemale.Text = "Gender:Female";
 			// 
 			// Person_X_Tags
 			// 
@@ -306,7 +306,7 @@
 		private GroupBox grp_Tags;
 		private GroupBox grp_SelectedTag;
 		private ToolStripMenuItem mnu_DirectAccess_Person_X_Tag;
-		private ToolStripMenuItem genderMaleToolStripMenuItem;
-		private ToolStripMenuItem genderFemaleToolStripMenuItem;
+		private ToolStripMenuItem mnu_GenderMale;
+		private ToolStripMenuItem mnu_GenderFemale;
 	}
 }

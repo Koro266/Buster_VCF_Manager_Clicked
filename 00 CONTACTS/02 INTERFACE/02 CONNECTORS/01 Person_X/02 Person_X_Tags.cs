@@ -35,10 +35,9 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		#region CONSTANTS
 		private const string ConnectSucceeds = "INSERT succeeded.";
 		private const string ConnectFails = "INSERT failed.";
-		private const string RefreshSucceeds = "UPDATE succeeded.";
-		private const string RefreshFails = "UPDATE failed.";
 		private const string DisconnectSucceeds = "DELETE succeeded.";
 		private const string DisconnectFails = "DELETE failed.";
+		private const string DoubleBackSlash = "\\";
 		private const string Separator = " > ";
 		#endregion
 
@@ -133,10 +132,10 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			set { _TagNodes = value; }
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private bool Is_TAGS_Node
-		{
-			get { return TagRow.IsRootTag.Value; }
-		}
+		//private bool Is_TAGS_Node
+		//{
+		//	get { return TagRow.IsRootTag.Value; }
+		//}
 		//___________________________________________________________________________________________________________________________________________
 		private TreeView TagView
 		{
@@ -186,9 +185,9 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			string node_full_path = GetFullPathTagText();
 
 			if ( new XTAG_INSERT( PkPerson, PkTag, node_full_path, "" ).Execute )
-				_Messenger.Message = ConnectSucceeds;
+				Messenger.Message = ConnectSucceeds;
 			else
-				_Messenger.Message = ConnectFails;
+				Messenger.Message = ConnectFails;
 
 			ReLoad();
 		}
@@ -196,9 +195,9 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		private void mnu_DisconnectPersonXTag_Click( object sender, EventArgs e )
 		{
 			if ( new XTAG_DELETE( PkPerson, PkTag ).Execute )
-				_Messenger.Message = DisconnectSucceeds;
+				Messenger.Message = DisconnectSucceeds;
 			else
-				_Messenger.Message = DisconnectFails;
+				Messenger.Message = DisconnectFails;
 
 			ReLoad();
 		}
@@ -218,7 +217,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		{
 			SelectedNode = tvw_Tags.SelectedNode;
 			string s = SelectedNode.FullPath;
-			return s.Replace( "\\", " > " );
+			return s.Replace( DoubleBackSlash, Separator );
 		}
 		#endregion
 	}
