@@ -72,11 +72,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		private PERSON_ROW Person
 		{
 			get { return _PersonRow; }
-			set
-			{
-				_PersonRow = value;
-				DisplayPerson();
-			}
+			set { _PersonRow = value; }
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private TAG_ROW SelectedTag
@@ -154,6 +150,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		private void ReLoad()
 		{
 			_TagNodes = new TagNodes( tvw_Tags, PkPerson );
+			DisplayPerson();
 			LoadTreeView();
 		}
 		//___________________________________________________________________________________________________________________________________________________
@@ -166,7 +163,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			Dictionary<int, TagNode> node_map = Tag_Nodes.ConstructNodeMap();
 			Tag_Nodes.ConstructTagNodes( tag_rows, node_map );
 			Tag_Nodes.AssociatePersonXTags();
-			//Tag_Nodes.HighlitePersonTags();
+			Tag_Nodes.HighlitePersonTags();
 
 			node_map[1].TagTreeNode.Expand();
 
@@ -194,11 +191,6 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 				_Messenger.Message = ConnectFails;
 
 			ReLoad();
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_RefreshPersonXTag_Click( object sender, EventArgs e )
-		{
-
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void mnu_DisconnectPersonXTag_Click( object sender, EventArgs e )
@@ -364,6 +356,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 					tree_node = tree_node.Parent;
 				} 
 				while ( tree_node.Text != "TAGS" );
+			
 			}
 		}
 		#endregion

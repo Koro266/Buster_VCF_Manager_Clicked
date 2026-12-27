@@ -31,9 +31,9 @@
 			components = new System.ComponentModel.Container();
 			GroupBox grp_Person;
 			GroupBox grp_Tags;
-			TreeNode treeNode4 = new TreeNode( "Child 1" );
-			TreeNode treeNode5 = new TreeNode( "Child 2" );
-			TreeNode treeNode6 = new TreeNode( "ROOT", new TreeNode[] { treeNode4, treeNode5 } );
+			TreeNode treeNode1 = new TreeNode( "Child 1" );
+			TreeNode treeNode2 = new TreeNode( "Child 2" );
+			TreeNode treeNode3 = new TreeNode( "ROOT", new TreeNode[] { treeNode1, treeNode2 } );
 			GroupBox grp_SelectedTag;
 			tbx_PersonName = new TextBox();
 			tbx_PkPerson = new TextBox();
@@ -49,7 +49,9 @@
 			mnu_Connect_Person_X_Tag = new ToolStripMenuItem();
 			mnu_Disconnect_Person_X_Tag = new ToolStripMenuItem();
 			mnu_Strip = new MenuStrip();
-			mnu_Refresh_Person_X_Tag = new ToolStripMenuItem();
+			mnu_DirectAccess_Person_X_Tag = new ToolStripMenuItem();
+			genderMaleToolStripMenuItem = new ToolStripMenuItem();
+			genderFemaleToolStripMenuItem = new ToolStripMenuItem();
 			grp_Person = new GroupBox();
 			grp_Tags = new GroupBox();
 			grp_SelectedTag = new GroupBox();
@@ -130,18 +132,18 @@
 			tvw_Tags.ItemHeight = 20;
 			tvw_Tags.Location = new Point( 11, 84 );
 			tvw_Tags.Name = "tvw_Tags";
-			treeNode4.Name = "nde_RootChild_01";
-			treeNode4.NodeFont = new Font( "Microsoft Sans Serif", 8.25F, FontStyle.Regular, GraphicsUnit.Point );
-			treeNode4.Text = "Child 1";
-			treeNode5.ForeColor = Color.FromArgb(     192,     0,     0 );
-			treeNode5.Name = "nde_RootChild_02";
-			treeNode5.NodeFont = new Font( "Microsoft Sans Serif", 11.25F, FontStyle.Bold, GraphicsUnit.Point );
-			treeNode5.Text = "Child 2";
-			treeNode6.ForeColor = Color.Blue;
-			treeNode6.Name = "nde_Root";
-			treeNode6.NodeFont = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
-			treeNode6.Text = "ROOT";
-			tvw_Tags.Nodes.AddRange( new TreeNode[] { treeNode6 } );
+			treeNode1.Name = "nde_RootChild_01";
+			treeNode1.NodeFont = new Font( "Microsoft Sans Serif", 8.25F, FontStyle.Regular, GraphicsUnit.Point );
+			treeNode1.Text = "Child 1";
+			treeNode2.ForeColor = Color.FromArgb(     192,     0,     0 );
+			treeNode2.Name = "nde_RootChild_02";
+			treeNode2.NodeFont = new Font( "Microsoft Sans Serif", 11.25F, FontStyle.Bold, GraphicsUnit.Point );
+			treeNode2.Text = "Child 2";
+			treeNode3.ForeColor = Color.Blue;
+			treeNode3.Name = "nde_Root";
+			treeNode3.NodeFont = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
+			treeNode3.Text = "ROOT";
+			tvw_Tags.Nodes.AddRange( new TreeNode[] { treeNode3 } );
 			tvw_Tags.Size = new Size( 405, 364 );
 			tvw_Tags.TabIndex = 0;
 			tvw_Tags.AfterSelect +=  tvw_Tags_AfterSelect ;
@@ -226,7 +228,7 @@
 			// mnu_Strip
 			// 
 			mnu_Strip.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
-			mnu_Strip.Items.AddRange( new ToolStripItem[] { mnu_Connect_Person_X_Tag, mnu_Refresh_Person_X_Tag, mnu_Disconnect_Person_X_Tag } );
+			mnu_Strip.Items.AddRange( new ToolStripItem[] { mnu_Connect_Person_X_Tag, mnu_Disconnect_Person_X_Tag, mnu_DirectAccess_Person_X_Tag } );
 			mnu_Strip.Location = new Point( 0, 0 );
 			mnu_Strip.Name = "mnu_Strip";
 			mnu_Strip.ShowItemToolTips = true;
@@ -234,13 +236,24 @@
 			mnu_Strip.TabIndex = 147;
 			mnu_Strip.Text = "menuStrip1";
 			// 
-			// mnu_Refresh_Person_X_Tag
+			// mnu_DirectAccess_Person_X_Tag
 			// 
-			mnu_Refresh_Person_X_Tag.Name = "mnu_Refresh_Person_X_Tag";
-			mnu_Refresh_Person_X_Tag.Size = new Size( 138, 21 );
-			mnu_Refresh_Person_X_Tag.Text = "Update Connection";
-			mnu_Refresh_Person_X_Tag.ToolTipText = "Refresh Person_X_Tag record (UPDATE).";
-			mnu_Refresh_Person_X_Tag.Click +=  mnu_RefreshPersonXTag_Click ;
+			mnu_DirectAccess_Person_X_Tag.DropDownItems.AddRange( new ToolStripItem[] { genderMaleToolStripMenuItem, genderFemaleToolStripMenuItem } );
+			mnu_DirectAccess_Person_X_Tag.Name = "mnu_DirectAccess_Person_X_Tag";
+			mnu_DirectAccess_Person_X_Tag.Size = new Size( 101, 21 );
+			mnu_DirectAccess_Person_X_Tag.Text = "Direct Access";
+			// 
+			// genderMaleToolStripMenuItem
+			// 
+			genderMaleToolStripMenuItem.Name = "genderMaleToolStripMenuItem";
+			genderMaleToolStripMenuItem.Size = new Size( 180, 22 );
+			genderMaleToolStripMenuItem.Text = "Gender:Male";
+			// 
+			// genderFemaleToolStripMenuItem
+			// 
+			genderFemaleToolStripMenuItem.Name = "genderFemaleToolStripMenuItem";
+			genderFemaleToolStripMenuItem.Size = new Size( 180, 22 );
+			genderFemaleToolStripMenuItem.Text = "Gender:Female";
 			// 
 			// Person_X_Tags
 			// 
@@ -290,8 +303,10 @@
 		private Label label3;
 		private Label label4;
 		private TextBox tbx_Notes;
-		private ToolStripMenuItem mnu_Refresh_Person_X_Tag;
 		private GroupBox grp_Tags;
 		private GroupBox grp_SelectedTag;
+		private ToolStripMenuItem mnu_DirectAccess_Person_X_Tag;
+		private ToolStripMenuItem genderMaleToolStripMenuItem;
+		private ToolStripMenuItem genderFemaleToolStripMenuItem;
 	}
 }
