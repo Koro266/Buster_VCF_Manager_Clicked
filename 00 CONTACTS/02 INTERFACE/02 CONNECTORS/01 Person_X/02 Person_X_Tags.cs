@@ -242,7 +242,6 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		private Dictionary<int, BASE_ROW> _TagRows;
 		private Dictionary<int, BASE_ROW> _PersonXTags;
 		private Dictionary<int, TagNode> _NodeMap;
-		private const string RootNodeText = "TAGS";
 		#endregion
 
 
@@ -357,14 +356,14 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			{
 				xtag_row = ( XTAG_ROW )base_row;
 				tag_node = ( TagNode )_NodeMap[xtag_row.FkTag.Value];
+				tree_node = tag_node.TagTreeNode;
 
 				do
 				{
-					tree_node = tag_node.TagTreeNode;
 					tree_node.ForeColor = Color.Red;
 					tree_node = tree_node.Parent;
 				} 
-				while ( tree_node.FullPath != RootNodeText );
+				while ( tree_node.Text != "TAGS" );
 			}
 		}
 		#endregion

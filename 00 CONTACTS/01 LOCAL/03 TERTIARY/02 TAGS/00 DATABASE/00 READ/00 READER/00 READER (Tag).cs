@@ -81,9 +81,9 @@ namespace CONTACTS.LOCAL.TERTIARY.TAG
 				tag_row.Append( new FIELD.ST_TagText		( base.GetShortText		( ORDINAL.TagText )			) );
 				tag_row.Append( new FIELD.ST_Notes			( base.GetShortText		( ORDINAL.Notes )			) );
 				tag_row.Append( new FIELD.IS_Selected		( base.GetBoolean		( ORDINAL.Selected)			) );
-				tag_row.Append( new FIELD.IS_DirectAccess	( base.GetBoolean		( ORDINAL.DirectAccess )	) );
 				tag_row.Append( new FIELD.IS_RootTag		( base.GetBoolean		( ORDINAL.RootTag )			) );
 				tag_row.Append( new FIELD.IS_RootChild		( base.GetBoolean		( ORDINAL.RootChild )		) );
+				tag_row.Append( new FIELD.IS_DirectAccess	( base.GetBoolean		( ORDINAL.DirectAccess )	) );
 
 				return tag_row;
 			}

@@ -27,9 +27,9 @@
     <Compile Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\00 PERSON\04b GROUP\**" />
     <Compile Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\00 PERSON\05 X_NOTE\**" />
     <Compile Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\01 GROUP\01 X_DEVICE\05 VCF\**" />
-    <Compile Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\Constants\**" />
-    <Compile Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\Entity\**" />
-    <Compile Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\SQL\**" />
+    <Compile Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\02 TAGS\Constants\**" />
+    <Compile Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\02 TAGS\Entity\**" />
+    <Compile Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\02 TAGS\SQL\**" />
     <Compile Remove="00 CONTACTS\02 INTERFACE\02 CONNECTORS\00 X_Manager\**" />
     <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\01 ListBox\01 Columns\**" />
     <Compile Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02b TextBox_M\**" />
@@ -75,9 +75,9 @@
     <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\00 PERSON\04b GROUP\**" />
     <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\00 PERSON\05 X_NOTE\**" />
     <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\01 GROUP\01 X_DEVICE\05 VCF\**" />
-    <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\Constants\**" />
-    <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\Entity\**" />
-    <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\SQL\**" />
+    <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\02 TAGS\Constants\**" />
+    <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\02 TAGS\Entity\**" />
+    <EmbeddedResource Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\02 TAGS\SQL\**" />
     <EmbeddedResource Remove="00 CONTACTS\02 INTERFACE\02 CONNECTORS\00 X_Manager\**" />
     <EmbeddedResource Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\01 ListBox\01 Columns\**" />
     <EmbeddedResource Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02b TextBox_M\**" />
@@ -123,9 +123,9 @@
     <None Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\00 PERSON\04b GROUP\**" />
     <None Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\00 PERSON\05 X_NOTE\**" />
     <None Remove="00 CONTACTS\01 LOCAL\02 SECONDARY\01 GROUP\01 X_DEVICE\05 VCF\**" />
-    <None Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\Constants\**" />
-    <None Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\Entity\**" />
-    <None Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\SQL\**" />
+    <None Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\02 TAGS\Constants\**" />
+    <None Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\02 TAGS\Entity\**" />
+    <None Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\02 TAGS\SQL\**" />
     <None Remove="00 CONTACTS\02 INTERFACE\02 CONNECTORS\00 X_Manager\**" />
     <None Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\01 ListBox\01 Columns\**" />
     <None Remove="00 CONTACTS\02 INTERFACE\03 CONTROLS\01 ADDRESS\02b TextBox_M\**" />
@@ -249,8 +249,8 @@
 
   <ItemGroup>
     <None Remove="00 CONTACTS\00 GLOBAL\06 TOOLS\TxtMsgs.txt" />
-    <None Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\Code Assistor, TAGS.xlsm" />
-    <None Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\Tdf_Tags details.txt" />
+    <None Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\02 TAGS\Code Assistor, TAGS.xlsm" />
+    <None Remove="00 CONTACTS\01 LOCAL\03 TERTIARY\02 TAGS\Tdf_Tags details.txt" />
     <None Remove="2023.05.20.0000 TEST VCF Builder.accdb" />
     <None Remove="patch.diff" />
   </ItemGroup>
@@ -294,8 +294,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\00 DATABASE\01 WRITE\02 UPDATE\" />
-    <Folder Include="00 CONTACTS\01 LOCAL\03 TERTIARY\05 TAGS\00 DATABASE\02 DELETE\" />
+    <Folder Include="00 CONTACTS\01 LOCAL\03 TERTIARY\02 TAGS\00 DATABASE\01 WRITE\02 UPDATE\" />
+    <Folder Include="00 CONTACTS\01 LOCAL\03 TERTIARY\02 TAGS\00 DATABASE\02 DELETE\" />
     <Folder Include="00 CONTACTS\02 INTERFACE\03 CONTROLS\02 NATION\00 VERTICAL\ComboBox\" />
   </ItemGroup>
 
