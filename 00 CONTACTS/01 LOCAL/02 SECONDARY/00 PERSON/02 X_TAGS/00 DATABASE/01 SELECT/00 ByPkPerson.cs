@@ -31,21 +31,21 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 						TDF_Persons_X_Tags.fk_Person,
 						TDF_Persons_X_Tags.fk_Tag,
 						TDF_Tags.st_TagText,
-						TDF_Persons_X_Tags.st_Notes,
 						TDF_Tags.st_Notes,
+						TDF_Persons_X_Tags.st_Notes,
 						TDF_Tags.is_RootTag
 					FROM
 						TDF_Tags
 						INNER JOIN TDF_Persons_X_Tags ON TDF_Tags.pk_Tag = TDF_Persons_X_Tags.fk_Tag
 					WHERE
-						(((TDF_Persons_X_Tags.fk_Person) = fk_person));
+						(((TDF_Persons_X_Tags.fk_Person) = @fk_person));
 				";
 
 				//___________________________________________________________________________________________________________________________________
 				public ByPkPerson( int fk )
 				{
-					COLUMNS.FK_Person fk_column = new COLUMNS.FK_Person( fk );
-					person_tag_reader = new READER( sql_text, fk_column.DbParameter );
+					COLUMNS.FK_Person fk_person = new COLUMNS.FK_Person( fk );
+					person_tag_reader = new READER( sql_text, fk_person.DbParameter );
 				}
 				//___________________________________________________________________________________________________________________________________
 				public Dictionary<int, BASE_ROW> Execute

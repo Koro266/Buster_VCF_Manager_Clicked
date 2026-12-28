@@ -88,7 +88,6 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 				person_x_tag.Append( new COLUMNS.ST_TagText			( base.GetShortText		( ORDINAL.TagText )			) );
 				person_x_tag.Append( new COLUMNS.ST_TagNote			( base.GetShortText		( ORDINAL.TagNote )			) );
 				person_x_tag.Append( new COLUMNS.ST_X_TagNote		( base.GetShortText		( ORDINAL.X_TagNote )		) );
-				person_x_tag.Append( new COLUMNS.IS_RootTag			( base.GetBoolean		( ORDINAL.RootTag )			) );
 
 				return person_x_tag;
 			}

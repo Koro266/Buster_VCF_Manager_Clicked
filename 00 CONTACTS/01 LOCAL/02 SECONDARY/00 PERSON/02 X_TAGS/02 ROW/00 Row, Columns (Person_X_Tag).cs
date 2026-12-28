@@ -29,7 +29,6 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 		public FIELD.ST_TagText TagText				{ get { return ( FIELD.ST_TagText )			base.GetField( ORDINAL.TagText );			} }
 		public FIELD.ST_TagNote TagNote				{ get { return ( FIELD.ST_TagNote )			base.GetField( ORDINAL.TagNote );			} }
 		public FIELD.ST_X_TagNote X_TagNote			{ get { return ( FIELD.ST_X_TagNote )		base.GetField( ORDINAL.X_TagNote );			} }
-		public FIELD.IS_RootTag RootTag				{ get { return ( FIELD.IS_RootTag )			base.GetField( ORDINAL.RootTag );			} }
 
 		//_______________________________________________________________________________________________________________________________________
 		public PERSON_ROW AttachedPerson

@@ -40,8 +40,8 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 				{
 					base.DbCommand.Parameters.Add( new Column.FK_Person( fk_person ).DbParameter );
 					base.DbCommand.Parameters.Add( new Column.FK_Tag( fk_tag ).DbParameter );
-					base.DbCommand.Parameters.Add( new Column.ST_ExpandedTag( expanded_tag ).DbParameter );
-					base.DbCommand.Parameters.Add( new Column.ST_Note( notes ).DbParameter );
+					//base.DbCommand.Parameters.Add( new Column.ST_ExpandedTag( expanded_tag ).DbParameter );
+					//base.DbCommand.Parameters.Add( new Column.ST_Note( notes ).DbParameter );
 				}
 				//_______________________________________________________________________________________________________________________________
 				/// <summary>

@@ -37,14 +37,14 @@ namespace CONTACTS.LOCAL.TERTIARY.TAG
 		//_______________________________________________________________________________________________________________________________________
 		public static string[] ParameterNames =
 		{
-			"pk_tag",
-			"fk_parenttag",
-			"st_tagtext",
-			"st_notes",
-			"is_selected",
-			"is_roottag",
-			"is_rootchild",
-			"is_directaccess"
+			"@pk_tag",
+			"@fk_parenttag",
+			"@st_tagtext",
+			"@st_notes",
+			"@is_selected",
+			"@is_roottag",
+			"@is_rootchild",
+			"@is_directaccess"
 
 		};
 		//_______________________________________________________________________________________________________________________________________

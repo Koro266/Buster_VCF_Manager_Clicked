@@ -132,11 +132,6 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			set { _TagNodes = value; }
 		}
 		//___________________________________________________________________________________________________________________________________________
-		//private bool Is_TAGS_Node
-		//{
-		//	get { return TagRow.IsRootTag.Value; }
-		//}
-		//___________________________________________________________________________________________________________________________________________
 		private TreeView TagView
 		{
 			get { return tvw_Tags; }
@@ -173,7 +168,6 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		{
 			tbx_PkPerson.Text = PkPersonAsText;
 			tbx_PersonName.Text = Person.NaturalName.AsIs;
-			//tbx_Notes.Text = TagRow.Notes.AsIs;
 		}
 		#endregion
 
@@ -206,7 +200,8 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		{
 			SelectedNode = tvw_Tags.SelectedNode;
 			tbx_SelectedTag.Text = GetFullPathTagText();
-			tbx_Notes.Text = Tag_Nodes.GetPersonXTagNote();
+			TagRow = ( TAG_ROW )SelectedNode.Tag;
+			tbx_Notes.Text = Tag_Nodes.GetPersonXTagNote( PkPerson, PkTag );
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private string GetFullPathTagText()
@@ -247,6 +242,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			XTagRows = new XTAG_SELECT( pk_person ).Execute;
 		}
 		#endregion
+		private const string _NoTagNote = "--";
 
 
 		#region RESPONDERS
@@ -269,6 +265,11 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			set { _TagRow = value; }
 		}
 		//___________________________________________________________________________________________________________________________________________
+		private string NoTagNote
+		{
+			get { return _NoTagNote; }
+		}
+		//___________________________________________________________________________________________________________________________________________
 		private Dictionary<int, TagNode> NodeMap
 		{
 			get { return _NodeMap; }
@@ -287,13 +288,20 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			set { _XTagRows = value; }
 		}
 		//___________________________________________________________________________________________________________________________________________
-		public string GetPersonXTagNote()
+		public string GetPersonXTagNote(int fk_person, int fk_tag)
 		{
-			//XTAG_ROW xtag_row = ( XTAG_ROW )PersonXTags[pk_person_x_tag];
-			//if ( xtag_row != null )
-			//	return xtag_row.Note.AsIs;
-			//else
-				return "--";
+			string retval = NoTagNote;
+
+			foreach ( XTAG_ROW xtag_row in XTagRows.Values )
+			{
+				if ( xtag_row.FkTag.Value == fk_tag )
+				{
+					retval = xtag_row.X_TagNote.AsIs;
+					break;
+				}
+			}
+
+			return retval;
 		}
 		#endregion
 
@@ -317,9 +325,6 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		{
 			TagNode parent_node;
 			TagNode tag_node;
-
-			XTAG_ROW xtag_row = ( XTAG_ROW )XTagRows.[0];
-			//int pk_person_x_tag = XTagRows[0]
 
 			foreach ( BASE_ROW base_row in TagRows.Values )
 			{

@@ -19,7 +19,6 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 			public const int TagText			= 3;
 			public const int TagNote			= 4;
 			public const int X_TagNote			= 5;
-			public const int RootTag			= 6;
 		}
 		//___________________________________________________________________________________________________________________________________		
 		public static int[] OrdinalByValue =
@@ -29,8 +28,7 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 			2,	//FkTag
 			3,	//TagText
 			4,	//TagNote
-			5,	//X_TagNote
-			6	//RootTag
+			5	//X_TagNote
 		};
 		//_______________________________________________________________________________________________________________________________________
 		public static string[] Names =
@@ -40,8 +38,7 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 			"FkTag",
 			"TagText",
 			"TagNote",
-			"X_TagNote",
-			"RootTag"
+			"X_TagNote"
 		};
 		//___________________________________________________________________________________________________________________________________	
 		public static string[] FieldNames =
@@ -51,19 +48,17 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 			"fk_Tag",
 			"st_TagText",
 			"st_Notes",
-			"st_Notes",
-			"is_RootTag"
+			"st_Notes"
 		};
 		//_______________________________________________________________________________________________________________________________________
 		public static string[] ParameterNames =
 		{
-			"pk_person_x_tag",
-			"fk_person",
-			"fk_tag",
-			"st_tagtext",
-			"st_notes",
-			"st_notes",
-			"is_roottag"
+			"@pk_person_x_tag",
+			"@fk_person",
+			"@fk_tag",
+			"@st_tagtext",
+			"@st_notes",
+			"@st_notes"
 		};
 		//_______________________________________________________________________________________________________________________________________
 		public static int[] FieldWidths =
@@ -73,8 +68,7 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 			4,		//FkTag
 			255,	//TagText
 			100,	//TagNote
-			100,	//X_TagNote
-			1		//RootTag
+			100		//X_TagNote
 		};
 		#endregion
 
@@ -89,8 +83,7 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 			new FACTORS(  2, FieldWidths[ 2], FieldNames[ 2], ParameterNames[ 2] ), //FkTag
 			new FACTORS(  3, FieldWidths[ 3], FieldNames[ 3], ParameterNames[ 3] ), //TagText
 			new FACTORS(  4, FieldWidths[ 4], FieldNames[ 4], ParameterNames[ 4] ), //TagNote
-			new FACTORS(  5, FieldWidths[ 5], FieldNames[ 5], ParameterNames[ 5] ), //X_TagNote
-			new FACTORS(  6, FieldWidths[ 6], FieldNames[ 6], ParameterNames[ 6] )  //RootTag
+			new FACTORS(  5, FieldWidths[ 5], FieldNames[ 5], ParameterNames[ 5] )	//X_TagNote
 		};
 		#endregion
 	}

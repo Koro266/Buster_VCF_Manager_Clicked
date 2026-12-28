@@ -26,9 +26,9 @@ namespace CONTACTS.LOCAL.TERTIARY.TAG
 						TDF_Tags.st_TagText,
 						TDF_Tags.st_Notes,
 						TDF_Tags.is_Selected,
-						TDF_Tags.is_DirectAccess,
 						TDF_Tags.is_RootTag,
-						TDF_Tags.is_RootChild 
+						TDF_Tags.is_RootChild,
+						TDF_Tags.is_DirectAccess
 					FROM
 						TDF_Tags;
 				";
