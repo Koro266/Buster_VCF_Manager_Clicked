@@ -23,12 +23,13 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 		{
 		}
 		//_________________________________________________________(_CASTING TYPE_)______________________________________________________________
-		public FIELD.PK_Person_X_Tag PkPerson_X_Tag	{ get { return ( FIELD.PK_Person_X_Tag )	base.GetField( ORDINAL.PkPerson_X_Tag ); } }
-		public FIELD.FK_Person FkPerson				{ get { return ( FIELD.FK_Person )			base.GetField( ORDINAL.FkPerson ); } }
-		public FIELD.FK_Tag FkTag					{ get { return ( FIELD.FK_Tag )				base.GetField( ORDINAL.FkTag ); } }
-		public FIELD.ST_ExpandedTag ExpandedTag		{ get { return ( FIELD.ST_ExpandedTag )		base.GetField( ORDINAL.ExpandedTag ); } }
-		public FIELD.ST_Note Note					{ get { return ( FIELD.ST_Note )			base.GetField( ORDINAL.Note ); } }
-		public FIELD.IS_Selected Selected			{ get { return ( FIELD.IS_Selected )		base.GetField( ORDINAL.Selected ); } }
+		public FIELD.PK_Person_X_Tag PkPerson_X_Tag	{ get { return ( FIELD.PK_Person_X_Tag )	base.GetField( ORDINAL.PkPerson_X_Tag );	} }
+		public FIELD.FK_Person FkPerson				{ get { return ( FIELD.FK_Person )			base.GetField( ORDINAL.FkPerson );			} }
+		public FIELD.FK_Tag FkTag					{ get { return ( FIELD.FK_Tag )				base.GetField( ORDINAL.FkTag );				} }
+		public FIELD.ST_TagText TagText				{ get { return ( FIELD.ST_TagText )			base.GetField( ORDINAL.TagText );			} }
+		public FIELD.ST_TagNote TagNote				{ get { return ( FIELD.ST_TagNote )			base.GetField( ORDINAL.TagNote );			} }
+		public FIELD.ST_X_TagNote X_TagNote			{ get { return ( FIELD.ST_X_TagNote )		base.GetField( ORDINAL.X_TagNote );			} }
+		public FIELD.IS_RootTag RootTag				{ get { return ( FIELD.IS_RootTag )			base.GetField( ORDINAL.RootTag );			} }
 
 		//_______________________________________________________________________________________________________________________________________
 		public PERSON_ROW AttachedPerson

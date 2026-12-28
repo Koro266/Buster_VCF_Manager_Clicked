@@ -30,13 +30,15 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 						TDF_Persons_X_Tags.pk_Person_X_Tag,
 						TDF_Persons_X_Tags.fk_Person,
 						TDF_Persons_X_Tags.fk_Tag,
-						TDF_Persons_X_Tags.st_ExpandedTag,
+						TDF_Tags.st_TagText,
 						TDF_Persons_X_Tags.st_Notes,
-						TDF_Persons_X_Tags.is_Selected
+						TDF_Tags.st_Notes,
+						TDF_Tags.is_RootTag
 					FROM
-						TDF_Persons_X_Tags 
+						TDF_Tags
+						INNER JOIN TDF_Persons_X_Tags ON TDF_Tags.pk_Tag = TDF_Persons_X_Tags.fk_Tag
 					WHERE
-						(((TDF_Persons_X_Tags.fk_Person) = @fk_person));
+						(((TDF_Persons_X_Tags.fk_Person) = fk_person));
 				";
 
 				//___________________________________________________________________________________________________________________________________

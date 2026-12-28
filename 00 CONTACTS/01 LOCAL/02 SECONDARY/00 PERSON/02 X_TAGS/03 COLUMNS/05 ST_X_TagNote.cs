@@ -15,21 +15,21 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 	public partial class Column
 	{
 		//___________________________________________________________________________________________________________________________________________
-		public class ST_ExpandedTag : SHORT_TXT
+		public class ST_X_TagNote : SHORT_TXT
 		{
 			#region DECLARATIONS
-			private static FACTORS column_factors = CONST.Factors[ORDINAL.ExpandedTag];
+			private static FACTORS column_factors = CONST.Factors[ORDINAL.X_TagNote];
 			private NULL_TEXT type_null_pair;
 			#endregion
 
 
 			#region CONSTRUCTORS
 			//_______________________________________________________________________________________________________________________________________
-			public ST_ExpandedTag( string value ) : base( value )
+			public ST_X_TagNote( string value ) : base( value )
 			{
 			}
 			//_______________________________________________________________________________________________________________________________________
-			public ST_ExpandedTag( NULL_TEXT tnp ) : base( tnp )
+			public ST_X_TagNote( NULL_TEXT tnp ) : base( tnp )
 			{
 				type_null_pair = tnp;
 			}

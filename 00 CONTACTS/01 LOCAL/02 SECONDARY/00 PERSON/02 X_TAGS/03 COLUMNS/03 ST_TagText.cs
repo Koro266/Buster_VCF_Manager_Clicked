@@ -1,8 +1,8 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 using System.Data.OleDb;
 //GLOBAL
-using BOOL		= CONTACTS.GLOBAL.DATABASE.COLUMN.True_False;
-using NULL_BOOL = CONTACTS.GLOBAL.DATABASE.COLUMN.TypeNullPair<bool>;
+using SHORT_TXT = CONTACTS.GLOBAL.DATABASE.COLUMN.Short_Text;
+using NULL_TEXT = CONTACTS.GLOBAL.DATABASE.COLUMN.TypeNullPair<string>;
 using FACTORS	= CONTACTS.GLOBAL.TOOLS.ColumnFactors;
 //LOCAL
 using CONST		= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Constants;
@@ -15,21 +15,21 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 	public partial class Column
 	{
 		//___________________________________________________________________________________________________________________________________________
-		public class IS_Selected : BOOL
+		public class ST_TagText : SHORT_TXT
 		{
 			#region DECLARATIONS
-			private static FACTORS _columnFactors = CONST.Factors[ORDINAL.Selected];
-			private NULL_BOOL type_null_pair;
+			private static FACTORS column_factors = CONST.Factors[ORDINAL.TagText];
+			private NULL_TEXT type_null_pair;
 			#endregion
 
 
 			#region CONSTRUCTORS
 			//_______________________________________________________________________________________________________________________________________
-			public IS_Selected( bool value ) : base( value )
+			public ST_TagText( string value ) : base( value )
 			{
 			}
 			//_______________________________________________________________________________________________________________________________________
-			public IS_Selected( NULL_BOOL tnp ) : base( tnp )
+			public ST_TagText( NULL_TEXT tnp ) : base( tnp )
 			{
 				type_null_pair = tnp;
 			}
@@ -38,19 +38,47 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 
 			#region METHODS
 			//_______________________________________________________________________________________________________________________________________
-			public FACTORS ColumnFactors
+			public FACTORS Factors
 			{
-				get { return _columnFactors; }
+				get { return column_factors; }
 			}
 			//_______________________________________________________________________________________________________________________________________
 			public int Ordinal
 			{
-				get { return ColumnFactors.Ordinal; }
+				get { return Factors.Ordinal; }
 			}
 			//_______________________________________________________________________________________________________________________________________
 			override public string ToString()
 			{
 				return base.Value.ToString();
+			}
+			#endregion
+
+
+			#region EXTENSIONS
+			//___________________________________________________________________________________________________________________________________
+			/// <summary>
+			/// Returns the value that is displayed in a TextBox.
+			/// </summary>
+			override public string TextboxValue
+			{
+				get { return base.AsString; }
+			}
+			//___________________________________________________________________________________________________________________________________
+			/// <summary>
+			/// Returns PkPerson.AsString.
+			/// </summary>
+			override public string VcfValue
+			{
+				get { return base.AsString; }
+			}
+			//___________________________________________________________________________________________________________________________________________
+			/// <summary>
+			/// Returns true because this field is a primary key.
+			/// </summary>
+			override public bool IsVcfValue
+			{
+				get { return true; }
 			}
 			#endregion
 
@@ -62,8 +90,8 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 				get
 				{
 					OleDbParameter parameter = base.DbParameter;
-					parameter.ParameterName = ColumnFactors.ParameterName;
-					parameter.Size = ColumnFactors.FieldWidth;
+					parameter.ParameterName = Factors.ParameterName;
+					parameter.Size = Factors.FieldWidth;
 					return parameter;
 				}
 			}
