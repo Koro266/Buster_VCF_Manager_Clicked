@@ -1,6 +1,6 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
-using CONTACTS.GLOBAL.DATABASE.ROW;
+using System.Reflection.PortableExecutable;
 using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 using MESSENGER		= CONTACTS.GLOBAL.TOOLS.Messenger;
 //LOCAL:PERSON
@@ -9,9 +9,11 @@ using PERSON_SELECT = CONTACTS.LOCAL.PRIMARY.PERSON.Database.Select;
 //LOCAL:TAGS
 using TAG_ROW		= CONTACTS.LOCAL.TERTIARY.TAG.Row;
 using TAG_SELECT	= CONTACTS.LOCAL.TERTIARY.TAG.Database.Select;
-//LOCAL:XTAGS
+//INTERFACE
+using TVW_TAGS		= CONTACTS.INTERFACE.CONTROLS.TAG.TREEVIEW.TreeViewTags;
 using XTAG_DELETE	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Database.Delete.ByPkValue;
 using XTAG_INSERT	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Database.Insert.Person_X_Tag;
+//LOCAL:XTAGS
 using XTAG_ROW		= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Row;
 using XTAG_SELECT	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Database.Select.ByPkPerson;
 
@@ -22,6 +24,8 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 	public partial class Person_X_Tags : Form
 	{
 		#region DECLARATIONS
+		private TVW_TAGS _TreeViewTags;
+
 		private PERSON_ROW _PersonRow;
 		private TAG_ROW _TagRow;
 
@@ -47,21 +51,25 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		public Person_X_Tags()
 		{
 			InitializeComponent();
-			Person = new PERSON_SELECT.DefaultPerson().Execute;
-			_TagNodes = new TagNodes( tvw_Tags, PkPerson );
-			_Messenger = new MESSENGER( this.tbx_Messages );
-
-			ReLoad();
+			InitialiseForm( new PERSON_SELECT.DefaultPerson().Execute );
 		}
 		//___________________________________________________________________________________________________________________________________________________
 		public Person_X_Tags( PERSON_ROW person_row )
 		{
 			InitializeComponent();
+			InitialiseForm( person_row );
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void InitialiseForm( PERSON_ROW person_row )
+		{
 			Person = person_row;
+
+			_TreeViewTags = new TVW_TAGS( this.tvw_Tags );
 			_TagNodes = new TagNodes( tvw_Tags, PkPerson );
 			_Messenger = new MESSENGER( this.tbx_Messages );
 
 			ReLoad();
+
 		}
 		#endregion
 
@@ -72,6 +80,23 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		{
 			get { return _PersonRow; }
 			set { _PersonRow = value; }
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private int PkPerson
+		{
+			get { return Person.PkPerson.Value; }
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private TAG_ROW TagRow
+		{
+			get { return _TagRow; }
+			set { _TagRow = value; }
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private TagNodes Tag_Nodes
+		{
+			get { return _TagNodes; }
+			set { _TagNodes = value; }
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private TAG_ROW SelectedTag
@@ -100,11 +125,6 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			set { tbx_SelectedTag.Text = value; }
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private int PkPerson
-		{
-			get { return Person.PkPerson.Value; }
-		}
-		//___________________________________________________________________________________________________________________________________________
 		private int PkTag
 		{
 			get { return TagRow.PkTag.Value; }
@@ -118,18 +138,6 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		private MESSENGER Messenger
 		{
 			get { return _Messenger; }
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private TAG_ROW TagRow
-		{
-			get { return _TagRow; }
-			set { _TagRow = value; }
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private TagNodes Tag_Nodes
-		{
-			get { return _TagNodes; }
-			set { _TagNodes = value; }
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private TreeView TagView
@@ -233,6 +241,11 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		#endregion
 
 
+		#region CONSTANTS
+		private const string _NoTagNote = "--";
+		#endregion
+
+
 		#region CONSTRUCTORS
 		//___________________________________________________________________________________________________________________________________________________
 		public TagNodes( TreeView tvw_tags, int pk_person )
@@ -242,7 +255,6 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			XTagRows = new XTAG_SELECT( pk_person ).Execute;
 		}
 		#endregion
-		private const string _NoTagNote = "--";
 
 
 		#region RESPONDERS

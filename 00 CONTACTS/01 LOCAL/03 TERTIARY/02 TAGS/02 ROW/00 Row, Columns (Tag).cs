@@ -12,6 +12,13 @@ namespace CONTACTS.LOCAL.TERTIARY.TAG
 	//___________________________________________________________________________________________________________________________________________
 	public partial class Row : BASE_ROW
 	{
+		#region CONSTANTS
+		private const int RootPk = 1;
+		private const string zeros = "000";
+		private const string prefix = "NodeKey_";
+		#endregion
+
+
 		//_______________________________________________________________________________________________________________________________________
 		public Row() : base( CONST.ColumnCount )
 		{ }
@@ -25,5 +32,14 @@ namespace CONTACTS.LOCAL.TERTIARY.TAG
 		public FIELD.IS_RootTag			IsRootTag		{ get { return ( FIELD.IS_RootTag )			base.GetField( ORDINAL.RootTag ); } }
 		public FIELD.IS_RootChild		IsRootChild		{ get { return ( FIELD.IS_RootChild )		base.GetField( ORDINAL.RootChild ); } }
 		public FIELD.IS_DirectAccess	IsDirectAccess	{ get { return ( FIELD.IS_DirectAccess )	base.GetField( ORDINAL.DirectAccess ); } }
+		//_______________________________________________________________________________________________________________________________________
+		public string NodeName
+		{
+			get
+			{
+				string prefixed = zeros + PkTag.AsString;
+				return prefix + prefixed[^3..]; ;
+			}
+		}
 	}
 }
