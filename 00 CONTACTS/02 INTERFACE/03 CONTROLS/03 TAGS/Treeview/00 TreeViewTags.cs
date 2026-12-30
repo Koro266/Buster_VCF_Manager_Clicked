@@ -1,13 +1,14 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
-using CONTACTS.INTERFACE.CONNECTORS;
+using static CONTACTS.LOCAL.TERTIARY.TAG.Column;
 using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow ;
+using TAG_NODE		= CONTACTS.INTERFACE.CONTROLS.TREEVIEW.TAG.TagNode;
+using TAG_NODES		= CONTACTS.INTERFACE.CONTROLS.TREEVIEW.TAG.TagNodes;
 //LOCAL
 using TAG_ROW		= CONTACTS.LOCAL.TERTIARY.TAG.Row;
 using TAG_SELECT	= CONTACTS.LOCAL.TERTIARY.TAG.Database.Select;
 //INTERFACE
 using TVW_CONTROL	= CONTACTS.INTERFACE.CONTROLS.TreeViewControl;
-using TAG_NODE		= CONTACTS.INTERFACE.CONTROLS.TREEVIEW.TAG.TagNode;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONTROLS.TREEVIEW.TAG
@@ -16,72 +17,40 @@ namespace CONTACTS.INTERFACE.CONTROLS.TREEVIEW.TAG
 	public partial class TreeViewTags : TVW_CONTROL
 	{
 		#region DECLARATIONS
-		private Dictionary<int, BASE_ROW> _TagRows;
+		private TAG_NODES _TagNodes;
 		#endregion
 
 
 		#region CONSTRUCTOR
 		//___________________________________________________________________________________________________________________________________________
-		public TreeViewTags( TreeView tree_view ) : base( tree_view )
+		public TreeViewTags( TreeView tree_view)  : base( tree_view )
 		{
-			TagRows = new TAG_SELECT.AllTags().Execute;
-			DisplayTags();
+			TagNodes = new TAG_NODES( TreeViewControl );
 		}
 		#endregion
 
 
 		#region RESPONDERS
 		//___________________________________________________________________________________________________________________________________________
-		/// <summary>
-		/// Returns the TreeView control.
-		/// </summary>
-		private TreeView TagTreeView
+		public TreeView TreeViewControl
 		{
 			get { return base.GetControl; }
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private Dictionary<int, BASE_ROW> TagRows
+		private TAG_NODES TagNodes
 		{
-			get { return _TagRows; }
-			set { _TagRows = value; }
+			get { return _TagNodes; }
+			set { _TagNodes = value; }
 		}
-		#endregion
-
-
-		#region METHODS
 		//___________________________________________________________________________________________________________________________________________
-		protected void DisplayTags( )
+		public void DisplayTags()
 		{
-			TagTreeView.BeginUpdate();
-			TagTreeView.Nodes.Clear();
+			TreeViewControl.BeginUpdate();
+			TreeViewControl.Nodes.Clear();
 
-			//Dictionary<int, TagNode> node_map = Tag_Nodes.ConstructNodeMap();
-			//Tag_Nodes.ConstructTagNodes( tag_rows, node_map );
-			//Tag_Nodes.AssociatePersonXTags();
-			//Tag_Nodes.HighlitePersonTags();
+			TagNodes.DisplayTags();
 
-			//node_map[1].TagTreeNode.Expand();
-
-			TagTreeView.EndUpdate();
-
-			//foreach ( BASE_ROW base_row in base_rows.Values )
-			//{
-			//	TAG_ROW tag_row = ( TAG_ROW )base_row;
-			//}
-		}
-		//___________________________________________________________________________________________________________________________________________________
-		public Dictionary<int, TagNode> ConstructNodeMap()
-		{
-			//_NodeMap = new Dictionary<int, TagNode>( TagRows.Count() );
-
-			//foreach ( BASE_ROW base_row in TagRows.Values )
-			//{
-			//	TagNode tag_node = new TagNode( ( TAG_ROW )base_row );
-			//	_NodeMap[tag_node.Index] = tag_node;
-			//}
-
-			//return _NodeMap;
-			return null;
+			TreeViewControl.EndUpdate();
 		}
 		#endregion
 	}

@@ -26,7 +26,7 @@ namespace CONTACTS.GLOBAL.TOOLS
 		};
 
 #if DEBUG
-		private static StartupForm startup_Interface = StartupForm.Person;
+		private static StartupForm startup_Interface = StartupForm.Person_X_Tags;
 #else
 		private static StartupForm startup_Interface = StartupForm.Overseer;
 #endif

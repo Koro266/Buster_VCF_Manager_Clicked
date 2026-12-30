@@ -1,12 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-
-
-//___________________________________________________________________________________________________________________________________________________
+﻿//___________________________________________________________________________________________________________________________________________________
 //LOCAL:TAGS
 using TAG_ROW = CONTACTS.LOCAL.TERTIARY.TAG.Row;
 
@@ -49,6 +41,22 @@ namespace CONTACTS.INTERFACE.CONTROLS.TREEVIEW.TAG
 		public TAG_ROW TagRow
 		{
 			get { return _TagRow; }
+		}
+		//___________________________________________________________________________________________________________________________________________________
+		/// <summary>
+		/// Gets the PkTag of this TagNode (TagRow).
+		/// </summary>
+		public int Index
+		{
+			get { return _TagRow.PkTag.Value; }
+		}
+		//___________________________________________________________________________________________________________________________________________________
+		/// <summary>
+		///Contrives a tag name by 'TAG_' + the PK of the tag row.
+		/// </summary>
+		public string Name
+		{
+			get { return TagRow.NodeName; }
 		}
 		//___________________________________________________________________________________________________________________________________________________
 		/// <summary>
