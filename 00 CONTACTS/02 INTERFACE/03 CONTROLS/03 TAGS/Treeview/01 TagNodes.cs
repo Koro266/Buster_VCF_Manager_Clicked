@@ -9,7 +9,8 @@ using PERSON_SELECT = CONTACTS.LOCAL.PRIMARY.PERSON.Database.Select;
 using TAG_ROW		= CONTACTS.LOCAL.TERTIARY.TAG.Row;
 using TAG_SELECT	= CONTACTS.LOCAL.TERTIARY.TAG.Database.Select;
 //INTERFACE
-using TVW_TAGS		= CONTACTS.INTERFACE.CONTROLS.TAG.TREEVIEW.TreeViewTags;
+using TVW_TAGS		= CONTACTS.INTERFACE.CONTROLS.TREEVIEW.TAG.TreeViewTags;
+using TAG_NODE		= CONTACTS.INTERFACE.CONTROLS.TREEVIEW.TAG.TagNode;
 using XTAG_DELETE	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Database.Delete.ByPkValue;
 using XTAG_INSERT	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Database.Insert.Person_X_Tag;
 //LOCAL:XTAGS
@@ -17,7 +18,7 @@ using XTAG_ROW		= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Row;
 using XTAG_SELECT	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Database.Select.ByPkPerson;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.INTERFACE.CONTROLS.TAG.TREEVIEW
+namespace CONTACTS.INTERFACE.CONTROLS.TREEVIEW.TAG
 {
 	public class TagNodes
 	{
@@ -28,7 +29,7 @@ namespace CONTACTS.INTERFACE.CONTROLS.TAG.TREEVIEW
 
 		private Dictionary<int, BASE_ROW> _TagRows;
 		private Dictionary<int, BASE_ROW> _XTagRows;
-		private Dictionary<int, TagNode> _NodeMap;
+		private Dictionary<int, TAG_NODE> _NodeMap;
 		#endregion
 
 
@@ -117,17 +118,17 @@ namespace CONTACTS.INTERFACE.CONTROLS.TAG.TREEVIEW
 
 			foreach ( BASE_ROW base_row in TagRows.Values )
 			{
-				TagNode tag_node = new TagNode( ( TAG_ROW )base_row );
+				TAG_NODE tag_node = new TAG_NODE( ( TAG_ROW )base_row );
 				//_NodeMap[tag_node.Index] = tag_node;
 			}
 
 			return _NodeMap;
 		}
 		//___________________________________________________________________________________________________________________________________________________
-		public void ConstructTagNodes( Dictionary<int, BASE_ROW> tag_rows, Dictionary<int, TagNode> node_map )
+		public void ConstructTagNodes( Dictionary<int, BASE_ROW> tag_rows, Dictionary<int, TAG_NODE> node_map )
 		{
-			TagNode parent_node;
-			TagNode tag_node;
+			TAG_NODE parent_node;
+			TAG_NODE tag_node;
 
 			foreach ( BASE_ROW base_row in TagRows.Values )
 			{
@@ -136,7 +137,7 @@ namespace CONTACTS.INTERFACE.CONTROLS.TAG.TREEVIEW
 				int primary_key = tag_row.PkTag.Value;
 				int parent_key = tag_row.FkParentTag.Value;
 
-				tag_node = ( TagNode )NodeMap[primary_key];
+				tag_node = ( TAG_NODE )NodeMap[primary_key];
 				//tag_node.TagTreeNode = new TreeNode( tag_row.TagText.AsIs );
 
 				if ( tag_node.IsRootNode )
@@ -155,12 +156,12 @@ namespace CONTACTS.INTERFACE.CONTROLS.TAG.TREEVIEW
 		public void AssociatePersonXTags()
 		{
 			XTAG_ROW xtag_row;
-			TagNode tag_node;
+			TAG_NODE tag_node;
 
 			foreach ( BASE_ROW base_row in XTagRows.Values )
 			{
 				xtag_row = ( XTAG_ROW )base_row;
-				tag_node = ( TagNode )NodeMap[xtag_row.FkTag.Value];
+				tag_node = ( TAG_NODE )NodeMap[xtag_row.FkTag.Value];
 				//tag_node.X_TagRow = xtag_row;
 			}
 		}
@@ -169,12 +170,12 @@ namespace CONTACTS.INTERFACE.CONTROLS.TAG.TREEVIEW
 		{
 			TreeNode tree_node;
 			XTAG_ROW xtag_row;
-			TagNode tag_node;
+			TAG_NODE tag_node;
 
 			foreach ( BASE_ROW base_row in XTagRows.Values )
 			{
 				xtag_row = ( XTAG_ROW )base_row;
-				tag_node = ( TagNode )_NodeMap[xtag_row.FkTag.Value];
+				tag_node = ( TAG_NODE )_NodeMap[xtag_row.FkTag.Value];
 				tree_node = tag_node.TagTreeNode;
 
 				do

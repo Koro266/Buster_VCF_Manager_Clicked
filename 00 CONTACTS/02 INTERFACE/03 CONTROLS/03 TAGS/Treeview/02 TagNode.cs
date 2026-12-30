@@ -11,7 +11,7 @@ using System.Windows.Forms;
 using TAG_ROW = CONTACTS.LOCAL.TERTIARY.TAG.Row;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.INTERFACE.CONTROLS.TAG.TREEVIEW
+namespace CONTACTS.INTERFACE.CONTROLS.TREEVIEW.TAG
 {
 	//___________________________________________________________________________________________________________________________________________________
 	public class TagNode

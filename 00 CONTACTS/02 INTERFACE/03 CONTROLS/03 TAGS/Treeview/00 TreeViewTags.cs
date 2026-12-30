@@ -7,10 +7,10 @@ using TAG_ROW		= CONTACTS.LOCAL.TERTIARY.TAG.Row;
 using TAG_SELECT	= CONTACTS.LOCAL.TERTIARY.TAG.Database.Select;
 //INTERFACE
 using TVW_CONTROL	= CONTACTS.INTERFACE.CONTROLS.TreeViewControl;
-using TAG_NODE		= CONTACTS.INTERFACE.CONTROLS.TAG.TREEVIEW.TagNode;
+using TAG_NODE		= CONTACTS.INTERFACE.CONTROLS.TREEVIEW.TAG.TagNode;
 
 //___________________________________________________________________________________________________________________________________________________
-namespace CONTACTS.INTERFACE.CONTROLS.TAG.TREEVIEW
+namespace CONTACTS.INTERFACE.CONTROLS.TREEVIEW.TAG
 {
 	//_______________________________________________________________________________________________________________________________________________
 	public partial class TreeViewTags : TVW_CONTROL

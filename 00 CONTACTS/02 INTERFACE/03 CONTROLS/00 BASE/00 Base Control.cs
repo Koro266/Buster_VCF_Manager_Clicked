@@ -6,7 +6,6 @@ using SUB_ITEM		= System.Windows.Forms.ListViewItem.ListViewSubItem;
 using VIEW_TYPE		= System.Windows.Forms.View;
 //GLOBAL
 using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
-using TAG_NODE		= CONTACTS.INTERFACE.CONTROLS.TAG.TREEVIEW.TagNode;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONTROLS
