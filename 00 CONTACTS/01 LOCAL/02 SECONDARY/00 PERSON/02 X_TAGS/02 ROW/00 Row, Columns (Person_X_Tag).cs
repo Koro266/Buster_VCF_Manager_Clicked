@@ -18,6 +18,11 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 	//___________________________________________________________________________________________________________________________________________
 	public partial class Row : BASE_ROW
 	{
+		#region CONSTANTS
+		private const string zeros = "000";
+		private const string prefix = "NodeKey_";
+		#endregion
+
 		//_______________________________________________________________________________________________________________________________________
 		public Row() : base( CONST.ColumnCount )
 		{
@@ -39,6 +44,15 @@ namespace CONTACTS.LOCAL.SECONDARY.PERSON.XTAG
 		public TAG_ROW AttachedTag
 		{
 			get { return new TAG_SELECT.ByPkTag( FkTag.Value ).Execute; }
+		}
+		//_______________________________________________________________________________________________________________________________________
+		public string NodeName
+		{
+			get
+			{
+				string prefixed = zeros + FkTag.AsString;
+				return prefix + prefixed[^3..]; ;
+			}
 		}
 	}
 }

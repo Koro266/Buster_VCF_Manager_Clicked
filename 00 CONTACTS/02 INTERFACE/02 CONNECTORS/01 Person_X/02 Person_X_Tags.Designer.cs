@@ -52,6 +52,9 @@
 			mnu_DirectAccess_Person_X_Tag = new ToolStripMenuItem();
 			mnu_GenderMale = new ToolStripMenuItem();
 			mnu_GenderFemale = new ToolStripMenuItem();
+			mnu_StTsConnection = new ToolStripMenuItem();
+			mnu_StTs_BaptismRite = new ToolStripMenuItem();
+			mnu_Archive_Deceased = new ToolStripMenuItem();
 			grp_Person = new GroupBox();
 			grp_Tags = new GroupBox();
 			grp_SelectedTag = new GroupBox();
@@ -238,7 +241,7 @@
 			// 
 			// mnu_DirectAccess_Person_X_Tag
 			// 
-			mnu_DirectAccess_Person_X_Tag.DropDownItems.AddRange( new ToolStripItem[] { mnu_GenderMale, mnu_GenderFemale } );
+			mnu_DirectAccess_Person_X_Tag.DropDownItems.AddRange( new ToolStripItem[] { mnu_GenderMale, mnu_GenderFemale, mnu_StTsConnection, mnu_StTs_BaptismRite, mnu_Archive_Deceased } );
 			mnu_DirectAccess_Person_X_Tag.Name = "mnu_DirectAccess_Person_X_Tag";
 			mnu_DirectAccess_Person_X_Tag.Size = new Size( 101, 21 );
 			mnu_DirectAccess_Person_X_Tag.Text = "Direct Access";
@@ -246,14 +249,37 @@
 			// mnu_GenderMale
 			// 
 			mnu_GenderMale.Name = "mnu_GenderMale";
-			mnu_GenderMale.Size = new Size( 180, 22 );
-			mnu_GenderMale.Text = "Gender:Male";
+			mnu_GenderMale.Size = new Size( 195, 22 );
+			mnu_GenderMale.Text = "Gender: Male";
+			mnu_GenderMale.Click +=  mnu_GenderMale_Click ;
 			// 
 			// mnu_GenderFemale
 			// 
 			mnu_GenderFemale.Name = "mnu_GenderFemale";
-			mnu_GenderFemale.Size = new Size( 180, 22 );
-			mnu_GenderFemale.Text = "Gender:Female";
+			mnu_GenderFemale.Size = new Size( 195, 22 );
+			mnu_GenderFemale.Text = "Gender: Female";
+			mnu_GenderFemale.Click +=  mnu_GenderFemale_Click ;
+			// 
+			// mnu_StTsConnection
+			// 
+			mnu_StTsConnection.Name = "mnu_StTsConnection";
+			mnu_StTsConnection.Size = new Size( 195, 22 );
+			mnu_StTsConnection.Text = "St T's: Connection";
+			mnu_StTsConnection.Click +=  mnu_StTsConnection_Click ;
+			// 
+			// mnu_StTs_BaptismRite
+			// 
+			mnu_StTs_BaptismRite.Name = "mnu_StTs_BaptismRite";
+			mnu_StTs_BaptismRite.Size = new Size( 195, 22 );
+			mnu_StTs_BaptismRite.Text = "St T's: Baptism Rite";
+			mnu_StTs_BaptismRite.Click +=  mnu_StTs_BaptismRite_Click ;
+			// 
+			// mnu_Archive_Deceased
+			// 
+			mnu_Archive_Deceased.Name = "mnu_Archive_Deceased";
+			mnu_Archive_Deceased.Size = new Size( 195, 22 );
+			mnu_Archive_Deceased.Text = "Archive: Deceased";
+			mnu_Archive_Deceased.Click +=  mnu_Archive_Deceased_Click ;
 			// 
 			// Person_X_Tags
 			// 
@@ -308,5 +334,8 @@
 		private ToolStripMenuItem mnu_DirectAccess_Person_X_Tag;
 		private ToolStripMenuItem mnu_GenderMale;
 		private ToolStripMenuItem mnu_GenderFemale;
+		private ToolStripMenuItem mnu_StTsConnection;
+		private ToolStripMenuItem mnu_StTs_BaptismRite;
+		private ToolStripMenuItem mnu_Archive_Deceased;
 	}
 }

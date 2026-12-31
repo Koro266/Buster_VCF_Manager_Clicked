@@ -1,22 +1,19 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
-using CONTACTS.INTERFACE.CONTROLS.TREEVIEW.TAG;
-using System.Reflection.PortableExecutable;
 using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 using MESSENGER		= CONTACTS.GLOBAL.TOOLS.Messenger;
 //LOCAL:PERSON
 using PERSON_ROW	= CONTACTS.LOCAL.PRIMARY.PERSON.Row;
 using PERSON_SELECT = CONTACTS.LOCAL.PRIMARY.PERSON.Database.Select;
-//LOCAL:TAGS
-using TAG_ROW		= CONTACTS.LOCAL.TERTIARY.TAG.Row;
-using TAG_SELECT	= CONTACTS.LOCAL.TERTIARY.TAG.Database.Select;
-//INTERFACE
-using TVW_TAGS		= CONTACTS.INTERFACE.CONTROLS.TREEVIEW.TAG.TreeViewTags;
-using XTAG_DELETE	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Database.Delete.ByPkValue;
-using XTAG_INSERT	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Database.Insert.Person_X_Tag;
 //LOCAL:XTAGS
 using XTAG_ROW		= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Row;
 using XTAG_SELECT	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Database.Select.ByPkPerson;
+using XTAG_DELETE	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Database.Delete.ByPkValue;
+using XTAG_INSERT	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Database.Insert.Person_X_Tag;
+//LOCAL:TAGS
+using TAG_ROW		= CONTACTS.LOCAL.TERTIARY.TAG.Row;
+//INTERFACE
+using TVW_TAGS		= CONTACTS.INTERFACE.CONTROLS.TREEVIEW.TAG.TreeViewTags;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONNECTORS
@@ -26,24 +23,29 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 	{
 		#region DECLARATIONS
 		private TVW_TAGS _TreeViewTags;
-
-		private PERSON_ROW _PersonRow;
 		private TAG_ROW _TagRow;
-
-		//private TagNodes _TagNodes;
+		private PERSON_ROW _PersonRow;
+		private Dictionary<int, BASE_ROW> _XTagRows;
 		private TreeNode _SelectedNode;
-
 		private static MESSENGER _Messenger;
 		#endregion
 
 
 		#region CONSTANTS
-		private const string ConnectSucceeds = "INSERT succeeded.";
-		private const string ConnectFails = "INSERT failed.";
-		private const string DisconnectSucceeds = "DELETE succeeded.";
-		private const string DisconnectFails = "DELETE failed.";
-		private const string DoubleBackSlash = "\\";
-		private const string Separator = " > ";
+		private const string	 InsertSucceeds		= "INSERT succeeded.";
+		private const string	 InsertFails		= "INSERT failed.";
+		private const string	 DeleteSucceeds		= "DELETE succeeded.";
+		private const string	 DeleteFails		= "DELETE failed.";
+		private const string	 DoubleBackSlash	= "\\";
+		private const string	 Separator			= " > ";
+		private const string	 TAGS				= "TAGS";
+		private const string	 NoTagNote			= "--";
+
+		private const int		 PkMale				= 41;
+		private const int		 PkFemale			= 42;
+		private const int		 PkConnected		= 22;
+		private const int		 PkBaptism			= 37;
+		private const int		 PkDeceased			= 90;
 		#endregion
 
 
@@ -66,10 +68,10 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			Person = person_row;
 
 			_TreeViewTags = new TVW_TAGS( this.tvw_Tags );
+			_XTagRows = new XTAG_SELECT( Person.PkPerson.Value ).Execute;
 			_Messenger = new MESSENGER( this.tbx_Messages );
 
 			ReLoad();
-
 		}
 		#endregion
 
@@ -134,24 +136,43 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			get { return _Messenger; }
 		}
 		//___________________________________________________________________________________________________________________________________________
+		/// <summary>
+		/// Returns the 'Tags' wrapper for the TreeView.
+		/// </summary>
+		private TVW_TAGS TreeViewTags
+		{
+			get { return _TreeViewTags; }
+		}
+		//___________________________________________________________________________________________________________________________________________
+		/// <summary>
+		/// Returns the underlying TreeView control.
+		/// </summary>
 		private TreeView TagView
 		{
 			get { return TreeViewTags.TreeViewControl; }
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private TVW_TAGS TreeViewTags
+		private Dictionary<int, BASE_ROW> XTagRows
 		{
-			get { return _TreeViewTags; }
+			get { return _XTagRows; }
+			set { _XTagRows = value; }
 		}
 		#endregion
 
 
-		#region DISPLAY TREE/PERSON
+		#region DISPLAY PERSON
 		//___________________________________________________________________________________________________________________________________________________
 		private void ReLoad()
 		{
 			DisplayPerson();
+			RefreshPersonXTags();
 			LoadTreeView();
+		}
+		//___________________________________________________________________________________________________________________________________________________
+		private void DisplayPerson()
+		{
+			tbx_PkPerson.Text = PkPersonAsText;
+			tbx_PersonName.Text = Person.NaturalName.AsIs;
 		}
 		//___________________________________________________________________________________________________________________________________________________
 		private void LoadTreeView()
@@ -160,112 +181,24 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 			HighlitePersonTags();
 		}
 		//___________________________________________________________________________________________________________________________________________________
-		private void DisplayPerson()
-		{
-			tbx_PkPerson.Text = PkPersonAsText;
-			tbx_PersonName.Text = Person.NaturalName.AsIs;
-		}
-		#endregion
-		//___________________________________________________________________________________________________________________________________________________
 		private void HighlitePersonTags()
 		{
 			TreeNode tree_node;
 			XTAG_ROW xtag_row;
-			TAG_NODE tag_node;
 
 			foreach ( BASE_ROW base_row in XTagRows.Values )
 			{
 				xtag_row = ( XTAG_ROW )base_row;
-				tag_node = ( TAG_NODE )_NodeMap[xtag_row.FkTag.Value];
-				tree_node = tag_node.TagTreeNode;
-
+				TreeNode[] matches = tvw_Tags.Nodes.Find( xtag_row.NodeName, true );
+				tree_node = matches[0];
 				do
 				{
 					tree_node.ForeColor = Color.Red;
 					tree_node = tree_node.Parent;
 				}
-				while ( tree_node.Text != "TAGS" );
+				while ( tree_node.Text != TAGS );
 
 			}
-		}
-
-
-		#region INTERFACE INTERACTION
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_ConnectPersonXTag_Click( object sender, EventArgs e )
-		{
-			string node_full_path = GetFullPathTagText();
-
-			if ( new XTAG_INSERT( PkPerson, PkTag, node_full_path, "" ).Execute )
-				Messenger.Message = ConnectSucceeds;
-			else
-				Messenger.Message = ConnectFails;
-
-			ReLoad();
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_DisconnectPersonXTag_Click( object sender, EventArgs e )
-		{
-			if ( new XTAG_DELETE( PkPerson, PkTag ).Execute )
-				Messenger.Message = DisconnectSucceeds;
-			else
-				Messenger.Message = DisconnectFails;
-
-			ReLoad();
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void tvw_Tags_AfterSelect( object sender, TreeViewEventArgs e )
-		{
-			SelectedNode = tvw_Tags.SelectedNode;
-			tbx_SelectedTag.Text = GetFullPathTagText();
-			TagRow = ( TAG_ROW )SelectedNode.Tag;
-			//tbx_Notes.Text = Tag_Nodes.GetPersonXTagNote( PkPerson, PkTag );
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private string GetFullPathTagText()
-		{
-			SelectedNode = tvw_Tags.SelectedNode;
-			string s = SelectedNode.FullPath;
-			return s.Replace( DoubleBackSlash, Separator );
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_Close_Click( object sender, EventArgs e )
-		{
-			this.Close();
-		}
-		#endregion
-	}
-}
-
-
-/*
-		//___________________________________________________________________________________________________________________________________________
-		private string NoTagNote
-		{
-			get { return _NoTagNote; }
-		}
-
-		#region CONSTANTS
-		private const string _NoTagNote = "--";
-		#endregion
-		//___________________________________________________________________________________________________________________________________________________
-		private void AssociatePersonXTags()
-		{
-			XTAG_ROW xtag_row;
-			TAG_NODE tag_node;
-
-			foreach ( BASE_ROW base_row in XTagRows.Values )
-			{
-				xtag_row = ( XTAG_ROW )base_row;
-				tag_node = ( TAG_NODE )NodeMap[xtag_row.FkTag.Value];
-				//tag_node.X_TagRow = xtag_row;
-			}
-		}
- 		//___________________________________________________________________________________________________________________________________________
-		private Dictionary<int, BASE_ROW> XTagRows
-		{
-			get { return _XTagRows; }
-			set { _XTagRows = value; }
 		}
 		//___________________________________________________________________________________________________________________________________________
 		public string GetPersonXTagNote( int fk_person, int fk_tag )
@@ -283,23 +216,110 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 
 			return retval;
 		}
-		#region METHODS
-		//___________________________________________________________________________________________________________________________________________________
-		public Dictionary<int, TagNode> ConstructNodeMap()
+		//___________________________________________________________________________________________________________________________________________
+		public void RefreshPersonXTags()
 		{
-			//_NodeMap = new Dictionary<int, TagNode>( TagRows.Count() );
-
-			//foreach ( BASE_ROW base_row in TagRows.Values )
-			//{
-			//	TagNode tag_node = new TagNode( ( TAG_ROW )base_row );
-			//	_NodeMap[tag_node.Index] = tag_node;
-			//}
-
-			//return _NodeMap;
-			return null;
+			XTagRows = new XTAG_SELECT( Person.PkPerson.Value ).Execute;
 		}
 		#endregion
 
- */
+
+		#region INTERFACE INTERACTION
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_ConnectPersonXTag_Click( object sender, EventArgs e )
+		{
+			if ( new XTAG_INSERT( PkPerson, PkTag ).Execute )
+				Messenger.Message = InsertSucceeds;
+			else
+				Messenger.Message = InsertFails;
+
+			ReLoad();
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_DisconnectPersonXTag_Click( object sender, EventArgs e )
+		{
+			if ( new XTAG_DELETE( PkPerson, PkTag ).Execute )
+				Messenger.Message = DeleteSucceeds;
+			else
+				Messenger.Message = DeleteFails;
+
+			ReLoad();
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void tvw_Tags_AfterSelect( object sender, TreeViewEventArgs e )
+		{
+			SelectedNode = tvw_Tags.SelectedNode;
+			tbx_SelectedTag.Text = GetFullPathTagText();
+			TagRow = ( TAG_ROW )SelectedNode.Tag;
+			tbx_Notes.Text = GetPersonXTagNote( PkPerson, PkTag );
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private string GetFullPathTagText()
+		{
+			SelectedNode = tvw_Tags.SelectedNode;
+			string s = SelectedNode.FullPath;
+			return s.Replace( DoubleBackSlash, Separator );
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void btn_Close_Click( object sender, EventArgs e )
+		{
+			this.Close();
+		}
+		#endregion
 
 
+		#region DIRECT ACCESS
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_GenderMale_Click( object sender, EventArgs e )
+		{
+			if ( new XTAG_INSERT( PkPerson, PkMale ).Execute )
+				Messenger.Message = InsertSucceeds;
+			else
+				Messenger.Message = InsertFails;
+
+			ReLoad();
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_GenderFemale_Click( object sender, EventArgs e )
+		{
+			if ( new XTAG_INSERT( PkPerson, PkFemale ).Execute )
+				Messenger.Message = InsertSucceeds;
+			else
+				Messenger.Message = InsertFails;
+
+			ReLoad();
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_StTsConnection_Click( object sender, EventArgs e )
+		{
+			if ( new XTAG_INSERT( PkPerson, PkConnected ).Execute )
+				Messenger.Message = InsertSucceeds;
+			else
+				Messenger.Message = InsertFails;
+
+			ReLoad();
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_StTs_BaptismRite_Click( object sender, EventArgs e )
+		{
+			if ( new XTAG_INSERT( PkPerson, PkBaptism ).Execute )
+				Messenger.Message = InsertSucceeds;
+			else
+				Messenger.Message = InsertFails;
+
+			ReLoad();
+
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_Archive_Deceased_Click( object sender, EventArgs e )
+		{
+			if ( new XTAG_INSERT( PkPerson, PkDeceased ).Execute )
+				Messenger.Message = InsertSucceeds;
+			else
+				Messenger.Message = InsertFails;
+
+			ReLoad();
+		}
+		#endregion
+	}
+}
