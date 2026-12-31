@@ -74,8 +74,6 @@
 			tbx_Unit = new TextBox();
 			lbl_Unit = new Label();
 			btn_CloseForm = new Button();
-			lbl_PkAddress = new Label();
-			tbx_PkAddress = new TextBox();
 			lbl_IsoCodes = new Label();
 			lbl_Country = new Label();
 			chk_Christmas = new CheckBox();
@@ -100,6 +98,7 @@
 			mnu_PreviousAddress = new ToolStripMenuItem();
 			mnu_LastAddress = new ToolStripMenuItem();
 			tbx_FindPk = new ToolStripTextBox();
+			tbx_PkAddress = new ToolStripTextBox();
 			mnu_Strip.SuspendLayout();
 			SuspendLayout();
 			// 
@@ -594,38 +593,13 @@
 			btn_CloseForm.BackColor = Color.FromArgb(     224,     224,     224 );
 			btn_CloseForm.Font = new Font( "Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point );
 			btn_CloseForm.ForeColor = Color.Maroon;
-			btn_CloseForm.Location = new Point( 490, 599 );
+			btn_CloseForm.Location = new Point( 470, 631 );
 			btn_CloseForm.Name = "btn_CloseForm";
 			btn_CloseForm.Size = new Size( 135, 35 );
 			btn_CloseForm.TabIndex = 8;
 			btn_CloseForm.Text = "Close";
 			btn_CloseForm.UseVisualStyleBackColor = false;
 			btn_CloseForm.Click +=  btn_CloseForm_Click ;
-			// 
-			// lbl_PkAddress
-			// 
-			lbl_PkAddress.AutoSize = true;
-			lbl_PkAddress.Font = new Font( "Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point );
-			lbl_PkAddress.ForeColor = Color.FromArgb(     192,     0,     0 );
-			lbl_PkAddress.Location = new Point( 359, 37 );
-			lbl_PkAddress.Name = "lbl_PkAddress";
-			lbl_PkAddress.Size = new Size( 30, 21 );
-			lbl_PkAddress.TabIndex = 4;
-			lbl_PkAddress.Text = "PK";
-			// 
-			// tbx_PkAddress
-			// 
-			tbx_PkAddress.AcceptsReturn = true;
-			tbx_PkAddress.BackColor = Color.FromArgb(     192,     192,     255 );
-			tbx_PkAddress.Enabled = false;
-			tbx_PkAddress.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_PkAddress.Location = new Point( 392, 35 );
-			tbx_PkAddress.Name = "tbx_PkAddress";
-			tbx_PkAddress.PlaceholderText = "PK";
-			tbx_PkAddress.ReadOnly = true;
-			tbx_PkAddress.Size = new Size( 73, 25 );
-			tbx_PkAddress.TabIndex = 0;
-			tbx_PkAddress.TabStop = false;
 			// 
 			// lbl_IsoCodes
 			// 
@@ -654,7 +628,7 @@
 			chk_Christmas.AutoSize = true;
 			chk_Christmas.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_Christmas.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_Christmas.Location = new Point( 490, 221 );
+			chk_Christmas.Location = new Point( 482, 221 );
 			chk_Christmas.Name = "chk_Christmas";
 			chk_Christmas.Size = new Size( 99, 23 );
 			chk_Christmas.TabIndex = 2;
@@ -700,7 +674,7 @@
 			tbx_Messages.ForeColor = Color.ForestGreen;
 			tbx_Messages.Location = new Point( 148, 643 );
 			tbx_Messages.Name = "tbx_Messages";
-			tbx_Messages.Size = new Size( 477, 23 );
+			tbx_Messages.Size = new Size( 316, 23 );
 			tbx_Messages.TabIndex = 147;
 			tbx_Messages.TabStop = false;
 			// 
@@ -709,7 +683,7 @@
 			chk_X_Person.AutoSize = true;
 			chk_X_Person.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_X_Person.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_X_Person.Location = new Point( 490, 146 );
+			chk_X_Person.Location = new Point( 482, 146 );
 			chk_X_Person.Name = "chk_X_Person";
 			chk_X_Person.Size = new Size( 89, 21 );
 			chk_X_Person.TabIndex = 153;
@@ -722,7 +696,7 @@
 			chk_DefaultRow.AutoSize = true;
 			chk_DefaultRow.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_DefaultRow.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_DefaultRow.Location = new Point( 490, 96 );
+			chk_DefaultRow.Location = new Point( 482, 96 );
 			chk_DefaultRow.Name = "chk_DefaultRow";
 			chk_DefaultRow.Size = new Size( 109, 21 );
 			chk_DefaultRow.TabIndex = 151;
@@ -735,7 +709,7 @@
 			chk_X_Family.AutoSize = true;
 			chk_X_Family.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_X_Family.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_X_Family.Location = new Point( 490, 196 );
+			chk_X_Family.Location = new Point( 482, 196 );
 			chk_X_Family.Name = "chk_X_Family";
 			chk_X_Family.Size = new Size( 88, 21 );
 			chk_X_Family.TabIndex = 150;
@@ -748,7 +722,7 @@
 			chk_X_Group.AutoSize = true;
 			chk_X_Group.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_X_Group.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_X_Group.Location = new Point( 490, 171 );
+			chk_X_Group.Location = new Point( 482, 171 );
 			chk_X_Group.Name = "chk_X_Group";
 			chk_X_Group.Size = new Size( 85, 21 );
 			chk_X_Group.TabIndex = 149;
@@ -761,7 +735,7 @@
 			chk_Selected.AutoSize = true;
 			chk_Selected.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_Selected.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_Selected.Location = new Point( 490, 71 );
+			chk_Selected.Location = new Point( 482, 71 );
 			chk_Selected.Name = "chk_Selected";
 			chk_Selected.Size = new Size( 84, 21 );
 			chk_Selected.TabIndex = 148;
@@ -774,7 +748,7 @@
 			chk_Unattached.AutoSize = true;
 			chk_Unattached.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_Unattached.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_Unattached.Location = new Point( 490, 121 );
+			chk_Unattached.Location = new Point( 482, 121 );
 			chk_Unattached.Name = "chk_Unattached";
 			chk_Unattached.Size = new Size( 103, 21 );
 			chk_Unattached.TabIndex = 154;
@@ -785,10 +759,10 @@
 			// mnu_Strip
 			// 
 			mnu_Strip.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
-			mnu_Strip.Items.AddRange( new ToolStripItem[] { mnu_DbFunctions, mnu_FindAddress, mnu_FirstAddress, mnu_NextAddress, mnu_PreviousAddress, mnu_LastAddress, tbx_FindPk } );
+			mnu_Strip.Items.AddRange( new ToolStripItem[] { mnu_DbFunctions, mnu_FindAddress, mnu_FirstAddress, mnu_NextAddress, mnu_PreviousAddress, mnu_LastAddress, tbx_FindPk, tbx_PkAddress } );
 			mnu_Strip.Location = new Point( 0, 0 );
 			mnu_Strip.Name = "mnu_Strip";
-			mnu_Strip.Size = new Size( 641, 27 );
+			mnu_Strip.Size = new Size( 618, 29 );
 			mnu_Strip.TabIndex = 156;
 			mnu_Strip.Text = "menuStrip1";
 			// 
@@ -796,7 +770,7 @@
 			// 
 			mnu_DbFunctions.DropDownItems.AddRange( new ToolStripItem[] { mnu_NewAddress, mnu_InsertAddress, mnu_UpdateAddress } );
 			mnu_DbFunctions.Name = "mnu_DbFunctions";
-			mnu_DbFunctions.Size = new Size( 36, 23 );
+			mnu_DbFunctions.Size = new Size( 36, 25 );
 			mnu_DbFunctions.Text = "DB";
 			mnu_DbFunctions.ToolTipText = "New, INSERT, UPDATE functions.";
 			// 
@@ -824,14 +798,14 @@
 			// mnu_FindAddress
 			// 
 			mnu_FindAddress.Name = "mnu_FindAddress";
-			mnu_FindAddress.Size = new Size( 89, 23 );
+			mnu_FindAddress.Size = new Size( 89, 25 );
 			mnu_FindAddress.Text = "Find Address";
 			mnu_FindAddress.Click +=  mnu_FindAddress_Click ;
 			// 
 			// mnu_FirstAddress
 			// 
 			mnu_FirstAddress.Name = "mnu_FirstAddress";
-			mnu_FirstAddress.Size = new Size( 48, 23 );
+			mnu_FirstAddress.Size = new Size( 48, 25 );
 			mnu_FirstAddress.Text = "| n=1";
 			mnu_FirstAddress.ToolTipText = "Move to first address in Address table.";
 			mnu_FirstAddress.Click +=  mnu_FirstAddress_Click ;
@@ -839,7 +813,7 @@
 			// mnu_NextAddress
 			// 
 			mnu_NextAddress.Name = "mnu_NextAddress";
-			mnu_NextAddress.Size = new Size( 41, 23 );
+			mnu_NextAddress.Size = new Size( 41, 25 );
 			mnu_NextAddress.Text = "n+1";
 			mnu_NextAddress.ToolTipText = "Move to the next address in the Address table.";
 			mnu_NextAddress.Click +=  mnu_NextAddress_Click ;
@@ -847,7 +821,7 @@
 			// mnu_PreviousAddress
 			// 
 			mnu_PreviousAddress.Name = "mnu_PreviousAddress";
-			mnu_PreviousAddress.Size = new Size( 38, 23 );
+			mnu_PreviousAddress.Size = new Size( 38, 25 );
 			mnu_PreviousAddress.Text = "n-1";
 			mnu_PreviousAddress.ToolTipText = "Move to the previous address in the Address table.";
 			mnu_PreviousAddress.Click +=  mnu_PreviousAddress_Click ;
@@ -855,7 +829,7 @@
 			// mnu_LastAddress
 			// 
 			mnu_LastAddress.Name = "mnu_LastAddress";
-			mnu_LastAddress.Size = new Size( 45, 23 );
+			mnu_LastAddress.Size = new Size( 45, 25 );
 			mnu_LastAddress.Text = "nth |";
 			mnu_LastAddress.ToolTipText = "Move to the current last address in the Address table.";
 			mnu_LastAddress.Click +=  mnu_LastAddress_Click ;
@@ -864,9 +838,18 @@
 			// 
 			tbx_FindPk.BorderStyle = BorderStyle.FixedSingle;
 			tbx_FindPk.Name = "tbx_FindPk";
-			tbx_FindPk.Size = new Size( 100, 23 );
+			tbx_FindPk.Size = new Size( 100, 25 );
 			tbx_FindPk.ToolTipText = "Insert Pk_Address + Return ...";
 			tbx_FindPk.TextChanged +=  tbx_FindPk_TextChanged ;
+			// 
+			// tbx_PkAddress
+			// 
+			tbx_PkAddress.BackColor = Color.FromArgb(     255,     192,     192 );
+			tbx_PkAddress.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
+			tbx_PkAddress.Name = "tbx_PkAddress";
+			tbx_PkAddress.ReadOnly = true;
+			tbx_PkAddress.Size = new Size( 100, 25 );
+			tbx_PkAddress.Text = "PK= ...";
 			// 
 			// FrmAddress
 			// 
@@ -874,7 +857,7 @@
 			AutoScaleMode = AutoScaleMode.Font;
 			BackColor = Color.FromArgb(     255,     224,     192 );
 			CancelButton = btn_CloseForm;
-			ClientSize = new Size( 641, 683 );
+			ClientSize = new Size( 618, 683 );
 			Controls.Add( mnu_Strip );
 			Controls.Add( chk_Unattached );
 			Controls.Add( chk_X_Person );
@@ -935,8 +918,6 @@
 			Controls.Add( tbx_City );
 			Controls.Add( lbl_StreetType );
 			Controls.Add( btn_CloseForm );
-			Controls.Add( lbl_PkAddress );
-			Controls.Add( tbx_PkAddress );
 			Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
 			Name = "FrmAddress";
 			StartPosition = FormStartPosition.CenterScreen;
@@ -970,7 +951,6 @@
 		private Label lbl_IsoCodes;
 		private Label lbl_Level;
 		private Label lbl_Metropolitan;
-		private Label lbl_PkAddress;
 		private Label lbl_POBox;
 		private Label lbl_PostalCode;
 		private Label lbl_Province;
@@ -992,7 +972,6 @@
 		private TextBox tbx_Level;
 		private TextBox tbx_LongIsoCode;
 		private TextBox tbx_Metropolitan;
-		private TextBox tbx_PkAddress;
 		private TextBox tbx_PostalCode;
 		private TextBox tbx_ProvinceCode;
 		private TextBox tbx_ProvinceName;
@@ -1021,5 +1000,6 @@
 		private ToolStripMenuItem mnu_PreviousAddress;
 		private ToolStripMenuItem mnu_LastAddress;
 		private ToolStripTextBox tbx_FindPk;
+		private ToolStripTextBox tbx_PkAddress;
 	}
 }

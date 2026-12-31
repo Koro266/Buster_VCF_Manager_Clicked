@@ -138,7 +138,7 @@ namespace CONTACTS.INTERFACE.FORMS
 		//___________________________________________________________________________________________________________________________________________
 		private string AddressPkAsText
 		{
-			get { return AddressPk.ToString(); }
+			get { return "PK = " + AddressPk.ToString(); }
 			set
 			{
 				if ( int.TryParse( value, out int result ) )
