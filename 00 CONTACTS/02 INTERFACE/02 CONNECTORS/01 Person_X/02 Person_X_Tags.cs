@@ -1,19 +1,20 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
+using CONTACTS.GLOBAL.TOOLS;
 using BASE_ROW		= CONTACTS.GLOBAL.DATABASE.ROW.BaseRow;
 using MESSENGER		= CONTACTS.GLOBAL.TOOLS.Messenger;
 //LOCAL:PERSON
 using PERSON_ROW	= CONTACTS.LOCAL.PRIMARY.PERSON.Row;
 using PERSON_SELECT = CONTACTS.LOCAL.PRIMARY.PERSON.Database.Select;
-//LOCAL:XTAGS
-using XTAG_ROW		= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Row;
-using XTAG_SELECT	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Database.Select.ByPkPerson;
-using XTAG_DELETE	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Database.Delete.ByPkValue;
-using XTAG_INSERT	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Database.Insert.Person_X_Tag;
 //LOCAL:TAGS
 using TAG_ROW		= CONTACTS.LOCAL.TERTIARY.TAG.Row;
 //INTERFACE
 using TVW_TAGS		= CONTACTS.INTERFACE.CONTROLS.TREEVIEW.TAG.TreeViewTags;
+using XTAG_DELETE	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Database.Delete.ByPkValue;
+using XTAG_INSERT	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Database.Insert.Person_X_Tag;
+//LOCAL:XTAGS
+using XTAG_ROW		= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Row;
+using XTAG_SELECT	= CONTACTS.LOCAL.SECONDARY.PERSON.XTAG.Database.Select.ByPkPerson;
 
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.CONNECTORS
@@ -32,20 +33,21 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 
 
 		#region CONSTANTS
-		private const string	 InsertSucceeds		= "INSERT succeeded.";
-		private const string	 InsertFails		= "INSERT failed.";
-		private const string	 DeleteSucceeds		= "DELETE succeeded.";
-		private const string	 DeleteFails		= "DELETE failed.";
-		private const string	 DoubleBackSlash	= "\\";
-		private const string	 Separator			= " > ";
-		private const string	 TAGS				= "TAGS";
-		private const string	 NoTagNote			= "--";
+		private string			FormHeaderText		= "Person_X_Tags Connector";
+		private const string	InsertSucceeds		= "INSERT succeeded.";
+		private const string	InsertFails			= "INSERT failed.";
+		private const string	DeleteSucceeds		= "DELETE succeeded.";
+		private const string	DeleteFails			= "DELETE failed.";
+		private const string	DoubleBackSlash		= "\\";
+		private const string	Separator			= " > ";
+		private const string	TAGS				= "TAGS";
+		private const string	NoTagNote			= "--";
 
-		private const int		 PkMale				= 41;
-		private const int		 PkFemale			= 42;
-		private const int		 PkConnected		= 22;
-		private const int		 PkBaptism			= 37;
-		private const int		 PkDeceased			= 90;
+		private const int		PkMale				= 41;
+		private const int		PkFemale			= 42;
+		private const int		PkConnected			= 22;
+		private const int		PkBaptism			= 37;
+		private const int		PkDeceased			= 90;
 		#endregion
 
 
@@ -66,10 +68,11 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		private void InitialiseForm( PERSON_ROW person_row )
 		{
 			Person = person_row;
+			this.Text = FormHeaderText;
 
-			_TreeViewTags = new TVW_TAGS( this.tvw_Tags );
-			_XTagRows = new XTAG_SELECT( Person.PkPerson.Value ).Execute;
-			_Messenger = new MESSENGER( this.tbx_Messages );
+			TreeViewTags = new TVW_TAGS( this.tvw_Tags );
+			XTagRows = new XTAG_SELECT( Person.PkPerson.Value ).Execute;
+			Messenger = new MESSENGER( this.tbx_Messages );
 
 			ReLoad();
 		}
@@ -134,6 +137,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		private MESSENGER Messenger
 		{
 			get { return _Messenger; }
+			set { _Messenger = value; }
 		}
 		//___________________________________________________________________________________________________________________________________________
 		/// <summary>
@@ -142,6 +146,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		private TVW_TAGS TreeViewTags
 		{
 			get { return _TreeViewTags; }
+			set { _TreeViewTags = value; }
 		}
 		//___________________________________________________________________________________________________________________________________________
 		/// <summary>
