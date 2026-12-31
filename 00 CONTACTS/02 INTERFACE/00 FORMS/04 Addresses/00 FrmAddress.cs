@@ -5,16 +5,13 @@ using MESSENGER			= CONTACTS.GLOBAL.TOOLS.Messenger;
 using EVENT_STATE		= CONTACTS.GLOBAL.TOOLS.EventState;
 using TXT_GATHER		= CONTACTS.GLOBAL.TOOLS.TextAccumulator;
 //LOCAL
+using COUNT				= CONTACTS.LOCAL.TERTIARY.ADDRESS.Database.Count;
 using ADDRESSES			= CONTACTS.LOCAL.TERTIARY.ADDRESS.Table;
 using ADDRESS			= CONTACTS.LOCAL.TERTIARY.ADDRESS.Row;
-using COUNT				= CONTACTS.LOCAL.TERTIARY.ADDRESS.Database.Count;
-using RECON				= CONTACTS.LOCAL.TERTIARY.ADDRESS.Constants.Reconstruction;
-//using VCF_ADDRESS		= CONTACTS.LOCAL.TERTIARY.ADDRESS.REALISER.HORIZONTAL.VCF.VcfAddress;
 using NATION			= CONTACTS.LOCAL.TERTIARY.NATION.Row;
 using NATIONS			= CONTACTS.LOCAL.TERTIARY.NATION.Table;
 //FORMS
 using ADDRESS_FINDER	= CONTACTS.INTERFACE.DIALOGS.DlgFindAddress;
-using CONNECT_PERSON	= CONTACTS.INTERFACE.CONNECTORS.Person_X_Address;
 using CBX_ADDRESS		= CONTACTS.INTERFACE.CONTROLS.ADDRESS.COMBOBOX;
 
 
@@ -94,17 +91,7 @@ namespace CONTACTS.INTERFACE.FORMS
 			this.tbx_Metropolitan.Text = Metropolitan;
 			this.tbx_ProvinceName.Text = ProvinceName;
 			this.tbx_ProvinceCode.Text = ProvinceCode;
-			//this.tbx_VcfPostal.Text = VcfPostal;
-			//this.tbx_VcfPhysical.Text = VcfPhysical;
-			//this.tbx_VcfExtended.Text = VcfExtended;
-			//this.tbx_ExcelPattern.Text = ExcelPattern;
 			this.chk_Christmas.Checked = IsChristmas;
-
-			//vcf_address = new VCF_ADDRESS( Address );
-			//this.tbx_PostalRealised.Text = vcf_address.RealiseAddressRule;
-			////this.tbx_PhysicalRealised.Lines = one_Address.RealisePhysicalRule();
-			//this.tbx_ExtendedRealised.Lines = one_Address.RealiseExtendedRule();
-			//this.tbx_XL_RowRealised.Lines = one_Address.RealiseExcelRule();
 
 			_EventState.EnableEvents();
 		}
@@ -359,70 +346,6 @@ namespace CONTACTS.INTERFACE.FORMS
 				current_Nation = value;
 				Address.NewNation = current_Nation;
 				DisplayCurrentNation();
-			}
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private string CountryName
-		{
-			get { return Address.CountryName.Value; }
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private string ShortIsoCode
-		{
-			get { return Address.ShortIsoCode.Value; }
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private string LongIsoCode
-		{
-			get { return Address.LongIsoCode.Value; }
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private string CountryCode
-		{
-			get { return Address.CountryCode.Value; }
-		}
-		#endregion
-
-
-		#region VCF RULES
-		//___________________________________________________________________________________________________________________________________________
-		private string VcfPostal
-		{
-			get { return Address.VcfPostal.Value; }
-			set
-			{
-				Address.NewVcfPostal = value;
-				DisplayAddress();
-			}
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private string VcfPhysical
-		{
-			get { return Address.VcfPhysical.Value; }
-			set
-			{
-				Address.NewVcfPhysical = value;
-				DisplayAddress();
-			}
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private string VcfExtended
-		{
-			get { return Address.VcfExtended.Value; }
-			set
-			{
-				Address.NewVcfExtended = value;
-				DisplayAddress();
-			}
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private string ExcelPattern
-		{
-			get { return Address.ExcelPattern.Value; }
-			set
-			{
-				Address.NewExcelPattern = value;
-				DisplayAddress();
 			}
 		}
 		#endregion
@@ -955,80 +878,25 @@ namespace CONTACTS.INTERFACE.FORMS
 		#endregion
 
 
-		#region NAVIGATION
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_FindAddress_Click( object sender, EventArgs e )
-		{
-			using ( ADDRESS_FINDER find_address = new ADDRESS_FINDER() )
-			{
-				find_address.ShowDialog();
-				if ( find_address.DialogResult == DialogResult.OK )
-					Address = find_address.SelectedAddress;
-			}
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void tbx_Filter_KeyUp( object sender, KeyEventArgs e )
-		{
-			if ( e.KeyCode == Keys.Enter )
-				return;
-
-			AddressPkAsText = this.tbx_Filter.Text;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_FirstAddress_Click( object sender, EventArgs e )
-		{
-			Address = all_Addresses.FirstAddress;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_PreviousAddress_Click( object sender, EventArgs e )
-		{
-			Address = all_Addresses.PreviousAddress;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_NextAddress_Click( object sender, EventArgs e )
-		{
-			Address = all_Addresses.NextAddress;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_LastAddress_Click( object sender, EventArgs e )
-		{
-			Address = all_Addresses.LastAddress;
-		}
-		#endregion
-
-
-		#region ADDRESS PATTERNS
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_DefaultPostalRule_Click( object sender, EventArgs e )
-		{
-			VcfPostal = RECON.VcfPostal;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_DefaultPhysicalRule_Click( object sender, EventArgs e )
-		{
-			VcfPhysical = RECON.VcfPhysical;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_DefaultExtendedRule_Click( object sender, EventArgs e )
-		{
-			VcfExtended = RECON.VcfExtended;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_DefaultExcelRule_Click( object sender, EventArgs e )
-		{
-			ExcelPattern = RECON.ExcelPattern;
-		}
-		#endregion
-
-
 		#region BUTTON CLICKS
 		//___________________________________________________________________________________________________________________________________________
-		private void btn_NewAddress_Click( object sender, EventArgs e )
+		private void btn_CloseForm_Click( object sender, EventArgs e )
+		{
+			this.Close();
+		}
+		#endregion
+
+		#endregion
+
+
+		#region MENU RESPONDERS
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_NewAddress_Click( object sender, EventArgs e )
 		{
 			Address = all_Addresses.NewAddress;
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private void btn_InsertAddress_Click( object sender, EventArgs e )
+		private void mnu_InsertAddress_Click( object sender, EventArgs e )
 		{
 			if ( all_Addresses.InsertAddress( Address ) )
 			{
@@ -1041,7 +909,7 @@ namespace CONTACTS.INTERFACE.FORMS
 			}
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private void btn_Update_Click( object sender, EventArgs e )
+		private void mnu_UpdateAddress_Click( object sender, EventArgs e )
 		{
 			if ( all_Addresses.UpdateAddress( Address ) )
 				_Messenger.UpdateSucceeded();
@@ -1049,31 +917,42 @@ namespace CONTACTS.INTERFACE.FORMS
 				_Messenger.UpdateFailed();
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private void btn_CloseForm_Click( object sender, EventArgs e )
+		private void mnu_FindAddress_Click( object sender, EventArgs e )
 		{
-			this.Close();
-		}
-		#endregion
-
-		#endregion
-
-		#region CONTEXT MENU RESPONDERS
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_Person_Click( object sender, EventArgs e )
-		{
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_Group_Click( object sender, EventArgs e )
-		{
+			using ( ADDRESS_FINDER find_address = new ADDRESS_FINDER() )
+			{
+				find_address.ShowDialog();
+				if ( find_address.DialogResult == DialogResult.OK )
+					Address = find_address.SelectedAddress;
+			}
 
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private void mnu_Family_Click( object sender, EventArgs e )
+		private void mnu_FirstAddress_Click( object sender, EventArgs e )
 		{
-
+			Address = all_Addresses.FirstAddress;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_NextAddress_Click( object sender, EventArgs e )
+		{
+			Address = all_Addresses.NextAddress;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_PreviousAddress_Click( object sender, EventArgs e )
+		{
+			Address = all_Addresses.PreviousAddress;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_LastAddress_Click( object sender, EventArgs e )
+		{
+			Address = all_Addresses.LastAddress;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void tbx_FindPk_TextChanged( object sender, EventArgs e )
+		{
+			AddressPkAsText = this.tbx_FindPk.Text;
 		}
 		#endregion
-
 
 
 		#region INITIALISATION / FINALISATION
@@ -1141,16 +1020,6 @@ namespace CONTACTS.INTERFACE.FORMS
 			tbx_ShortIsoCode.TabIndex = 28;
 			tbx_LongIsoCode.TabIndex = 29;
 
-			tbx_Filter.TabIndex = 42;
-			btn_FirstAddress.TabIndex = 43;
-			btn_PreviousAddress.TabIndex = 44;
-			btn_NextAddress.TabIndex = 45;
-			btn_LastAddress.TabIndex = 46;
-
-			btn_FindAddress.TabIndex = 47;
-			btn_InsertAddress.TabIndex = 48;
-			btn_UpdateAddress.TabIndex = 49;
-
 			chk_Selected.TabIndex = 50;
 			chk_DefaultRow.TabIndex = 51;
 			chk_Unattached.TabIndex = 52;
@@ -1161,7 +1030,6 @@ namespace CONTACTS.INTERFACE.FORMS
 
 			btn_CloseForm.TabIndex = 57;
 		}
-
 		#endregion
 	}
 }
