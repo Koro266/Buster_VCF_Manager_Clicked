@@ -27,8 +27,6 @@ namespace CONTACTS.INTERFACE.FORMS
 	//_______________________________________________________________________________________________________________________________________________
 	public partial class FrmPerson : Form
 	{
-		#region DECLARE / CONSTRUCT
-
 		#region DECLARATIONS
 		private GLOBAL_DB db_Connector = new GLOBAL_DB();
 		private PERSON one_Person;
@@ -37,6 +35,9 @@ namespace CONTACTS.INTERFACE.FORMS
 		private static EVENT_STATE _EventState = new EVENT_STATE();
 		private static MESSENGER _Messenger;
 		private TXT_GATHER txt_Accumulator;
+		#endregion
+
+		#region CONSTANTS
 		#endregion
 
 
@@ -61,8 +62,6 @@ namespace CONTACTS.INTERFACE.FORMS
 		}
 		#endregion
 
-		#endregion
-
 
 		#region DISPLAY
 		//___________________________________________________________________________________________________________________________________________
@@ -70,7 +69,7 @@ namespace CONTACTS.INTERFACE.FORMS
 		{
 			_EventState.DisableEvents();
 
-			this.tbx_PersonId.Text = PkPersonAsText;
+			this.tbx_PkPerson.Text = PkPersonAsText;
 			this.tbx_Gender.Text = Gender;
 			this.tbx_ProperSurname.Text = ProperSurname;
 			this.tbx_GivenName.Text = GivenName;
@@ -143,54 +142,6 @@ namespace CONTACTS.INTERFACE.FORMS
 		#endregion
 
 
-		#region INITIALISATION
-		//___________________________________________________________________________________________________________________________________________
-		private void InitialiseForm()
-		{
-			this.Text = db_Connector.PartiallyQualifiedFileName;
-			SetTabIndices();
-			tbx_Matches.Focus();
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void SetTabIndices()
-		{
-			tbx_Matches.TabIndex = 0;
-			tbx_ProperSurname.TabIndex = 1;
-			btn_ElaborateNames.TabIndex = 2;
-			tbx_GivenName.TabIndex = 3;
-			tbx_Gender.TabIndex = 4;
-			tbx_MiddleNames.TabIndex = 5;
-			tbx_NickName.TabIndex = 6;
-			tbx_BirthName.TabIndex = 7;
-			tbx_Prefixes.TabIndex = 8;
-			tbx_Suffixes.TabIndex = 9;
-			dbx_Birthday.TabIndex = 10;
-			btn_ClearBirthDate.TabIndex = 11;
-			dbx_DeathDate.TabIndex = 12;
-			btn_ClearDeathDate.TabIndex = 13;
-			dbx_WeddingDate.TabIndex = 14;
-			btn_ClearWeddingDate.TabIndex = 15;
-			dbx_CurrencyDate.TabIndex = 16;
-			btn_CurrencyNow.TabIndex = 17;
-			tbx_Notes.TabIndex = 18;
-			chk_Selected.TabIndex = 19;
-			chk_Enlightened.TabIndex = 20;
-			chk_HolySomething.TabIndex = 21;
-			chk_NewLeftPerson.TabIndex = 22;
-			chk_NoRightPerson.TabIndex = 23;
-			chk_SundayMass.TabIndex = 24;
-			chk_DefaultRow.TabIndex = 25;
-			chk_Export.TabIndex = 26;
-			chk_TimeTalent.TabIndex = 27;
-			chk_Minister.TabIndex = 28;
-			chk_Sacristan.TabIndex = 29;
-			chk_Vigil.TabIndex = 30;
-			chk_SundayMass.TabIndex = 31;
-			btn_Close.TabIndex = 32;
-		}
-		#endregion
-
-
 		#region RESPONDERS
 		//___________________________________________________________________________________________________________________________________________
 		private PERSON Person
@@ -215,7 +166,7 @@ namespace CONTACTS.INTERFACE.FORMS
 		//___________________________________________________________________________________________________________________________________________
 		private string PkPersonAsText
 		{
-			get { return Person.PkPerson.AsString; }
+			get { return "PK = " + Person.PkPerson.AsString; }
 			set
 			{
 				if ( int.TryParse( value, out int result ) )
@@ -927,7 +878,12 @@ namespace CONTACTS.INTERFACE.FORMS
 		#endregion
 
 
-		#region BUTTON CLICKS
+		#region BUTTON CLICKS ETC
+		//___________________________________________________________________________________________________________________________________________
+		private void tbx_FindPk_TextChanged( object sender, EventArgs e )
+		{
+			PkPersonAsText = this.tbx_FindPk.Text;
+		}
 		//___________________________________________________________________________________________________________________________________________
 		private void lbx_MatchingPersons_Click( object sender, EventArgs e )
 		{
@@ -968,37 +924,7 @@ namespace CONTACTS.INTERFACE.FORMS
 		}
 		#endregion
 
-
-		#region NAVIGATION
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_FirstPerson_Click( object sender, EventArgs e )
-		{
-			Person = all_Persons.FirstPerson;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_NextPerson_Click( object sender, EventArgs e )
-		{
-			Person = all_Persons.NextPerson;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_PreviousPerson_Click( object sender, EventArgs e )
-		{
-			Person = all_Persons.PreviousPerson;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_LastPerson_Click( object sender, EventArgs e )
-		{
-			Person = all_Persons.LastPerson;
-		}
-		#endregion
-
-
 		#region MENU RESPONDERS
-		//___________________________________________________________________________________________________________________________________________
-		private void tbx_FindPk_TextChanged( object sender, EventArgs e )
-		{
-			PkPersonAsText = this.tbx_FindPk.Text;
-		}
 		//___________________________________________________________________________________________________________________________________________
 		private void mnu_NewPerson_Click( object sender, EventArgs e )
 		{
@@ -1019,6 +945,52 @@ namespace CONTACTS.INTERFACE.FORMS
 		private void mnu_FindPerson_Click( object sender, EventArgs e )
 		{
 			FindPerson();
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_ExportCurrentPerson_Click( object sender, EventArgs e )
+		{
+			Person.ExportPerson();
+			_Messenger.PersonExported( Person.SortableName.Value );
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_ExportRecentPerson_1_Click( object sender, EventArgs e )
+		{
+			ExportPersonsByCurrency( DATE_TIME.ExportCurrencyDate_1 );
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_ExportRecentPerson_7_Click( object sender, EventArgs e )
+		{
+			ExportPersonsByCurrency( DATE_TIME.ExportCurrencyDate_7 );
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_ExportRecentPerson_30_Click( object sender, EventArgs e )
+		{
+			ExportPersonsByCurrency( DATE_TIME.ExportCurrencyDate_30 );
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_ExportAllPersons_Click( object sender, EventArgs e )
+		{
+			ExportPersonsByCurrency( DATE_TIME.ExportCurrencyDate_All );
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_FirstPerson_Click( object sender, EventArgs e )
+		{
+			Person = all_Persons.FirstPerson;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_NextPerson_Click( object sender, EventArgs e )
+		{
+			Person = all_Persons.NextPerson;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_PreviousPerson_Click( object sender, EventArgs e )
+		{
+			Person = all_Persons.PreviousPerson;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_LastPerson_Click( object sender, EventArgs e )
+		{
+			Person = all_Persons.LastPerson;
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void mnu_Person_X_Addresses_Click( object sender, EventArgs e )
@@ -1053,35 +1025,10 @@ namespace CONTACTS.INTERFACE.FORMS
 		{
 
 		}
+		#endregion
 
 
 		#region EXPORT PERSONS
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_ExportCurrentPerson_Click( object sender, EventArgs e )
-		{
-			Person.ExportPerson();
-			_Messenger.PersonExported( Person.SortableName.Value );
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_ExportRecentPerson_1_Click( object sender, EventArgs e )
-		{
-			ExportPersonsByCurrency( DATE_TIME.ExportCurrencyDate_1 );
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_ExportRecentPerson_7_Click( object sender, EventArgs e )
-		{
-			ExportPersonsByCurrency( DATE_TIME.ExportCurrencyDate_7 );
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_ExportRecentPerson_30_Click( object sender, EventArgs e )
-		{
-			ExportPersonsByCurrency( DATE_TIME.ExportCurrencyDate_30 );
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void mnu_ExportAllPersons_Click( object sender, EventArgs e )
-		{
-			ExportPersonsByCurrency( DATE_TIME.ExportCurrencyDate_All );
-		}
 		//___________________________________________________________________________________________________________________________________________
 		/// <summary>
 		/// Processes all Person With a currency date on or AFTER dt.
@@ -1126,6 +1073,54 @@ namespace CONTACTS.INTERFACE.FORMS
 		}
 		#endregion
 
+
+
+		#region INITIALISATION
+		//___________________________________________________________________________________________________________________________________________
+		private void InitialiseForm()
+		{
+			this.Text = db_Connector.PartiallyQualifiedFileName;
+			SetTabIndices();
+			tbx_Matches.Focus();
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void SetTabIndices()
+		{
+			tbx_Matches.TabIndex = 0;
+			tbx_ProperSurname.TabIndex = 1;
+			btn_ElaborateNames.TabIndex = 2;
+			tbx_GivenName.TabIndex = 3;
+			tbx_Gender.TabIndex = 4;
+			tbx_MiddleNames.TabIndex = 5;
+			tbx_NickName.TabIndex = 6;
+			tbx_BirthName.TabIndex = 7;
+			tbx_Prefixes.TabIndex = 8;
+			tbx_Suffixes.TabIndex = 9;
+			dbx_Birthday.TabIndex = 10;
+			btn_ClearBirthDate.TabIndex = 11;
+			dbx_DeathDate.TabIndex = 12;
+			btn_ClearDeathDate.TabIndex = 13;
+			dbx_WeddingDate.TabIndex = 14;
+			btn_ClearWeddingDate.TabIndex = 15;
+			dbx_CurrencyDate.TabIndex = 16;
+			btn_CurrencyNow.TabIndex = 17;
+			tbx_Notes.TabIndex = 18;
+			chk_Selected.TabIndex = 19;
+			chk_Enlightened.TabIndex = 20;
+			chk_HolySomething.TabIndex = 21;
+			chk_NewLeftPerson.TabIndex = 22;
+			chk_NoRightPerson.TabIndex = 23;
+			chk_SundayMass.TabIndex = 24;
+			chk_DefaultRow.TabIndex = 25;
+			chk_Export.TabIndex = 26;
+			chk_TimeTalent.TabIndex = 27;
+			chk_Minister.TabIndex = 28;
+			chk_Sacristan.TabIndex = 29;
+			chk_Vigil.TabIndex = 30;
+			chk_SundayMass.TabIndex = 31;
+			btn_Close.TabIndex = 32;
+		}
 		#endregion
+
 	}
 }

@@ -777,21 +777,21 @@
 			// mnu_NewAddress
 			// 
 			mnu_NewAddress.Name = "mnu_NewAddress";
-			mnu_NewAddress.Size = new Size( 180, 22 );
+			mnu_NewAddress.Size = new Size( 166, 22 );
 			mnu_NewAddress.Text = "New Address";
 			mnu_NewAddress.Click +=  mnu_NewAddress_Click ;
 			// 
 			// mnu_InsertAddress
 			// 
 			mnu_InsertAddress.Name = "mnu_InsertAddress";
-			mnu_InsertAddress.Size = new Size( 180, 22 );
+			mnu_InsertAddress.Size = new Size( 166, 22 );
 			mnu_InsertAddress.Text = "INSERT Address";
 			mnu_InsertAddress.Click +=  mnu_InsertAddress_Click ;
 			// 
 			// mnu_UpdateAddress
 			// 
 			mnu_UpdateAddress.Name = "mnu_UpdateAddress";
-			mnu_UpdateAddress.Size = new Size( 180, 22 );
+			mnu_UpdateAddress.Size = new Size( 166, 22 );
 			mnu_UpdateAddress.Text = "UPDATE Address";
 			mnu_UpdateAddress.Click +=  mnu_UpdateAddress_Click ;
 			// 
@@ -805,8 +805,8 @@
 			// mnu_FirstAddress
 			// 
 			mnu_FirstAddress.Name = "mnu_FirstAddress";
-			mnu_FirstAddress.Size = new Size( 48, 25 );
-			mnu_FirstAddress.Text = "| n=1";
+			mnu_FirstAddress.Size = new Size( 56, 25 );
+			mnu_FirstAddress.Text = "|> n=1";
 			mnu_FirstAddress.ToolTipText = "Move to first address in Address table.";
 			mnu_FirstAddress.Click +=  mnu_FirstAddress_Click ;
 			// 
@@ -829,8 +829,8 @@
 			// mnu_LastAddress
 			// 
 			mnu_LastAddress.Name = "mnu_LastAddress";
-			mnu_LastAddress.Size = new Size( 45, 25 );
-			mnu_LastAddress.Text = "nth |";
+			mnu_LastAddress.Size = new Size( 53, 25 );
+			mnu_LastAddress.Text = "nth <|";
 			mnu_LastAddress.ToolTipText = "Move to the current last address in the Address table.";
 			mnu_LastAddress.Click +=  mnu_LastAddress_Click ;
 			// 
