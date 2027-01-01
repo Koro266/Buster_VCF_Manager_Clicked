@@ -41,5 +41,10 @@ namespace CONTACTS.LOCAL.TERTIARY.TAG
 				return prefix + prefixed[^3..]; ;
 			}
 		}
+		//_______________________________________________________________________________________________________________________________________
+		public string PkAttached
+		{
+			get { return TagText + ": " + PkTag.AsString; }
+		}
 	}
 }

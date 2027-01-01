@@ -183,7 +183,7 @@ namespace CONTACTS.INTERFACE.CONNECTORS
 		private void LoadTreeView()
 		{
 			TreeViewTags.DisplayTags();
-			HighlitePersonTags();
+			//HighlitePersonTags();
 		}
 		//___________________________________________________________________________________________________________________________________________________
 		private void HighlitePersonTags()

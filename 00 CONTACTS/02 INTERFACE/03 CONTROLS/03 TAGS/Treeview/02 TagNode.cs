@@ -25,7 +25,8 @@ namespace CONTACTS.INTERFACE.CONTROLS.TREEVIEW.TAG
 		public TagNode( TAG_ROW tag_row )
 		{
 			_TagRow = tag_row;
-			_TreeNode = new TreeNode( TagRow.TagText.AsIs );
+			//_TreeNode = new TreeNode( TagRow.TagText.AsIs );
+			_TreeNode = new TreeNode( PkDisplayed );
 			_TreeNode.Name = TagRow.NodeName;
 			_TreeNode.Tag = tag_row;
 			_IsRootNode = tag_row.IsRootTag.Value;
@@ -52,7 +53,15 @@ namespace CONTACTS.INTERFACE.CONTROLS.TREEVIEW.TAG
 		}
 		//___________________________________________________________________________________________________________________________________________________
 		/// <summary>
-		///Contrives a tag name by 'TAG_' + the PK of the tag row.
+		///Contrives a tag name by tag_name + the PK of the tag row.
+		/// </summary>
+		public string PkDisplayed
+		{
+			get { return TagRow.PkAttached; }
+		}
+		//___________________________________________________________________________________________________________________________________________________
+		/// <summary>
+		///Contrives a tag name by 'NodeKey_' + the PK of the tag row.
 		/// </summary>
 		public string Name
 		{
