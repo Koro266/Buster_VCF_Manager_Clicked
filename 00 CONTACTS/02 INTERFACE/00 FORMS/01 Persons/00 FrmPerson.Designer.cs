@@ -117,7 +117,9 @@
 			tbx_FindPk = new ToolStripTextBox();
 			tbx_PkPerson = new ToolStripTextBox();
 			tool_Tips = new ToolTip( components );
+			groupBox1 = new GroupBox();
 			mnu_Strip.SuspendLayout();
+			groupBox1.SuspendLayout();
 			SuspendLayout();
 			// 
 			// lbl_Gender
@@ -125,7 +127,7 @@
 			lbl_Gender.AutoSize = true;
 			lbl_Gender.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
 			lbl_Gender.ForeColor = Color.FromArgb(     192,     0,     0 );
-			lbl_Gender.Location = new Point( 74, 139 );
+			lbl_Gender.Location = new Point( 73, 127 );
 			lbl_Gender.Name = "lbl_Gender";
 			lbl_Gender.Size = new Size( 58, 19 );
 			lbl_Gender.TabIndex = 101;
@@ -137,7 +139,7 @@
 			lbl_ProperSurname.AutoSize = true;
 			lbl_ProperSurname.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
 			lbl_ProperSurname.ForeColor = Color.FromArgb(     192,     0,     0 );
-			lbl_ProperSurname.Location = new Point( 13, 78 );
+			lbl_ProperSurname.Location = new Point( 12, 66 );
 			lbl_ProperSurname.Name = "lbl_ProperSurname";
 			lbl_ProperSurname.Size = new Size( 119, 19 );
 			lbl_ProperSurname.TabIndex = 102;
@@ -149,7 +151,7 @@
 			lbl_GivenName.AutoSize = true;
 			lbl_GivenName.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
 			lbl_GivenName.ForeColor = Color.FromArgb(     192,     0,     0 );
-			lbl_GivenName.Location = new Point( 41, 110 );
+			lbl_GivenName.Location = new Point( 40, 98 );
 			lbl_GivenName.Name = "lbl_GivenName";
 			lbl_GivenName.Size = new Size( 91, 19 );
 			lbl_GivenName.TabIndex = 5;
@@ -161,7 +163,7 @@
 			lbl_MiddleNames.AutoSize = true;
 			lbl_MiddleNames.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
 			lbl_MiddleNames.ForeColor = Color.FromArgb(     192,     0,     0 );
-			lbl_MiddleNames.Location = new Point( 16, 173 );
+			lbl_MiddleNames.Location = new Point( 15, 161 );
 			lbl_MiddleNames.Name = "lbl_MiddleNames";
 			lbl_MiddleNames.Size = new Size( 116, 19 );
 			lbl_MiddleNames.TabIndex = 4;
@@ -173,7 +175,7 @@
 			lbl_Nickname.AutoSize = true;
 			lbl_Nickname.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
 			lbl_Nickname.ForeColor = Color.FromArgb(     192,     0,     0 );
-			lbl_Nickname.Location = new Point( 56, 204 );
+			lbl_Nickname.Location = new Point( 55, 192 );
 			lbl_Nickname.Name = "lbl_Nickname";
 			lbl_Nickname.Size = new Size( 76, 19 );
 			lbl_Nickname.TabIndex = 5;
@@ -185,7 +187,7 @@
 			lbl_BirthName.AutoSize = true;
 			lbl_BirthName.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
 			lbl_BirthName.ForeColor = Color.FromArgb(     192,     0,     0 );
-			lbl_BirthName.Location = new Point( 47, 234 );
+			lbl_BirthName.Location = new Point( 46, 222 );
 			lbl_BirthName.Name = "lbl_BirthName";
 			lbl_BirthName.Size = new Size( 85, 19 );
 			lbl_BirthName.TabIndex = 6;
@@ -197,7 +199,7 @@
 			lbl_Prefixes.AutoSize = true;
 			lbl_Prefixes.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
 			lbl_Prefixes.ForeColor = Color.FromArgb(     192,     0,     0 );
-			lbl_Prefixes.Location = new Point( 69, 266 );
+			lbl_Prefixes.Location = new Point( 68, 254 );
 			lbl_Prefixes.Name = "lbl_Prefixes";
 			lbl_Prefixes.Size = new Size( 63, 19 );
 			lbl_Prefixes.TabIndex = 7;
@@ -209,7 +211,7 @@
 			lbl_Suffixes.AutoSize = true;
 			lbl_Suffixes.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
 			lbl_Suffixes.ForeColor = Color.FromArgb(     192,     0,     0 );
-			lbl_Suffixes.Location = new Point( 71, 298 );
+			lbl_Suffixes.Location = new Point( 70, 286 );
 			lbl_Suffixes.Name = "lbl_Suffixes";
 			lbl_Suffixes.Size = new Size( 61, 19 );
 			lbl_Suffixes.TabIndex = 8;
@@ -221,7 +223,7 @@
 			lbl_BirthDate.AutoSize = true;
 			lbl_BirthDate.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
 			lbl_BirthDate.ForeColor = Color.FromArgb(     192,     0,     0 );
-			lbl_BirthDate.Location = new Point( 56, 328 );
+			lbl_BirthDate.Location = new Point( 55, 316 );
 			lbl_BirthDate.Name = "lbl_BirthDate";
 			lbl_BirthDate.Size = new Size( 76, 19 );
 			lbl_BirthDate.TabIndex = 9;
@@ -233,7 +235,7 @@
 			lbl_DeathDate.AutoSize = true;
 			lbl_DeathDate.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
 			lbl_DeathDate.ForeColor = Color.FromArgb(     192,     0,     0 );
-			lbl_DeathDate.Location = new Point( 49, 356 );
+			lbl_DeathDate.Location = new Point( 48, 344 );
 			lbl_DeathDate.Name = "lbl_DeathDate";
 			lbl_DeathDate.Size = new Size( 83, 19 );
 			lbl_DeathDate.TabIndex = 10;
@@ -245,7 +247,7 @@
 			lbl_WeddingDate.AutoSize = true;
 			lbl_WeddingDate.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
 			lbl_WeddingDate.ForeColor = Color.FromArgb(     192,     0,     0 );
-			lbl_WeddingDate.Location = new Point( 27, 384 );
+			lbl_WeddingDate.Location = new Point( 26, 372 );
 			lbl_WeddingDate.Name = "lbl_WeddingDate";
 			lbl_WeddingDate.Size = new Size( 105, 19 );
 			lbl_WeddingDate.TabIndex = 11;
@@ -257,7 +259,7 @@
 			lbl_SURNAME.AutoSize = true;
 			lbl_SURNAME.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
 			lbl_SURNAME.ForeColor = Color.Blue;
-			lbl_SURNAME.Location = new Point( 55, 528 );
+			lbl_SURNAME.Location = new Point( 54, 516 );
 			lbl_SURNAME.Name = "lbl_SURNAME";
 			lbl_SURNAME.Size = new Size( 77, 19 );
 			lbl_SURNAME.TabIndex = 13;
@@ -269,7 +271,7 @@
 			lbl_NaturalName.AutoSize = true;
 			lbl_NaturalName.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
 			lbl_NaturalName.ForeColor = Color.Blue;
-			lbl_NaturalName.Location = new Point( 29, 559 );
+			lbl_NaturalName.Location = new Point( 28, 547 );
 			lbl_NaturalName.Name = "lbl_NaturalName";
 			lbl_NaturalName.Size = new Size( 103, 19 );
 			lbl_NaturalName.TabIndex = 14;
@@ -281,7 +283,7 @@
 			lbl_SortableName.AutoSize = true;
 			lbl_SortableName.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
 			lbl_SortableName.ForeColor = Color.Blue;
-			lbl_SortableName.Location = new Point( 22, 589 );
+			lbl_SortableName.Location = new Point( 21, 577 );
 			lbl_SortableName.Name = "lbl_SortableName";
 			lbl_SortableName.Size = new Size( 110, 19 );
 			lbl_SortableName.TabIndex = 15;
@@ -293,7 +295,7 @@
 			lbl_CurrencyDate.AutoSize = true;
 			lbl_CurrencyDate.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
 			lbl_CurrencyDate.ForeColor = Color.FromArgb(     192,     0,     0 );
-			lbl_CurrencyDate.Location = new Point( 28, 410 );
+			lbl_CurrencyDate.Location = new Point( 27, 398 );
 			lbl_CurrencyDate.Name = "lbl_CurrencyDate";
 			lbl_CurrencyDate.Size = new Size( 104, 19 );
 			lbl_CurrencyDate.TabIndex = 16;
@@ -303,7 +305,7 @@
 			// tbx_Gender
 			// 
 			tbx_Gender.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_Gender.Location = new Point( 142, 136 );
+			tbx_Gender.Location = new Point( 141, 124 );
 			tbx_Gender.MaxLength = 1;
 			tbx_Gender.Name = "tbx_Gender";
 			tbx_Gender.Size = new Size( 116, 25 );
@@ -315,7 +317,7 @@
 			// tbx_ProperSurname
 			// 
 			tbx_ProperSurname.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_ProperSurname.Location = new Point( 142, 74 );
+			tbx_ProperSurname.Location = new Point( 141, 62 );
 			tbx_ProperSurname.Name = "tbx_ProperSurname";
 			tbx_ProperSurname.Size = new Size( 233, 25 );
 			tbx_ProperSurname.TabIndex = 2;
@@ -327,7 +329,7 @@
 			// 
 			tbx_GivenName.BackColor = Color.White;
 			tbx_GivenName.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_GivenName.Location = new Point( 142, 105 );
+			tbx_GivenName.Location = new Point( 141, 93 );
 			tbx_GivenName.Name = "tbx_GivenName";
 			tbx_GivenName.Size = new Size( 233, 25 );
 			tbx_GivenName.TabIndex = 3;
@@ -339,7 +341,7 @@
 			// 
 			tbx_MiddleNames.BackColor = Color.White;
 			tbx_MiddleNames.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_MiddleNames.Location = new Point( 142, 168 );
+			tbx_MiddleNames.Location = new Point( 141, 156 );
 			tbx_MiddleNames.Name = "tbx_MiddleNames";
 			tbx_MiddleNames.Size = new Size( 233, 25 );
 			tbx_MiddleNames.TabIndex = 3;
@@ -351,7 +353,7 @@
 			// 
 			tbx_NickName.BackColor = Color.White;
 			tbx_NickName.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_NickName.Location = new Point( 142, 199 );
+			tbx_NickName.Location = new Point( 141, 187 );
 			tbx_NickName.Name = "tbx_NickName";
 			tbx_NickName.Size = new Size( 233, 25 );
 			tbx_NickName.TabIndex = 4;
@@ -362,7 +364,7 @@
 			// tbx_BirthName
 			// 
 			tbx_BirthName.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_BirthName.Location = new Point( 142, 230 );
+			tbx_BirthName.Location = new Point( 141, 218 );
 			tbx_BirthName.Name = "tbx_BirthName";
 			tbx_BirthName.Size = new Size( 233, 25 );
 			tbx_BirthName.TabIndex = 5;
@@ -373,7 +375,7 @@
 			// tbx_Prefixes
 			// 
 			tbx_Prefixes.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_Prefixes.Location = new Point( 142, 261 );
+			tbx_Prefixes.Location = new Point( 141, 249 );
 			tbx_Prefixes.Name = "tbx_Prefixes";
 			tbx_Prefixes.Size = new Size( 233, 25 );
 			tbx_Prefixes.TabIndex = 6;
@@ -384,7 +386,7 @@
 			// tbx_Suffixes
 			// 
 			tbx_Suffixes.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_Suffixes.Location = new Point( 142, 292 );
+			tbx_Suffixes.Location = new Point( 141, 280 );
 			tbx_Suffixes.Name = "tbx_Suffixes";
 			tbx_Suffixes.Size = new Size( 233, 25 );
 			tbx_Suffixes.TabIndex = 7;
@@ -395,7 +397,7 @@
 			// tbx_UpperSurname
 			// 
 			tbx_UpperSurname.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_UpperSurname.Location = new Point( 142, 524 );
+			tbx_UpperSurname.Location = new Point( 141, 512 );
 			tbx_UpperSurname.Name = "tbx_UpperSurname";
 			tbx_UpperSurname.Size = new Size( 416, 25 );
 			tbx_UpperSurname.TabIndex = 14;
@@ -404,7 +406,7 @@
 			// tbx_NaturalName
 			// 
 			tbx_NaturalName.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_NaturalName.Location = new Point( 142, 555 );
+			tbx_NaturalName.Location = new Point( 141, 543 );
 			tbx_NaturalName.Name = "tbx_NaturalName";
 			tbx_NaturalName.Size = new Size( 416, 25 );
 			tbx_NaturalName.TabIndex = 15;
@@ -413,7 +415,7 @@
 			// tbx_SortableName
 			// 
 			tbx_SortableName.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_SortableName.Location = new Point( 142, 586 );
+			tbx_SortableName.Location = new Point( 141, 574 );
 			tbx_SortableName.Name = "tbx_SortableName";
 			tbx_SortableName.Size = new Size( 416, 25 );
 			tbx_SortableName.TabIndex = 16;
@@ -423,7 +425,7 @@
 			// 
 			btn_CurrencyNow.Font = new Font( "Rockwell", 11F, FontStyle.Bold, GraphicsUnit.Point );
 			btn_CurrencyNow.ForeColor = Color.Maroon;
-			btn_CurrencyNow.Location = new Point( 351, 409 );
+			btn_CurrencyNow.Location = new Point( 350, 397 );
 			btn_CurrencyNow.Name = "btn_CurrencyNow";
 			btn_CurrencyNow.Size = new Size( 50, 25 );
 			btn_CurrencyNow.TabIndex = 15;
@@ -438,7 +440,7 @@
 			dbx_Birthday.CustomFormat = "d MMMM yyyy";
 			dbx_Birthday.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
 			dbx_Birthday.Format = DateTimePickerFormat.Custom;
-			dbx_Birthday.Location = new Point( 142, 323 );
+			dbx_Birthday.Location = new Point( 141, 311 );
 			dbx_Birthday.Name = "dbx_Birthday";
 			dbx_Birthday.Size = new Size( 233, 23 );
 			dbx_Birthday.TabIndex = 8;
@@ -450,7 +452,7 @@
 			dbx_WeddingDate.CustomFormat = "d MMMM yyyy";
 			dbx_WeddingDate.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
 			dbx_WeddingDate.Format = DateTimePickerFormat.Custom;
-			dbx_WeddingDate.Location = new Point( 142, 381 );
+			dbx_WeddingDate.Location = new Point( 141, 369 );
 			dbx_WeddingDate.Name = "dbx_WeddingDate";
 			dbx_WeddingDate.Size = new Size( 233, 23 );
 			dbx_WeddingDate.TabIndex = 12;
@@ -462,7 +464,7 @@
 			dbx_DeathDate.CustomFormat = "d MMMM yyyy";
 			dbx_DeathDate.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
 			dbx_DeathDate.Format = DateTimePickerFormat.Custom;
-			dbx_DeathDate.Location = new Point( 142, 352 );
+			dbx_DeathDate.Location = new Point( 141, 340 );
 			dbx_DeathDate.Name = "dbx_DeathDate";
 			dbx_DeathDate.Size = new Size( 233, 23 );
 			dbx_DeathDate.TabIndex = 10;
@@ -473,7 +475,7 @@
 			dbx_CurrencyDate.CustomFormat = "ddd, d MMM yyyy HH:mm";
 			dbx_CurrencyDate.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
 			dbx_CurrencyDate.Format = DateTimePickerFormat.Custom;
-			dbx_CurrencyDate.Location = new Point( 142, 410 );
+			dbx_CurrencyDate.Location = new Point( 141, 398 );
 			dbx_CurrencyDate.Name = "dbx_CurrencyDate";
 			dbx_CurrencyDate.Size = new Size( 203, 23 );
 			dbx_CurrencyDate.TabIndex = 14;
@@ -483,7 +485,7 @@
 			// 
 			btn_Close.Font = new Font( "Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point );
 			btn_Close.ForeColor = Color.Maroon;
-			btn_Close.Location = new Point( 737, 618 );
+			btn_Close.Location = new Point( 736, 606 );
 			btn_Close.Name = "btn_Close";
 			btn_Close.Size = new Size( 133, 30 );
 			btn_Close.TabIndex = 7;
@@ -494,7 +496,7 @@
 			// tbx_Initials
 			// 
 			tbx_Initials.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_Initials.Location = new Point( 142, 493 );
+			tbx_Initials.Location = new Point( 141, 481 );
 			tbx_Initials.Name = "tbx_Initials";
 			tbx_Initials.Size = new Size( 73, 25 );
 			tbx_Initials.TabIndex = 17;
@@ -505,7 +507,7 @@
 			lbl_Initials.AutoSize = true;
 			lbl_Initials.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
 			lbl_Initials.ForeColor = Color.Blue;
-			lbl_Initials.Location = new Point( 80, 496 );
+			lbl_Initials.Location = new Point( 79, 484 );
 			lbl_Initials.Name = "lbl_Initials";
 			lbl_Initials.Size = new Size( 52, 19 );
 			lbl_Initials.TabIndex = 51;
@@ -519,7 +521,7 @@
 			lbx_MatchingPersons.ForeColor = Color.Blue;
 			lbx_MatchingPersons.FormattingEnabled = true;
 			lbx_MatchingPersons.ItemHeight = 15;
-			lbx_MatchingPersons.Location = new Point( 564, 34 );
+			lbx_MatchingPersons.Location = new Point( 563, 22 );
 			lbx_MatchingPersons.Name = "lbx_MatchingPersons";
 			lbx_MatchingPersons.Size = new Size( 306, 574 );
 			lbx_MatchingPersons.TabIndex = 1;
@@ -530,7 +532,7 @@
 			// 
 			tbx_Notes.BackColor = SystemColors.Window;
 			tbx_Notes.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_Notes.Location = new Point( 142, 440 );
+			tbx_Notes.Location = new Point( 141, 428 );
 			tbx_Notes.Name = "tbx_Notes";
 			tbx_Notes.Size = new Size( 416, 25 );
 			tbx_Notes.TabIndex = 13;
@@ -543,7 +545,7 @@
 			lbl_Notes.AutoSize = true;
 			lbl_Notes.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
 			lbl_Notes.ForeColor = Color.FromArgb(     192,     0,     0 );
-			lbl_Notes.Location = new Point( 80, 440 );
+			lbl_Notes.Location = new Point( 79, 428 );
 			lbl_Notes.Name = "lbl_Notes";
 			lbl_Notes.Size = new Size( 48, 19 );
 			lbl_Notes.TabIndex = 88;
@@ -555,7 +557,7 @@
 			tbx_Messages.BackColor = Color.FromArgb(     255,     255,     192 );
 			tbx_Messages.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			tbx_Messages.ForeColor = Color.ForestGreen;
-			tbx_Messages.Location = new Point( 142, 620 );
+			tbx_Messages.Location = new Point( 141, 608 );
 			tbx_Messages.Name = "tbx_Messages";
 			tbx_Messages.PlaceholderText = "--";
 			tbx_Messages.Size = new Size( 589, 25 );
@@ -567,7 +569,7 @@
 			label2.AutoSize = true;
 			label2.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			label2.ForeColor = Color.FromArgb(     192,     0,     0 );
-			label2.Location = new Point( 474, 410 );
+			label2.Location = new Point( 473, 398 );
 			label2.Name = "label2";
 			label2.Size = new Size( 71, 17 );
 			label2.TabIndex = 136;
@@ -576,7 +578,7 @@
 			// tbx_EhsOrder
 			// 
 			tbx_EhsOrder.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_EhsOrder.Location = new Point( 421, 405 );
+			tbx_EhsOrder.Location = new Point( 420, 393 );
 			tbx_EhsOrder.Name = "tbx_EhsOrder";
 			tbx_EhsOrder.ReadOnly = true;
 			tbx_EhsOrder.Size = new Size( 50, 25 );
@@ -588,7 +590,7 @@
 			chk_SundayMass.AutoSize = true;
 			chk_SundayMass.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_SundayMass.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_SundayMass.Location = new Point( 421, 379 );
+			chk_SundayMass.Location = new Point( 420, 367 );
 			chk_SundayMass.Name = "chk_SundayMass";
 			chk_SundayMass.Size = new Size( 113, 21 );
 			chk_SundayMass.TabIndex = 134;
@@ -601,7 +603,7 @@
 			chk_Vigil.AutoSize = true;
 			chk_Vigil.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_Vigil.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_Vigil.Location = new Point( 421, 355 );
+			chk_Vigil.Location = new Point( 420, 343 );
 			chk_Vigil.Name = "chk_Vigil";
 			chk_Vigil.Size = new Size( 62, 21 );
 			chk_Vigil.TabIndex = 133;
@@ -614,7 +616,7 @@
 			chk_Sacristan.AutoSize = true;
 			chk_Sacristan.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_Sacristan.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_Sacristan.Location = new Point( 421, 331 );
+			chk_Sacristan.Location = new Point( 420, 319 );
 			chk_Sacristan.Name = "chk_Sacristan";
 			chk_Sacristan.Size = new Size( 88, 21 );
 			chk_Sacristan.TabIndex = 132;
@@ -627,7 +629,7 @@
 			chk_Minister.AutoSize = true;
 			chk_Minister.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_Minister.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_Minister.Location = new Point( 421, 307 );
+			chk_Minister.Location = new Point( 420, 295 );
 			chk_Minister.Name = "chk_Minister";
 			chk_Minister.Size = new Size( 84, 21 );
 			chk_Minister.TabIndex = 131;
@@ -640,7 +642,7 @@
 			chk_TimeTalent.AutoSize = true;
 			chk_TimeTalent.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_TimeTalent.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_TimeTalent.Location = new Point( 421, 283 );
+			chk_TimeTalent.Location = new Point( 420, 271 );
 			chk_TimeTalent.Name = "chk_TimeTalent";
 			chk_TimeTalent.Size = new Size( 118, 21 );
 			chk_TimeTalent.TabIndex = 130;
@@ -653,7 +655,7 @@
 			chk_Export.AutoSize = true;
 			chk_Export.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_Export.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_Export.Location = new Point( 421, 91 );
+			chk_Export.Location = new Point( 420, 79 );
 			chk_Export.Name = "chk_Export";
 			chk_Export.Size = new Size( 72, 21 );
 			chk_Export.TabIndex = 129;
@@ -666,7 +668,7 @@
 			chk_DefaultRow.AutoSize = true;
 			chk_DefaultRow.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_DefaultRow.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_DefaultRow.Location = new Point( 421, 67 );
+			chk_DefaultRow.Location = new Point( 420, 55 );
 			chk_DefaultRow.Name = "chk_DefaultRow";
 			chk_DefaultRow.Size = new Size( 109, 21 );
 			chk_DefaultRow.TabIndex = 128;
@@ -679,7 +681,7 @@
 			chk_NoRightPerson.AutoSize = true;
 			chk_NoRightPerson.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_NoRightPerson.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_NoRightPerson.Location = new Point( 421, 187 );
+			chk_NoRightPerson.Location = new Point( 420, 175 );
 			chk_NoRightPerson.Name = "chk_NoRightPerson";
 			chk_NoRightPerson.Size = new Size( 134, 21 );
 			chk_NoRightPerson.TabIndex = 127;
@@ -692,7 +694,7 @@
 			chk_NewLeftPerson.AutoSize = true;
 			chk_NewLeftPerson.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_NewLeftPerson.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_NewLeftPerson.Location = new Point( 421, 163 );
+			chk_NewLeftPerson.Location = new Point( 420, 151 );
 			chk_NewLeftPerson.Name = "chk_NewLeftPerson";
 			chk_NewLeftPerson.Size = new Size( 134, 21 );
 			chk_NewLeftPerson.TabIndex = 126;
@@ -705,7 +707,7 @@
 			chk_HolySomething.AutoSize = true;
 			chk_HolySomething.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_HolySomething.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_HolySomething.Location = new Point( 421, 235 );
+			chk_HolySomething.Location = new Point( 420, 223 );
 			chk_HolySomething.Name = "chk_HolySomething";
 			chk_HolySomething.Size = new Size( 133, 21 );
 			chk_HolySomething.TabIndex = 125;
@@ -718,7 +720,7 @@
 			chk_Enlightened.AutoSize = true;
 			chk_Enlightened.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_Enlightened.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_Enlightened.Location = new Point( 421, 211 );
+			chk_Enlightened.Location = new Point( 420, 199 );
 			chk_Enlightened.Name = "chk_Enlightened";
 			chk_Enlightened.Size = new Size( 107, 21 );
 			chk_Enlightened.TabIndex = 124;
@@ -731,7 +733,7 @@
 			chk_Selected.AutoSize = true;
 			chk_Selected.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_Selected.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_Selected.Location = new Point( 421, 43 );
+			chk_Selected.Location = new Point( 420, 31 );
 			chk_Selected.Name = "chk_Selected";
 			chk_Selected.Size = new Size( 84, 21 );
 			chk_Selected.TabIndex = 123;
@@ -744,7 +746,7 @@
 			chk_Blocked.AutoSize = true;
 			chk_Blocked.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_Blocked.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_Blocked.Location = new Point( 421, 115 );
+			chk_Blocked.Location = new Point( 420, 103 );
 			chk_Blocked.Name = "chk_Blocked";
 			chk_Blocked.Size = new Size( 81, 21 );
 			chk_Blocked.TabIndex = 137;
@@ -757,7 +759,7 @@
 			chk_Inactive.AutoSize = true;
 			chk_Inactive.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_Inactive.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_Inactive.Location = new Point( 421, 139 );
+			chk_Inactive.Location = new Point( 420, 127 );
 			chk_Inactive.Name = "chk_Inactive";
 			chk_Inactive.Size = new Size( 81, 21 );
 			chk_Inactive.TabIndex = 138;
@@ -770,7 +772,7 @@
 			chk_StTheresa.AutoSize = true;
 			chk_StTheresa.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_StTheresa.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_StTheresa.Location = new Point( 421, 259 );
+			chk_StTheresa.Location = new Point( 420, 247 );
 			chk_StTheresa.Name = "chk_StTheresa";
 			chk_StTheresa.Size = new Size( 106, 21 );
 			chk_StTheresa.TabIndex = 139;
@@ -783,7 +785,7 @@
 			label3.AutoSize = true;
 			label3.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
 			label3.ForeColor = Color.Blue;
-			label3.Location = new Point( 59, 47 );
+			label3.Location = new Point( 58, 35 );
 			label3.Name = "label3";
 			label3.Size = new Size( 78, 19 );
 			label3.TabIndex = 118;
@@ -792,7 +794,7 @@
 			// tbx_Matches
 			// 
 			tbx_Matches.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_Matches.Location = new Point( 142, 44 );
+			tbx_Matches.Location = new Point( 141, 32 );
 			tbx_Matches.Name = "tbx_Matches";
 			tbx_Matches.Size = new Size( 233, 23 );
 			tbx_Matches.TabIndex = 0;
@@ -804,7 +806,7 @@
 			label1.AutoSize = true;
 			label1.Font = new Font( "Segoe UI", 14.25F,    FontStyle.Bold  |  FontStyle.Underline , GraphicsUnit.Point );
 			label1.ForeColor = Color.Blue;
-			label1.Location = new Point( 6, 466 );
+			label1.Location = new Point( 5, 454 );
 			label1.Name = "label1";
 			label1.Size = new Size( 146, 25 );
 			label1.TabIndex = 105;
@@ -816,7 +818,7 @@
 			btn_ElaborateNames.FlatStyle = FlatStyle.Popup;
 			btn_ElaborateNames.Font = new Font( "Rockwell", 11F, FontStyle.Bold, GraphicsUnit.Point );
 			btn_ElaborateNames.ForeColor = Color.Maroon;
-			btn_ElaborateNames.Location = new Point( 381, 76 );
+			btn_ElaborateNames.Location = new Point( 380, 64 );
 			btn_ElaborateNames.Name = "btn_ElaborateNames";
 			btn_ElaborateNames.Size = new Size( 20, 20 );
 			btn_ElaborateNames.TabIndex = 2;
@@ -831,7 +833,7 @@
 			btn_ClearWeddingDate.FlatStyle = FlatStyle.Popup;
 			btn_ClearWeddingDate.Font = new Font( "Rockwell", 11F, FontStyle.Bold, GraphicsUnit.Point );
 			btn_ClearWeddingDate.ForeColor = Color.Maroon;
-			btn_ClearWeddingDate.Location = new Point( 381, 381 );
+			btn_ClearWeddingDate.Location = new Point( 380, 369 );
 			btn_ClearWeddingDate.Name = "btn_ClearWeddingDate";
 			btn_ClearWeddingDate.Size = new Size( 20, 20 );
 			btn_ClearWeddingDate.TabIndex = 13;
@@ -846,7 +848,7 @@
 			btn_ClearDeathDate.FlatStyle = FlatStyle.Popup;
 			btn_ClearDeathDate.Font = new Font( "Rockwell", 11F, FontStyle.Bold, GraphicsUnit.Point );
 			btn_ClearDeathDate.ForeColor = Color.Maroon;
-			btn_ClearDeathDate.Location = new Point( 381, 353 );
+			btn_ClearDeathDate.Location = new Point( 380, 341 );
 			btn_ClearDeathDate.Name = "btn_ClearDeathDate";
 			btn_ClearDeathDate.Size = new Size( 20, 20 );
 			btn_ClearDeathDate.TabIndex = 11;
@@ -861,7 +863,7 @@
 			btn_ClearBirthDate.FlatStyle = FlatStyle.Popup;
 			btn_ClearBirthDate.Font = new Font( "Rockwell", 11F, FontStyle.Bold, GraphicsUnit.Point );
 			btn_ClearBirthDate.ForeColor = Color.Maroon;
-			btn_ClearBirthDate.Location = new Point( 381, 323 );
+			btn_ClearBirthDate.Location = new Point( 380, 311 );
 			btn_ClearBirthDate.Name = "btn_ClearBirthDate";
 			btn_ClearBirthDate.Size = new Size( 20, 20 );
 			btn_ClearBirthDate.TabIndex = 9;
@@ -876,7 +878,7 @@
 			mnu_Strip.Items.AddRange( new ToolStripItem[] { mnu_DbFunctions, mnu_FindPerson, mnu_ExportPerson, mnu_FirstPerson, mnu_NextPerson, mnu_PreviousPerson, mnu_LastPerson, mnu_Person_X, tbx_FindPk, tbx_PkPerson } );
 			mnu_Strip.Location = new Point( 0, 0 );
 			mnu_Strip.Name = "mnu_Strip";
-			mnu_Strip.Size = new Size( 880, 29 );
+			mnu_Strip.Size = new Size( 903, 29 );
 			mnu_Strip.TabIndex = 1;
 			mnu_Strip.Text = "menuStrip1";
 			// 
@@ -1047,6 +1049,7 @@
 			// tbx_FindPk
 			// 
 			tbx_FindPk.BorderStyle = BorderStyle.FixedSingle;
+			tbx_FindPk.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			tbx_FindPk.Name = "tbx_FindPk";
 			tbx_FindPk.Size = new Size( 100, 25 );
 			tbx_FindPk.ToolTipText = "Insert PK + Return ...";
@@ -1062,76 +1065,87 @@
 			tbx_PkPerson.Size = new Size( 100, 25 );
 			tbx_PkPerson.Text = "PK = ...";
 			// 
+			// groupBox1
+			// 
+			groupBox1.Controls.Add( tbx_Matches );
+			groupBox1.Controls.Add( tbx_Messages );
+			groupBox1.Controls.Add( lbl_MiddleNames );
+			groupBox1.Controls.Add( lbl_GivenName );
+			groupBox1.Controls.Add( label2 );
+			groupBox1.Controls.Add( lbl_Notes );
+			groupBox1.Controls.Add( tbx_EhsOrder );
+			groupBox1.Controls.Add( lbl_Nickname );
+			groupBox1.Controls.Add( chk_SundayMass );
+			groupBox1.Controls.Add( lbl_ProperSurname );
+			groupBox1.Controls.Add( tbx_NaturalName );
+			groupBox1.Controls.Add( lbl_BirthName );
+			groupBox1.Controls.Add( chk_Vigil );
+			groupBox1.Controls.Add( tbx_Notes );
+			groupBox1.Controls.Add( tbx_SortableName );
+			groupBox1.Controls.Add( lbl_Prefixes );
+			groupBox1.Controls.Add( chk_Sacristan );
+			groupBox1.Controls.Add( lbl_Gender );
+			groupBox1.Controls.Add( tbx_UpperSurname );
+			groupBox1.Controls.Add( lbl_Suffixes );
+			groupBox1.Controls.Add( chk_Minister );
+			groupBox1.Controls.Add( tbx_ProperSurname );
+			groupBox1.Controls.Add( btn_CurrencyNow );
+			groupBox1.Controls.Add( lbl_BirthDate );
+			groupBox1.Controls.Add( chk_TimeTalent );
+			groupBox1.Controls.Add( btn_Close );
+			groupBox1.Controls.Add( tbx_Suffixes );
+			groupBox1.Controls.Add( lbl_DeathDate );
+			groupBox1.Controls.Add( chk_Export );
+			groupBox1.Controls.Add( btn_ClearBirthDate );
+			groupBox1.Controls.Add( tbx_Prefixes );
+			groupBox1.Controls.Add( lbl_WeddingDate );
+			groupBox1.Controls.Add( chk_DefaultRow );
+			groupBox1.Controls.Add( btn_ClearDeathDate );
+			groupBox1.Controls.Add( tbx_BirthName );
+			groupBox1.Controls.Add( lbl_SURNAME );
+			groupBox1.Controls.Add( chk_NoRightPerson );
+			groupBox1.Controls.Add( btn_ClearWeddingDate );
+			groupBox1.Controls.Add( dbx_Birthday );
+			groupBox1.Controls.Add( tbx_Initials );
+			groupBox1.Controls.Add( chk_NewLeftPerson );
+			groupBox1.Controls.Add( btn_ElaborateNames );
+			groupBox1.Controls.Add( tbx_NickName );
+			groupBox1.Controls.Add( lbl_NaturalName );
+			groupBox1.Controls.Add( chk_HolySomething );
+			groupBox1.Controls.Add( lbx_MatchingPersons );
+			groupBox1.Controls.Add( dbx_WeddingDate );
+			groupBox1.Controls.Add( lbl_Initials );
+			groupBox1.Controls.Add( chk_Enlightened );
+			groupBox1.Controls.Add( label1 );
+			groupBox1.Controls.Add( tbx_MiddleNames );
+			groupBox1.Controls.Add( lbl_SortableName );
+			groupBox1.Controls.Add( chk_Selected );
+			groupBox1.Controls.Add( lbl_CurrencyDate );
+			groupBox1.Controls.Add( dbx_DeathDate );
+			groupBox1.Controls.Add( label3 );
+			groupBox1.Controls.Add( chk_Blocked );
+			groupBox1.Controls.Add( tbx_Gender );
+			groupBox1.Controls.Add( tbx_GivenName );
+			groupBox1.Controls.Add( chk_StTheresa );
+			groupBox1.Controls.Add( chk_Inactive );
+			groupBox1.Controls.Add( dbx_CurrencyDate );
+			groupBox1.Font = new Font( "Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point );
+			groupBox1.Location = new Point( 12, 39 );
+			groupBox1.Name = "groupBox1";
+			groupBox1.Size = new Size( 882, 652 );
+			groupBox1.TabIndex = 142;
+			groupBox1.TabStop = false;
+			groupBox1.Text = "Person Manager";
+			// 
 			// FrmPerson
 			// 
 			AutoScaleDimensions = new SizeF( 7F, 15F );
 			AutoScaleMode = AutoScaleMode.Font;
 			BackColor = Color.FromArgb(     255,     224,     192 );
 			CancelButton = btn_Close;
-			ClientSize = new Size( 880, 655 );
-			Controls.Add( tbx_Messages );
+			ClientSize = new Size( 903, 713 );
+			Controls.Add( groupBox1 );
 			Controls.Add( mnu_Strip );
-			Controls.Add( label2 );
-			Controls.Add( tbx_EhsOrder );
-			Controls.Add( chk_SundayMass );
-			Controls.Add( tbx_NaturalName );
-			Controls.Add( chk_Vigil );
-			Controls.Add( tbx_SortableName );
-			Controls.Add( chk_Sacristan );
-			Controls.Add( tbx_UpperSurname );
-			Controls.Add( chk_Minister );
-			Controls.Add( btn_CurrencyNow );
-			Controls.Add( chk_TimeTalent );
-			Controls.Add( tbx_Suffixes );
-			Controls.Add( chk_Export );
-			Controls.Add( tbx_Prefixes );
-			Controls.Add( chk_DefaultRow );
-			Controls.Add( tbx_BirthName );
-			Controls.Add( chk_NoRightPerson );
-			Controls.Add( dbx_Birthday );
-			Controls.Add( chk_NewLeftPerson );
-			Controls.Add( tbx_NickName );
-			Controls.Add( chk_HolySomething );
-			Controls.Add( dbx_WeddingDate );
-			Controls.Add( chk_Enlightened );
-			Controls.Add( tbx_MiddleNames );
-			Controls.Add( chk_Selected );
-			Controls.Add( dbx_DeathDate );
-			Controls.Add( chk_Blocked );
-			Controls.Add( tbx_GivenName );
-			Controls.Add( chk_Inactive );
-			Controls.Add( dbx_CurrencyDate );
-			Controls.Add( chk_StTheresa );
-			Controls.Add( tbx_Gender );
-			Controls.Add( label3 );
-			Controls.Add( lbl_CurrencyDate );
-			Controls.Add( tbx_Matches );
-			Controls.Add( lbl_SortableName );
-			Controls.Add( label1 );
-			Controls.Add( lbl_Initials );
-			Controls.Add( lbx_MatchingPersons );
-			Controls.Add( lbl_NaturalName );
-			Controls.Add( btn_ElaborateNames );
-			Controls.Add( tbx_Initials );
-			Controls.Add( btn_ClearWeddingDate );
-			Controls.Add( lbl_SURNAME );
-			Controls.Add( btn_ClearDeathDate );
-			Controls.Add( lbl_WeddingDate );
-			Controls.Add( btn_ClearBirthDate );
-			Controls.Add( lbl_DeathDate );
-			Controls.Add( btn_Close );
-			Controls.Add( lbl_BirthDate );
-			Controls.Add( tbx_ProperSurname );
-			Controls.Add( lbl_Suffixes );
-			Controls.Add( lbl_Gender );
-			Controls.Add( lbl_Prefixes );
-			Controls.Add( tbx_Notes );
-			Controls.Add( lbl_BirthName );
-			Controls.Add( lbl_ProperSurname );
-			Controls.Add( lbl_Nickname );
-			Controls.Add( lbl_Notes );
-			Controls.Add( lbl_GivenName );
-			Controls.Add( lbl_MiddleNames );
 			FormBorderStyle = FormBorderStyle.Fixed3D;
 			MainMenuStrip = mnu_Strip;
 			Name = "FrmPerson";
@@ -1140,6 +1154,8 @@
 			Text = "Person Manager";
 			mnu_Strip.ResumeLayout( false );
 			mnu_Strip.PerformLayout();
+			groupBox1.ResumeLayout( false );
+			groupBox1.PerformLayout();
 			ResumeLayout( false );
 			PerformLayout();
 
@@ -1237,5 +1253,6 @@
 		private ToolStripMenuItem mnu_Person_X_Websites;
 		private ToolStripMenuItem mnu_Person_X_Notes;
 		private ToolTip tool_Tips;
+		private GroupBox groupBox1;
 	}
 }

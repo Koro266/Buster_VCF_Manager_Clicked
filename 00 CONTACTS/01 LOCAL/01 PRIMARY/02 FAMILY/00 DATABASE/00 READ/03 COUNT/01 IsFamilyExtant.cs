@@ -28,15 +28,15 @@ namespace CONTACTS.LOCAL.PRIMARY.FAMILY
 				";
 
 				//_______________________________________________________________________________________________________________________________
+				/// <summary>
+				/// Returns TRUE if TDF_Families contains a row with pk_Family == pk_family.
+				/// </summary>
 				public IsFamilyExtant( int pk_family ) : base( sql_text )
 				{
 					COLUMNS.PK_Family pk_family_column = new COLUMNS.PK_Family( pk_family );
 					base.DbCommand.Parameters.Add( pk_family_column.DbParameter );
 				}
 				//_______________________________________________________________________________________________________________________________
-				/// <summary>
-				/// Returns TRUE if TDF_Person contains a row with pk_Person == pk_person.
-				/// </summary>
 				public bool Execute 
 				{
 					get { return base.RowCount > 0; } 

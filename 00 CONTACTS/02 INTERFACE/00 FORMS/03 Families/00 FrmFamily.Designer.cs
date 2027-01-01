@@ -145,13 +145,13 @@
 			box_FamilyData.Controls.Add( lbl_CurrencyDate );
 			box_FamilyData.Controls.Add( lbl_WeddingDate );
 			box_FamilyData.FlatStyle = FlatStyle.Flat;
-			box_FamilyData.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
+			box_FamilyData.Font = new Font( "Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point );
 			box_FamilyData.Location = new Point( 12, 32 );
 			box_FamilyData.Name = "box_FamilyData";
 			box_FamilyData.Size = new Size( 920, 546 );
 			box_FamilyData.TabIndex = 0;
 			box_FamilyData.TabStop = false;
-			box_FamilyData.Text = "Family Data";
+			box_FamilyData.Text = "Family Manager";
 			// 
 			// chk_IsExChristmas
 			// 
@@ -698,7 +698,7 @@
 			mnu_ExportRecentFamily_1.Name = "mnu_ExportRecentFamily_1";
 			mnu_ExportRecentFamily_1.Size = new Size( 184, 22 );
 			mnu_ExportRecentFamily_1.Text = "Updated yesterday";
-			mnu_ExportRecentFamily_1.ToolTipText = "Exports Families with a currency date after yesterday.";
+			mnu_ExportRecentFamily_1.ToolTipText = "Exports Families with a currency date after day before yesterday.";
 			mnu_ExportRecentFamily_1.Click +=  mnu_ExportRecentFamily_1_Click ;
 			// 
 			// mnu_ExportRecentFamily_7
@@ -819,6 +819,7 @@
 			// tbx_FindPk
 			// 
 			tbx_FindPk.BorderStyle = BorderStyle.FixedSingle;
+			tbx_FindPk.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			tbx_FindPk.Name = "tbx_FindPk";
 			tbx_FindPk.Size = new Size( 128, 25 );
 			tbx_FindPk.ToolTipText = "Insert PK: incremental finder.  ";

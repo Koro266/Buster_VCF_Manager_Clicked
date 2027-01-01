@@ -1,17 +1,20 @@
 ﻿//___________________________________________________________________________________________________________________________________________________
 //GLOBAL
-using TXT_GATHER	= CONTACTS.GLOBAL.TOOLS.TextAccumulator;
-using MESSENGER		= CONTACTS.GLOBAL.TOOLS.Messenger;
+using static CONTACTS.LOCAL.PRIMARY.PERSON.Database.Select;
+using DATE_TIME		= CONTACTS.GLOBAL.DATABASE.COLUMN.Date_Time;
+using EVENT_STATE	= CONTACTS.GLOBAL.TOOLS.EventState;
+//LOCAL FAMILY
+using FAMILY		= CONTACTS.LOCAL.PRIMARY.FAMILY.Row;
+using FAMILYS		= CONTACTS.LOCAL.PRIMARY.FAMILY.Table;
 using GLOBAL_DB		= CONTACTS.GLOBAL.DATABASE.CONNECTION.DbConnector;
 using GLOBAL_LIKE	= CONTACTS.GLOBAL.DATABASE.ROW.LikeRow;
 using GLOBAL_PRESET = CONTACTS.GLOBAL.VALUES.CONSTANT.Preset;
-using DATE_TIME		= CONTACTS.GLOBAL.DATABASE.COLUMN.Date_Time;
-using EVENT_STATE	= CONTACTS.GLOBAL.TOOLS.EventState;
-//LOCAL
-using FAMILY		= CONTACTS.LOCAL.PRIMARY.FAMILY.Row;
-using FAMILYS		= CONTACTS.LOCAL.PRIMARY.FAMILY.Table;
+using IS_FAMILY		= CONTACTS.LOCAL.PRIMARY.FAMILY.Database.Count.IsFamilyExtant;
 using MATCH_FAMILYS = CONTACTS.LOCAL.PRIMARY.FAMILY.Database.Like.MatchingFamilies;
+using MESSENGER		= CONTACTS.GLOBAL.TOOLS.Messenger;
+//LOCAL PERSON
 using PERSON		= CONTACTS.LOCAL.PRIMARY.PERSON.Row;
+using TXT_GATHER	= CONTACTS.GLOBAL.TOOLS.TextAccumulator;
 
 #region TODO LIST
 #endregion
@@ -63,16 +66,13 @@ namespace CONTACTS.INTERFACE.FORMS
 		#endregion
 
 
-
-		#region 01 INITIALISE & DISPLAY
-
 		#region DISPLAY
 		//___________________________________________________________________________________________________________________________________________
 		private void DisplayFamily()
 		{
 			_EventState.DisableEvents();
 
-			tbx_FindPk.Text = PkFamilyAsText;
+			tbx_PkFamily.Text = PkFamilyAsText;
 			tbx_LeftPersonName.Text = LeftPerson.SortableName.AsIs;
 			tbx_RightPersonName.Text = RightPerson.SortableName.AsIs;
 			tbx_PkFamily.Text = PkFamilyAsText;
@@ -101,18 +101,12 @@ namespace CONTACTS.INTERFACE.FORMS
 
 			_EventState.EnableEvents();
 		}
-		#endregion
-
-
-		#region RE-INITIALISATION
 		//___________________________________________________________________________________________________________________________________________
 		private void DisplayMatchingFamilies()
 		{
 			this.lbx_MatchingFamilies.Items.Clear();
 			this.lbx_MatchingFamilies.Items.AddRange( matching_Familys.ToArray() );
 		}
-		#endregion
-
 		#endregion
 
 
@@ -131,7 +125,11 @@ namespace CONTACTS.INTERFACE.FORMS
 		private int PkFamily
 		{
 			get { return Family.PkFamily.Value; }
-			set { Family = all_Familys.FamilyByKey( value ); }
+			set 
+			{
+				if ( new IS_FAMILY( value ).Execute )
+					Family = all_Familys.FamilyByKey( value );
+			}
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private string PkFamilyAsText
@@ -142,10 +140,7 @@ namespace CONTACTS.INTERFACE.FORMS
 		//___________________________________________________________________________________________________________________________________________
 		private PERSON LeftPerson
 		{
-			get
-			{
-				return Family.LeftPerson;
-			}
+			get { return Family.LeftPerson; }
 			set
 			{
 				Family.NewLeftPerson = value;
@@ -155,10 +150,7 @@ namespace CONTACTS.INTERFACE.FORMS
 		//___________________________________________________________________________________________________________________________________________
 		private PERSON RightPerson
 		{
-			get
-			{
-				return Family.RightPerson;
-			}
+			get { return Family.RightPerson; }
 			set
 			{
 				Family.NewRightPerson = value;
@@ -422,7 +414,12 @@ namespace CONTACTS.INTERFACE.FORMS
 		#endregion
 
 
-		#region 03 ENTER / CHANGE / LEAVE
+		#region ENTER / CHANGE / LEAVE
+		//___________________________________________________________________________________________________________________________________________
+		private void tbx_Matches_TextChanged( object sender, EventArgs e )
+		{
+			FamilyMatch = this.tbx_Matches.Text;
+		}
 
 		#region 05 FAMILY TYPE
 		//___________________________________________________________________________________________________________________________________________
@@ -573,15 +570,6 @@ namespace CONTACTS.INTERFACE.FORMS
 		private void btn_CloseForm_Click( object sender, EventArgs e )
 		{
 			this.Close();
-		}
-		#endregion
-
-
-		#region 05 NAVIGATION ETC
-		//___________________________________________________________________________________________________________________________________________
-		private void tbx_Matches_TextChanged( object sender, EventArgs e )
-		{
-			FamilyMatch = this.tbx_Matches.Text;
 		}
 		#endregion
 

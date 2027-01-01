@@ -882,7 +882,7 @@ namespace CONTACTS.INTERFACE.FORMS
 		//___________________________________________________________________________________________________________________________________________
 		private void tbx_FindPk_TextChanged( object sender, EventArgs e )
 		{
-			PkPersonAsText = this.tbx_FindPk.Text;
+			PkPersonAsText = tbx_FindPk.Text;
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private void lbx_MatchingPersons_Click( object sender, EventArgs e )
