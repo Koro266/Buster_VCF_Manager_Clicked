@@ -13,17 +13,15 @@ using FAMILYS		= CONTACTS.LOCAL.PRIMARY.FAMILY.Table;
 using MATCH_FAMILYS = CONTACTS.LOCAL.PRIMARY.FAMILY.Database.Like.MatchingFamilies;
 using PERSON		= CONTACTS.LOCAL.PRIMARY.PERSON.Row;
 
+#region TODO LIST
+#endregion
+
 //___________________________________________________________________________________________________________________________________________________
 namespace CONTACTS.INTERFACE.FORMS
 {
 	//___________________________________________________________________________________________________________________________________________
 	public partial class FrmFamily : Form
 	{
-		#region 00 TODO / DECLARE / CONSTRUCT
-
-		#region TODO LIST
-		#endregion
-
 		#region DECLARATIONS
 		private GLOBAL_DB db_Connector = new GLOBAL_DB();
 		private static FAMILYS all_Familys = new FAMILYS();
@@ -33,6 +31,11 @@ namespace CONTACTS.INTERFACE.FORMS
 		private TXT_GATHER txt_Accumulator;
 		private static EVENT_STATE _EventState;
 		private static MESSENGER _Messenger;
+		#endregion
+
+
+		#region CONSTANTS
+		private const string _PkPrefix = "PK = ";
 		#endregion
 
 
@@ -59,7 +62,6 @@ namespace CONTACTS.INTERFACE.FORMS
 		}
 		#endregion
 
-		#endregion
 
 
 		#region 01 INITIALISE & DISPLAY
@@ -70,29 +72,30 @@ namespace CONTACTS.INTERFACE.FORMS
 		{
 			_EventState.DisableEvents();
 
-			tbx_LeftPersonName.Text		= LeftPerson.SortableName.AsIs;
-			tbx_RightPersonName.Text	= RightPerson.SortableName.AsIs;
-			tbx_PkFamily.Text			= PkFamilyAsText;
-			cbx_FamilyType.Text			= FamilyType;
-			tbx_Notes.Text				= Notes;
+			tbx_FindPk.Text = PkFamilyAsText;
+			tbx_LeftPersonName.Text = LeftPerson.SortableName.AsIs;
+			tbx_RightPersonName.Text = RightPerson.SortableName.AsIs;
+			tbx_PkFamily.Text = PkFamilyAsText;
+			cbx_FamilyType.Text = FamilyType;
+			tbx_Notes.Text = Notes;
 
 			//Derived names.
-			tbx_FamilyName.Text			= FamilyName;
-			tbx_SortableName.Text		= SortableName;
-			tbx_JointName.Text			= JointName;
-			tbx_NaturalName.Text		= NaturalName;
-			tbx_PostalName.Text			= PostalName;
+			tbx_FamilyName.Text = FamilyName;
+			tbx_SortableName.Text = SortableName;
+			tbx_JointName.Text = JointName;
+			tbx_NaturalName.Text = NaturalName;
+			tbx_PostalName.Text = PostalName;
 
-			chk_IsSelected.Checked      = Selected;
-			chk_IsDefaultFamily.Checked	= DefaultFamily;
-			chk_IsExport.Checked        = Export;
-			chk_IsBlocked.Checked       = Blocked;
-			chk_IsInactive.Checked      = Inactive;
-			chk_IsChristmas.Checked		= Christmas;
-			chk_IsExChristmas.Checked   = ExChristmas;
-			chk_IsDissolved.Checked		= Dissolved;
-			chk_IsCorlettRd.Checked		= CorlettRd;
-			chk_IsStTheresa.Checked		= StTheresa;
+			chk_IsSelected.Checked = Selected;
+			chk_IsDefaultFamily.Checked = DefaultFamily;
+			chk_IsExport.Checked = Export;
+			chk_IsBlocked.Checked = Blocked;
+			chk_IsInactive.Checked = Inactive;
+			chk_IsChristmas.Checked = Christmas;
+			chk_IsExChristmas.Checked = ExChristmas;
+			chk_IsDissolved.Checked = Dissolved;
+			chk_IsCorlettRd.Checked = CorlettRd;
+			chk_IsStTheresa.Checked = StTheresa;
 
 			ValuateWeddingDateboxes();
 
@@ -107,84 +110,6 @@ namespace CONTACTS.INTERFACE.FORMS
 		{
 			this.lbx_MatchingFamilies.Items.Clear();
 			this.lbx_MatchingFamilies.Items.AddRange( matching_Familys.ToArray() );
-		}
-		#endregion
-
-
-		#region INITIALISATION
-		//___________________________________________________________________________________________________________________________________________
-		private void InitialiseForm()
-		{
-			Initial_Family = all_Familys.DefaultFamily;
-			CommonInitialisers();
-			DisplayFamily();
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void InitialiseForm( int family_pk )
-		{
-			Initial_Family = all_Familys.FamilyByKey( family_pk );
-			CommonInitialisers();
-			DisplayFamily();
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private FAMILY Initial_Family
-		{
-			set { one_Family = value; }
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void CommonInitialisers()
-		{
-			PutHeader();
-			SetTabIndices();
-			ValuateWeddingDateboxes();
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void PutHeader()
-		{
-			this.Text = db_Connector.PartiallyQualifiedFileName;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void ValuateWeddingDateboxes()
-		{
-			dbx_WeddingDate.CustomFormat = Family.WeddingDate.DatePickerFormat;
-			dbx_WeddingDate.Value = Family.WeddingDate.DatePickerValue;
-			this.dbx_CurrencyDate.Value = Family.CurrencyDate.Value;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void SetTabIndices()
-		{
-			tbx_Matches.TabIndex				=  0;
-			tbx_LeftPersonName.TabIndex			=  1; //LeftPersonName.TabStop = false
-			tbx_RightPersonName.TabIndex		=  2; //RightPersonName.TabStop = false
-			cbx_FamilyType.TabIndex				=  3;
-			tbx_Notes.TabIndex					=  4;
-			dbx_WeddingDate.TabIndex			=  5;
-			btn_ClearWeddingDate.TabIndex		=  6;
-			dbx_CurrencyDate.TabIndex			=  7;
-			btn_CurrencyNow.TabIndex			=  8;
-			chk_IsSelected.TabIndex				=  9;
-			chk_IsDefaultFamily.TabIndex		= 10;
-			chk_IsExport.TabIndex				= 11;
-			chk_IsBlocked.TabIndex				= 12;
-			chk_IsInactive.TabIndex				= 13;
-			chk_IsChristmas.TabIndex			= 14;
-			chk_IsExChristmas.TabIndex			= 15;
-			chk_IsDissolved.TabIndex			= 16;
-			chk_IsCorlettRd.TabIndex			= 17;
-			chk_IsStTheresa.TabIndex			= 18;
-			btn_TriggerDerivation.TabIndex		= 19;
-			tbx_Filter.TabIndex					= 20;
-			btn_FirstFamily.TabIndex			= 21;
-			btn_PreviousFamily.TabIndex			= 22;
-			btn_NextFamily.TabIndex				= 23;
-			btn_LastFamily.TabIndex				= 24;
-			btn_NewFamily.TabIndex				= 25;
-			btn_InsertFamily.TabIndex			= 26;
-			btn_UpdateFamily.TabIndex			= 27;
-			btn_ExportFamilyVcf.TabIndex		= 28;
-			btn_FindFamily.TabIndex				= 29;
-			btn_CloseForm.TabIndex				= 30;
-			
 		}
 		#endregion
 
@@ -211,7 +136,7 @@ namespace CONTACTS.INTERFACE.FORMS
 		//___________________________________________________________________________________________________________________________________________
 		private string PkFamilyAsText
 		{
-			get { return Family.PkFamily.AsString; }
+			get { return _PkPrefix + Family.PkFamily.AsString; }
 			set { PkFamily = Convert.ToInt32( value ); }
 		}
 		//___________________________________________________________________________________________________________________________________________
@@ -471,7 +396,7 @@ namespace CONTACTS.INTERFACE.FORMS
 		//___________________________________________________________________________________________________________________________________________
 		private void InsertFamily()
 		{
-			if (all_Familys.InsertFamily( Family ) )
+			if ( all_Familys.InsertFamily( Family ) )
 			{
 				Family = all_Familys.CurrentFamily;
 				_Messenger.InsertSucceeded();
@@ -634,22 +559,6 @@ namespace CONTACTS.INTERFACE.FORMS
 			DisplayFamily();
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private void btn_NewFamily_Click( object sender, EventArgs e )
-		{
-			Family = all_Familys.NewFamily;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_ExportFamilyVcf_Click( object sender, EventArgs e )
-		{
-			Family.ExportFamily();
-			_Messenger.FamilyExported( Family.SortableName.Value );
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_FindFamily_Click( object sender, EventArgs e )
-		{
-			//TODO Do we need this?
-		}
-		//___________________________________________________________________________________________________________________________________________
 		private void btn_CurrencyNow_Click( object sender, EventArgs e )
 		{
 			Currency_DateTime = DateTime.Now;
@@ -670,49 +579,174 @@ namespace CONTACTS.INTERFACE.FORMS
 
 		#region 05 NAVIGATION ETC
 		//___________________________________________________________________________________________________________________________________________
-		private void btn_FirstFamily_Click( object sender, EventArgs e )
-		{
-			Family = all_Familys.FirstFamily;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_PreviousFamily_Click( object sender, EventArgs e )
-		{
-			Family = all_Familys.PreviousFamily;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_NextFamily_Click( object sender, EventArgs e )
-		{
-			Family = all_Familys.NextFamily;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_LastFamily_Click( object sender, EventArgs e )
-		{
-			Family = all_Familys.LastFamily;
-		}
-		//___________________________________________________________________________________________________________________________________________
 		private void tbx_Matches_TextChanged( object sender, EventArgs e )
 		{
 			FamilyMatch = this.tbx_Matches.Text;
 		}
-		//___________________________________________________________________________________________________________________________________________
-		private void tbx_Filter_KeyUp( object sender, KeyEventArgs e )
-		{
-			if ( e.KeyCode == Keys.Enter )
-				PkFamilyAsText = tbx_Filter.Text;
-		}
 		#endregion
 
 
-		#region 06 SQL (INSERT, UPDATE)
+		#region MENU BAR CLICKS
 		//___________________________________________________________________________________________________________________________________________
-		private void btn_InsertFamily_Click( object sender, EventArgs e )
+		private void mnu_NewFamily_Click( object sender, EventArgs e )
+		{
+			Family = all_Familys.NewFamily;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_InsertFamily_Click( object sender, EventArgs e )
 		{
 			InsertFamily();
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private void btn_UpdateFamily_Click( object sender, EventArgs e )
+		private void mnu_UpdateFamily_Click( object sender, EventArgs e )
 		{
 			UpdateFamily();
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_FindFamily_Click( object sender, EventArgs e )
+		{
+			//TODO Do we need this?
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_ExportCurrentFamily_Click( object sender, EventArgs e )
+		{
+			Family.ExportFamily();
+			_Messenger.FamilyExported( Family.SortableName.Value );
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_ExportRecentFamily_1_Click( object sender, EventArgs e )
+		{
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_ExportRecentFamily_7_Click( object sender, EventArgs e )
+		{
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_ExportRecentFamily_30_Click( object sender, EventArgs e )
+		{
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_ExportAllFamilys_Click( object sender, EventArgs e )
+		{
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_FirstFamily_Click( object sender, EventArgs e )
+		{
+			Family = all_Familys.FirstFamily;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_NextFamily_Click( object sender, EventArgs e )
+		{
+			Family = all_Familys.NextFamily;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_PreviousFamily_Click( object sender, EventArgs e )
+		{
+			Family = all_Familys.PreviousFamily;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_LastFamily_Click( object sender, EventArgs e )
+		{
+			Family = all_Familys.LastFamily;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_Family_X_Addresses_Click( object sender, EventArgs e )
+		{
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_Family_X_Devices_Click( object sender, EventArgs e )
+		{
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_Family_X_Tags_Click( object sender, EventArgs e )
+		{
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_Family_X_Eddresses_Click( object sender, EventArgs e )
+		{
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_Family_X_Websites_Click( object sender, EventArgs e )
+		{
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_Family_X_Notes_Click( object sender, EventArgs e )
+		{
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void tbx_FindPk_TextChanged( object sender, EventArgs e )
+		{
+			if ( _EventState.IsEnabled )
+				PkFamilyAsText = tbx_FindPk.Text;
+		}
+		#endregion
+
+
+
+		#region INITIALISATION
+		//___________________________________________________________________________________________________________________________________________
+		private void InitialiseForm()
+		{
+			Initial_Family = all_Familys.DefaultFamily;
+			CommonInitialisers();
+			DisplayFamily();
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void InitialiseForm( int family_pk )
+		{
+			Initial_Family = all_Familys.FamilyByKey( family_pk );
+			CommonInitialisers();
+			DisplayFamily();
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private FAMILY Initial_Family
+		{
+			set { one_Family = value; }
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void CommonInitialisers()
+		{
+			PutHeader();
+			SetTabIndices();
+			ValuateWeddingDateboxes();
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void PutHeader()
+		{
+			this.Text = db_Connector.PartiallyQualifiedFileName;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void ValuateWeddingDateboxes()
+		{
+			dbx_WeddingDate.CustomFormat = Family.WeddingDate.DatePickerFormat;
+			dbx_WeddingDate.Value = Family.WeddingDate.DatePickerValue;
+			this.dbx_CurrencyDate.Value = Family.CurrencyDate.Value;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void SetTabIndices()
+		{
+			tbx_Matches.TabIndex = 0;
+			tbx_LeftPersonName.TabIndex = 1; //LeftPersonName.TabStop = false
+			tbx_RightPersonName.TabIndex = 2; //RightPersonName.TabStop = false
+			cbx_FamilyType.TabIndex = 3;
+			tbx_Notes.TabIndex = 4;
+			dbx_WeddingDate.TabIndex = 5;
+			btn_ClearWeddingDate.TabIndex = 6;
+			dbx_CurrencyDate.TabIndex = 7;
+			btn_CurrencyNow.TabIndex = 8;
+			chk_IsSelected.TabIndex = 9;
+			chk_IsDefaultFamily.TabIndex = 10;
+			chk_IsExport.TabIndex = 11;
+			chk_IsBlocked.TabIndex = 12;
+			chk_IsInactive.TabIndex = 13;
+			chk_IsChristmas.TabIndex = 14;
+			chk_IsExChristmas.TabIndex = 15;
+			chk_IsDissolved.TabIndex = 16;
+			chk_IsCorlettRd.TabIndex = 17;
+			chk_IsStTheresa.TabIndex = 18;
+			btn_TriggerDerivation.TabIndex = 19;
+			btn_CloseForm.TabIndex = 30;
+
 		}
 		#endregion
 	}

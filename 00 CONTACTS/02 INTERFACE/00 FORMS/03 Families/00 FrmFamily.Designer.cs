@@ -28,10 +28,9 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
+			components = new System.ComponentModel.Container();
 			box_FamilyData = new GroupBox();
 			chk_IsExChristmas = new CheckBox();
-			btn_InsertFamily = new Button();
-			btn_NewFamily = new Button();
 			chk_IsInactive = new CheckBox();
 			chk_IsBlocked = new CheckBox();
 			chk_IsExport = new CheckBox();
@@ -39,39 +38,26 @@
 			tbx_Messages = new TextBox();
 			label3 = new Label();
 			btn_TriggerDerivation = new Button();
-			btn_FindFamily = new Button();
 			label2 = new Label();
 			tbx_LeftPersonName = new TextBox();
 			tbx_RightPersonName = new TextBox();
 			label1 = new Label();
-			btn_ExportFamilyVcf = new Button();
 			chk_IsDefaultFamily = new CheckBox();
 			tbx_Matches = new TextBox();
 			lbx_MatchingFamilies = new ListBox();
-			lbl_Last = new Label();
 			btn_ClearWeddingDate = new Button();
-			lbl_First = new Label();
 			chk_IsDissolved = new CheckBox();
 			lbl_Notes = new Label();
 			tbx_SortableName = new TextBox();
 			lbl_FamilyType = new Label();
-			btn_FirstFamily = new Button();
 			tbx_FamilyName = new TextBox();
 			cbx_FamilyType = new ComboBox();
-			tbx_PkFamily = new TextBox();
 			lbl_SortableName = new Label();
-			btn_PreviousFamily = new Button();
-			lbl_Find = new Label();
 			tbx_Notes = new TextBox();
 			btn_CloseForm = new Button();
 			tbx_JointName = new TextBox();
-			tbx_Filter = new TextBox();
-			btn_LastFamily = new Button();
-			lbl_Pk = new Label();
 			lbl_JointName = new Label();
-			btn_UpdateFamily = new Button();
 			chk_IsChristmas = new CheckBox();
-			btn_NextFamily = new Button();
 			tbx_NaturalName = new TextBox();
 			chk_IsStTheresa = new CheckBox();
 			lbl_NaturalName = new Label();
@@ -85,14 +71,39 @@
 			btn_CurrencyNow = new Button();
 			lbl_CurrencyDate = new Label();
 			lbl_WeddingDate = new Label();
+			tool_Tips = new ToolTip( components );
+			mnu_Strip = new MenuStrip();
+			mnu_DbFunctions = new ToolStripMenuItem();
+			mnu_NewFamily = new ToolStripMenuItem();
+			mnu_InsertFamily = new ToolStripMenuItem();
+			mnu_UpdateFamily = new ToolStripMenuItem();
+			mnu_FindFamily = new ToolStripMenuItem();
+			mnu_ExportFamily = new ToolStripMenuItem();
+			mnu_ExportCurrentFamily = new ToolStripMenuItem();
+			mnu_ExportRecentFamily_1 = new ToolStripMenuItem();
+			mnu_ExportRecentFamily_7 = new ToolStripMenuItem();
+			mnu_ExportRecentFamily_30 = new ToolStripMenuItem();
+			mnu_ExportAllFamilys = new ToolStripMenuItem();
+			mnu_FirstFamily = new ToolStripMenuItem();
+			mnu_NextFamily = new ToolStripMenuItem();
+			mnu_PreviousFamily = new ToolStripMenuItem();
+			mnu_LastFamily = new ToolStripMenuItem();
+			mnu_Family_X = new ToolStripMenuItem();
+			mnu_Family_X_Addresses = new ToolStripMenuItem();
+			mnu_Family_X_Devices = new ToolStripMenuItem();
+			mnu_Family_X_Tags = new ToolStripMenuItem();
+			mnu_Family_X_Eddresses = new ToolStripMenuItem();
+			mnu_Family_X_Websites = new ToolStripMenuItem();
+			mnu_Family_X_Notes = new ToolStripMenuItem();
+			tbx_FindPk = new ToolStripTextBox();
+			tbx_PkFamily = new ToolStripTextBox();
 			box_FamilyData.SuspendLayout();
+			mnu_Strip.SuspendLayout();
 			SuspendLayout();
 			// 
 			// box_FamilyData
 			// 
 			box_FamilyData.Controls.Add( chk_IsExChristmas );
-			box_FamilyData.Controls.Add( btn_InsertFamily );
-			box_FamilyData.Controls.Add( btn_NewFamily );
 			box_FamilyData.Controls.Add( chk_IsInactive );
 			box_FamilyData.Controls.Add( chk_IsBlocked );
 			box_FamilyData.Controls.Add( chk_IsExport );
@@ -100,39 +111,26 @@
 			box_FamilyData.Controls.Add( tbx_Messages );
 			box_FamilyData.Controls.Add( label3 );
 			box_FamilyData.Controls.Add( btn_TriggerDerivation );
-			box_FamilyData.Controls.Add( btn_FindFamily );
 			box_FamilyData.Controls.Add( label2 );
 			box_FamilyData.Controls.Add( tbx_LeftPersonName );
 			box_FamilyData.Controls.Add( tbx_RightPersonName );
 			box_FamilyData.Controls.Add( label1 );
-			box_FamilyData.Controls.Add( btn_ExportFamilyVcf );
 			box_FamilyData.Controls.Add( chk_IsDefaultFamily );
 			box_FamilyData.Controls.Add( tbx_Matches );
 			box_FamilyData.Controls.Add( lbx_MatchingFamilies );
-			box_FamilyData.Controls.Add( lbl_Last );
 			box_FamilyData.Controls.Add( btn_ClearWeddingDate );
-			box_FamilyData.Controls.Add( lbl_First );
 			box_FamilyData.Controls.Add( chk_IsDissolved );
 			box_FamilyData.Controls.Add( lbl_Notes );
 			box_FamilyData.Controls.Add( tbx_SortableName );
 			box_FamilyData.Controls.Add( lbl_FamilyType );
-			box_FamilyData.Controls.Add( btn_FirstFamily );
 			box_FamilyData.Controls.Add( tbx_FamilyName );
 			box_FamilyData.Controls.Add( cbx_FamilyType );
-			box_FamilyData.Controls.Add( tbx_PkFamily );
 			box_FamilyData.Controls.Add( lbl_SortableName );
-			box_FamilyData.Controls.Add( btn_PreviousFamily );
-			box_FamilyData.Controls.Add( lbl_Find );
 			box_FamilyData.Controls.Add( tbx_Notes );
 			box_FamilyData.Controls.Add( btn_CloseForm );
 			box_FamilyData.Controls.Add( tbx_JointName );
-			box_FamilyData.Controls.Add( tbx_Filter );
-			box_FamilyData.Controls.Add( btn_LastFamily );
-			box_FamilyData.Controls.Add( lbl_Pk );
 			box_FamilyData.Controls.Add( lbl_JointName );
-			box_FamilyData.Controls.Add( btn_UpdateFamily );
 			box_FamilyData.Controls.Add( chk_IsChristmas );
-			box_FamilyData.Controls.Add( btn_NextFamily );
 			box_FamilyData.Controls.Add( tbx_NaturalName );
 			box_FamilyData.Controls.Add( chk_IsStTheresa );
 			box_FamilyData.Controls.Add( lbl_NaturalName );
@@ -148,9 +146,9 @@
 			box_FamilyData.Controls.Add( lbl_WeddingDate );
 			box_FamilyData.FlatStyle = FlatStyle.Flat;
 			box_FamilyData.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
-			box_FamilyData.Location = new Point( 12, 9 );
+			box_FamilyData.Location = new Point( 12, 32 );
 			box_FamilyData.Name = "box_FamilyData";
-			box_FamilyData.Size = new Size( 1069, 505 );
+			box_FamilyData.Size = new Size( 920, 546 );
 			box_FamilyData.TabIndex = 0;
 			box_FamilyData.TabStop = false;
 			box_FamilyData.Text = "Family Data";
@@ -167,30 +165,6 @@
 			chk_IsExChristmas.Text = "ex-Christmas?";
 			chk_IsExChristmas.UseVisualStyleBackColor = true;
 			chk_IsExChristmas.CheckedChanged +=  chk_IsExChristmas_CheckedChanged ;
-			// 
-			// btn_InsertFamily
-			// 
-			btn_InsertFamily.Font = new Font( "Rockwell", 11F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_InsertFamily.ForeColor = Color.Maroon;
-			btn_InsertFamily.Location = new Point( 924, 184 );
-			btn_InsertFamily.Name = "btn_InsertFamily";
-			btn_InsertFamily.Size = new Size( 133, 32 );
-			btn_InsertFamily.TabIndex = 6;
-			btn_InsertFamily.Text = "Insert Family";
-			btn_InsertFamily.UseVisualStyleBackColor = true;
-			btn_InsertFamily.Click +=  btn_InsertFamily_Click ;
-			// 
-			// btn_NewFamily
-			// 
-			btn_NewFamily.Font = new Font( "Rockwell", 11F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_NewFamily.ForeColor = Color.Maroon;
-			btn_NewFamily.Location = new Point( 924, 146 );
-			btn_NewFamily.Name = "btn_NewFamily";
-			btn_NewFamily.Size = new Size( 133, 32 );
-			btn_NewFamily.TabIndex = 112;
-			btn_NewFamily.Text = "New Family";
-			btn_NewFamily.UseVisualStyleBackColor = true;
-			btn_NewFamily.Click +=  btn_NewFamily_Click ;
 			// 
 			// chk_IsInactive
 			// 
@@ -249,9 +223,9 @@
 			tbx_Messages.BackColor = Color.FromArgb(     255,     255,     192 );
 			tbx_Messages.Font = new Font( "Segoe UI Black", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			tbx_Messages.ForeColor = Color.ForestGreen;
-			tbx_Messages.Location = new Point( 619, 471 );
+			tbx_Messages.Location = new Point( 171, 503 );
 			tbx_Messages.Name = "tbx_Messages";
-			tbx_Messages.Size = new Size( 438, 25 );
+			tbx_Messages.Size = new Size( 592, 25 );
 			tbx_Messages.TabIndex = 123;
 			tbx_Messages.TabStop = false;
 			// 
@@ -279,19 +253,6 @@
 			btn_TriggerDerivation.TextAlign = ContentAlignment.TopCenter;
 			btn_TriggerDerivation.UseVisualStyleBackColor = false;
 			btn_TriggerDerivation.Click +=  btn_TriggerDerivation_Click ;
-			// 
-			// btn_FindFamily
-			// 
-			btn_FindFamily.Enabled = false;
-			btn_FindFamily.Font = new Font( "Rockwell", 11F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_FindFamily.ForeColor = Color.Maroon;
-			btn_FindFamily.Location = new Point( 924, 320 );
-			btn_FindFamily.Name = "btn_FindFamily";
-			btn_FindFamily.Size = new Size( 133, 32 );
-			btn_FindFamily.TabIndex = 114;
-			btn_FindFamily.Text = "Find Family";
-			btn_FindFamily.UseVisualStyleBackColor = true;
-			btn_FindFamily.Click +=  btn_FindFamily_Click ;
 			// 
 			// label2
 			// 
@@ -333,18 +294,6 @@
 			label1.TabIndex = 107;
 			label1.Text = "Root Family Surname";
 			// 
-			// btn_ExportFamilyVcf
-			// 
-			btn_ExportFamilyVcf.Font = new Font( "Rockwell", 11.25F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_ExportFamilyVcf.ForeColor = Color.Maroon;
-			btn_ExportFamilyVcf.Location = new Point( 924, 282 );
-			btn_ExportFamilyVcf.Name = "btn_ExportFamilyVcf";
-			btn_ExportFamilyVcf.Size = new Size( 133, 32 );
-			btn_ExportFamilyVcf.TabIndex = 106;
-			btn_ExportFamilyVcf.Text = "Export Family";
-			btn_ExportFamilyVcf.UseVisualStyleBackColor = true;
-			btn_ExportFamilyVcf.Click +=  btn_ExportFamilyVcf_Click ;
-			// 
 			// chk_IsDefaultFamily
 			// 
 			chk_IsDefaultFamily.AutoSize = true;
@@ -377,20 +326,11 @@
 			lbx_MatchingFamilies.ItemHeight = 15;
 			lbx_MatchingFamilies.Location = new Point( 619, 24 );
 			lbx_MatchingFamilies.Name = "lbx_MatchingFamilies";
-			lbx_MatchingFamilies.Size = new Size( 283, 439 );
+			lbx_MatchingFamilies.Size = new Size( 283, 469 );
 			lbx_MatchingFamilies.TabIndex = 75;
 			lbx_MatchingFamilies.TabStop = false;
 			lbx_MatchingFamilies.Click +=  lbx_MatchingFamilies_Click ;
 			lbx_MatchingFamilies.DoubleClick +=  lbx_MatchingFamilies_DoubleClick ;
-			// 
-			// lbl_Last
-			// 
-			lbl_Last.AutoSize = true;
-			lbl_Last.Location = new Point( 1022, 115 );
-			lbl_Last.Name = "lbl_Last";
-			lbl_Last.Size = new Size( 16, 17 );
-			lbl_Last.TabIndex = 13;
-			lbl_Last.Text = "n";
 			// 
 			// btn_ClearWeddingDate
 			// 
@@ -405,15 +345,6 @@
 			btn_ClearWeddingDate.TextAlign = ContentAlignment.TopCenter;
 			btn_ClearWeddingDate.UseVisualStyleBackColor = false;
 			btn_ClearWeddingDate.Click +=  btn_ClearWeddingDate_Click ;
-			// 
-			// lbl_First
-			// 
-			lbl_First.AutoSize = true;
-			lbl_First.Location = new Point( 930, 115 );
-			lbl_First.Name = "lbl_First";
-			lbl_First.Size = new Size( 15, 17 );
-			lbl_First.TabIndex = 12;
-			lbl_First.Text = "1";
 			// 
 			// chk_IsDissolved
 			// 
@@ -460,17 +391,6 @@
 			lbl_FamilyType.TabIndex = 5;
 			lbl_FamilyType.Text = "Family Type";
 			// 
-			// btn_FirstFamily
-			// 
-			btn_FirstFamily.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_FirstFamily.Location = new Point( 924, 87 );
-			btn_FirstFamily.Name = "btn_FirstFamily";
-			btn_FirstFamily.Size = new Size( 27, 23 );
-			btn_FirstFamily.TabIndex = 1;
-			btn_FirstFamily.Text = "|<";
-			btn_FirstFamily.UseVisualStyleBackColor = true;
-			btn_FirstFamily.Click +=  btn_FirstFamily_Click ;
-			// 
 			// tbx_FamilyName
 			// 
 			tbx_FamilyName.BackColor = SystemColors.Window;
@@ -492,19 +412,6 @@
 			cbx_FamilyType.TabIndex = 4;
 			cbx_FamilyType.SelectedIndexChanged +=  cbx_FamilyType_SelectedIndexChanged ;
 			// 
-			// tbx_PkFamily
-			// 
-			tbx_PkFamily.AcceptsReturn = true;
-			tbx_PkFamily.BackColor = Color.FromArgb(     192,     192,     255 );
-			tbx_PkFamily.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_PkFamily.Location = new Point( 955, 21 );
-			tbx_PkFamily.Name = "tbx_PkFamily";
-			tbx_PkFamily.PlaceholderText = "PK";
-			tbx_PkFamily.ReadOnly = true;
-			tbx_PkFamily.Size = new Size( 73, 25 );
-			tbx_PkFamily.TabIndex = 1;
-			tbx_PkFamily.TabStop = false;
-			// 
 			// lbl_SortableName
 			// 
 			lbl_SortableName.AutoSize = true;
@@ -515,30 +422,6 @@
 			lbl_SortableName.Size = new Size( 110, 19 );
 			lbl_SortableName.TabIndex = 9;
 			lbl_SortableName.Text = "Sortable Name";
-			// 
-			// btn_PreviousFamily
-			// 
-			btn_PreviousFamily.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_PreviousFamily.Location = new Point( 954, 87 );
-			btn_PreviousFamily.Name = "btn_PreviousFamily";
-			btn_PreviousFamily.Size = new Size( 27, 23 );
-			btn_PreviousFamily.TabIndex = 2;
-			btn_PreviousFamily.Text = "<";
-			btn_PreviousFamily.UseVisualStyleBackColor = true;
-			btn_PreviousFamily.Click +=  btn_PreviousFamily_Click ;
-			// 
-			// lbl_Find
-			// 
-			lbl_Find.AutoSize = true;
-			lbl_Find.Font = new Font( "Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point );
-			lbl_Find.ForeColor = Color.FromArgb(     192,     0,     0 );
-			lbl_Find.ImageAlign = ContentAlignment.MiddleRight;
-			lbl_Find.Location = new Point( 908, 55 );
-			lbl_Find.Name = "lbl_Find";
-			lbl_Find.Size = new Size( 43, 21 );
-			lbl_Find.TabIndex = 0;
-			lbl_Find.Text = "Find";
-			lbl_Find.TextAlign = ContentAlignment.MiddleRight;
 			// 
 			// tbx_Notes
 			// 
@@ -555,7 +438,7 @@
 			// 
 			btn_CloseForm.Font = new Font( "Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point );
 			btn_CloseForm.ForeColor = Color.Maroon;
-			btn_CloseForm.Location = new Point( 924, 431 );
+			btn_CloseForm.Location = new Point( 769, 498 );
 			btn_CloseForm.Name = "btn_CloseForm";
 			btn_CloseForm.Size = new Size( 133, 32 );
 			btn_CloseForm.TabIndex = 8;
@@ -573,40 +456,6 @@
 			tbx_JointName.TabIndex = 5;
 			tbx_JointName.TabStop = false;
 			// 
-			// tbx_Filter
-			// 
-			tbx_Filter.BackColor = Color.FromArgb(     255,     192,     192 );
-			tbx_Filter.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			tbx_Filter.Location = new Point( 955, 53 );
-			tbx_Filter.MaxLength = 6;
-			tbx_Filter.Name = "tbx_Filter";
-			tbx_Filter.Size = new Size( 73, 25 );
-			tbx_Filter.TabIndex = 0;
-			tbx_Filter.TextAlign = HorizontalAlignment.Right;
-			tbx_Filter.KeyUp +=  tbx_Filter_KeyUp ;
-			// 
-			// btn_LastFamily
-			// 
-			btn_LastFamily.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_LastFamily.Location = new Point( 1014, 87 );
-			btn_LastFamily.Name = "btn_LastFamily";
-			btn_LastFamily.Size = new Size( 27, 23 );
-			btn_LastFamily.TabIndex = 4;
-			btn_LastFamily.Text = ">|";
-			btn_LastFamily.UseVisualStyleBackColor = true;
-			btn_LastFamily.Click +=  btn_LastFamily_Click ;
-			// 
-			// lbl_Pk
-			// 
-			lbl_Pk.AutoSize = true;
-			lbl_Pk.Font = new Font( "Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point );
-			lbl_Pk.ForeColor = Color.FromArgb(     192,     0,     0 );
-			lbl_Pk.Location = new Point( 922, 23 );
-			lbl_Pk.Name = "lbl_Pk";
-			lbl_Pk.Size = new Size( 30, 21 );
-			lbl_Pk.TabIndex = 4;
-			lbl_Pk.Text = "PK";
-			// 
 			// lbl_JointName
 			// 
 			lbl_JointName.AutoSize = true;
@@ -617,18 +466,6 @@
 			lbl_JointName.Size = new Size( 85, 19 );
 			lbl_JointName.TabIndex = 11;
 			lbl_JointName.Text = "Joint Name";
-			// 
-			// btn_UpdateFamily
-			// 
-			btn_UpdateFamily.Font = new Font( "Rockwell", 11F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_UpdateFamily.ForeColor = Color.Maroon;
-			btn_UpdateFamily.Location = new Point( 924, 225 );
-			btn_UpdateFamily.Name = "btn_UpdateFamily";
-			btn_UpdateFamily.Size = new Size( 133, 32 );
-			btn_UpdateFamily.TabIndex = 7;
-			btn_UpdateFamily.Text = "Update Family";
-			btn_UpdateFamily.UseVisualStyleBackColor = true;
-			btn_UpdateFamily.Click +=  btn_UpdateFamily_Click ;
 			// 
 			// chk_IsChristmas
 			// 
@@ -642,17 +479,6 @@
 			chk_IsChristmas.Text = "Christmas?";
 			chk_IsChristmas.UseVisualStyleBackColor = true;
 			chk_IsChristmas.CheckedChanged +=  chk_IsChristmas_CheckedChanged ;
-			// 
-			// btn_NextFamily
-			// 
-			btn_NextFamily.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_NextFamily.Location = new Point( 984, 87 );
-			btn_NextFamily.Name = "btn_NextFamily";
-			btn_NextFamily.Size = new Size( 27, 23 );
-			btn_NextFamily.TabIndex = 3;
-			btn_NextFamily.Text = ">";
-			btn_NextFamily.UseVisualStyleBackColor = true;
-			btn_NextFamily.Click +=  btn_NextFamily_Click ;
 			// 
 			// tbx_NaturalName
 			// 
@@ -801,34 +627,235 @@
 			lbl_WeddingDate.Text = "Wedding Date";
 			lbl_WeddingDate.TextAlign = ContentAlignment.MiddleRight;
 			// 
+			// mnu_Strip
+			// 
+			mnu_Strip.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
+			mnu_Strip.Items.AddRange( new ToolStripItem[] { mnu_DbFunctions, mnu_FindFamily, mnu_ExportFamily, mnu_FirstFamily, mnu_NextFamily, mnu_PreviousFamily, mnu_LastFamily, mnu_Family_X, tbx_FindPk, tbx_PkFamily } );
+			mnu_Strip.Location = new Point( 0, 0 );
+			mnu_Strip.Name = "mnu_Strip";
+			mnu_Strip.Size = new Size( 944, 29 );
+			mnu_Strip.TabIndex = 3;
+			mnu_Strip.Text = "menuStrip1";
+			// 
+			// mnu_DbFunctions
+			// 
+			mnu_DbFunctions.DropDownItems.AddRange( new ToolStripItem[] { mnu_NewFamily, mnu_InsertFamily, mnu_UpdateFamily } );
+			mnu_DbFunctions.Name = "mnu_DbFunctions";
+			mnu_DbFunctions.Size = new Size( 36, 25 );
+			mnu_DbFunctions.Text = "DB";
+			mnu_DbFunctions.ToolTipText = "New, INSERT, UPDATE functions.";
+			// 
+			// mnu_NewFamily
+			// 
+			mnu_NewFamily.Name = "mnu_NewFamily";
+			mnu_NewFamily.Size = new Size( 157, 22 );
+			mnu_NewFamily.Text = "New Family";
+			mnu_NewFamily.ToolTipText = "Creates a 'draft' Family.";
+			mnu_NewFamily.Click +=  mnu_NewFamily_Click ;
+			// 
+			// mnu_InsertFamily
+			// 
+			mnu_InsertFamily.Name = "mnu_InsertFamily";
+			mnu_InsertFamily.Size = new Size( 157, 22 );
+			mnu_InsertFamily.Text = "INSERT Family";
+			mnu_InsertFamily.ToolTipText = "INSERTS unsaved family to DB.";
+			mnu_InsertFamily.Click +=  mnu_InsertFamily_Click ;
+			// 
+			// mnu_UpdateFamily
+			// 
+			mnu_UpdateFamily.Name = "mnu_UpdateFamily";
+			mnu_UpdateFamily.Size = new Size( 157, 22 );
+			mnu_UpdateFamily.Text = "UPDATE Family";
+			mnu_UpdateFamily.ToolTipText = "Updates an existing DB Family.";
+			mnu_UpdateFamily.Click +=  mnu_UpdateFamily_Click ;
+			// 
+			// mnu_FindFamily
+			// 
+			mnu_FindFamily.Name = "mnu_FindFamily";
+			mnu_FindFamily.Size = new Size( 80, 25 );
+			mnu_FindFamily.Text = "Find Family";
+			mnu_FindFamily.ToolTipText = "Opens the Find Family form.";
+			mnu_FindFamily.Click +=  mnu_FindFamily_Click ;
+			// 
+			// mnu_ExportFamily
+			// 
+			mnu_ExportFamily.DropDownItems.AddRange( new ToolStripItem[] { mnu_ExportCurrentFamily, mnu_ExportRecentFamily_1, mnu_ExportRecentFamily_7, mnu_ExportRecentFamily_30, mnu_ExportAllFamilys } );
+			mnu_ExportFamily.Name = "mnu_ExportFamily";
+			mnu_ExportFamily.Size = new Size( 56, 25 );
+			mnu_ExportFamily.Text = "Export";
+			mnu_ExportFamily.ToolTipText = "Export-to-VCF options";
+			// 
+			// mnu_ExportCurrentFamily
+			// 
+			mnu_ExportCurrentFamily.Name = "mnu_ExportCurrentFamily";
+			mnu_ExportCurrentFamily.Size = new Size( 184, 22 );
+			mnu_ExportCurrentFamily.Text = "This Family";
+			mnu_ExportCurrentFamily.ToolTipText = "Export the currently displayed Family.";
+			mnu_ExportCurrentFamily.Click +=  mnu_ExportCurrentFamily_Click ;
+			// 
+			// mnu_ExportRecentFamily_1
+			// 
+			mnu_ExportRecentFamily_1.Name = "mnu_ExportRecentFamily_1";
+			mnu_ExportRecentFamily_1.Size = new Size( 184, 22 );
+			mnu_ExportRecentFamily_1.Text = "Updated yesterday";
+			mnu_ExportRecentFamily_1.ToolTipText = "Exports Families with a currency date after yesterday.";
+			mnu_ExportRecentFamily_1.Click +=  mnu_ExportRecentFamily_1_Click ;
+			// 
+			// mnu_ExportRecentFamily_7
+			// 
+			mnu_ExportRecentFamily_7.Name = "mnu_ExportRecentFamily_7";
+			mnu_ExportRecentFamily_7.Size = new Size( 184, 22 );
+			mnu_ExportRecentFamily_7.Text = "Updated last week";
+			mnu_ExportRecentFamily_7.ToolTipText = "Exports Families with a currency date after 7 days ago.";
+			mnu_ExportRecentFamily_7.Click +=  mnu_ExportRecentFamily_7_Click ;
+			// 
+			// mnu_ExportRecentFamily_30
+			// 
+			mnu_ExportRecentFamily_30.Name = "mnu_ExportRecentFamily_30";
+			mnu_ExportRecentFamily_30.Size = new Size( 184, 22 );
+			mnu_ExportRecentFamily_30.Text = "Updated last month";
+			mnu_ExportRecentFamily_30.ToolTipText = "Exports Families with a currency date after 30 days ago.";
+			mnu_ExportRecentFamily_30.Click +=  mnu_ExportRecentFamily_30_Click ;
+			// 
+			// mnu_ExportAllFamilys
+			// 
+			mnu_ExportAllFamilys.Name = "mnu_ExportAllFamilys";
+			mnu_ExportAllFamilys.Size = new Size( 184, 22 );
+			mnu_ExportAllFamilys.Text = "Export All";
+			mnu_ExportAllFamilys.ToolTipText = "Exports all Families.";
+			mnu_ExportAllFamilys.Click +=  mnu_ExportAllFamilys_Click ;
+			// 
+			// mnu_FirstFamily
+			// 
+			mnu_FirstFamily.Name = "mnu_FirstFamily";
+			mnu_FirstFamily.Size = new Size( 56, 25 );
+			mnu_FirstFamily.Text = "|> n=1";
+			mnu_FirstFamily.ToolTipText = "Move to first family in Family table.";
+			mnu_FirstFamily.Click +=  mnu_FirstFamily_Click ;
+			// 
+			// mnu_NextFamily
+			// 
+			mnu_NextFamily.Name = "mnu_NextFamily";
+			mnu_NextFamily.Size = new Size( 41, 25 );
+			mnu_NextFamily.Text = "n+1";
+			mnu_NextFamily.ToolTipText = "Move to the next family in the Family table.";
+			mnu_NextFamily.Click +=  mnu_NextFamily_Click ;
+			// 
+			// mnu_PreviousFamily
+			// 
+			mnu_PreviousFamily.Name = "mnu_PreviousFamily";
+			mnu_PreviousFamily.Size = new Size( 38, 25 );
+			mnu_PreviousFamily.Text = "n-1";
+			mnu_PreviousFamily.ToolTipText = "Move to the previous family in the Family table.";
+			mnu_PreviousFamily.Click +=  mnu_PreviousFamily_Click ;
+			// 
+			// mnu_LastFamily
+			// 
+			mnu_LastFamily.Name = "mnu_LastFamily";
+			mnu_LastFamily.Size = new Size( 53, 25 );
+			mnu_LastFamily.Text = "nth <|";
+			mnu_LastFamily.ToolTipText = "Move to the current last family in the Family table.";
+			mnu_LastFamily.Click +=  mnu_LastFamily_Click ;
+			// 
+			// mnu_Family_X
+			// 
+			mnu_Family_X.DropDownItems.AddRange( new ToolStripItem[] { mnu_Family_X_Addresses, mnu_Family_X_Devices, mnu_Family_X_Tags, mnu_Family_X_Eddresses, mnu_Family_X_Websites, mnu_Family_X_Notes } );
+			mnu_Family_X.Name = "mnu_Family_X";
+			mnu_Family_X.Size = new Size( 67, 25 );
+			mnu_Family_X.Text = "Family_X";
+			mnu_Family_X.ToolTipText = "Family_X ... connections.";
+			// 
+			// mnu_Family_X_Addresses
+			// 
+			mnu_Family_X_Addresses.Name = "mnu_Family_X_Addresses";
+			mnu_Family_X_Addresses.Size = new Size( 120, 22 );
+			mnu_Family_X_Addresses.Text = "Address";
+			mnu_Family_X_Addresses.ToolTipText = "Family_X_Address connections.";
+			mnu_Family_X_Addresses.Click +=  mnu_Family_X_Addresses_Click ;
+			// 
+			// mnu_Family_X_Devices
+			// 
+			mnu_Family_X_Devices.Name = "mnu_Family_X_Devices";
+			mnu_Family_X_Devices.Size = new Size( 120, 22 );
+			mnu_Family_X_Devices.Text = "Device";
+			mnu_Family_X_Devices.ToolTipText = "Family_X_Device connections.";
+			mnu_Family_X_Devices.Click +=  mnu_Family_X_Devices_Click ;
+			// 
+			// mnu_Family_X_Tags
+			// 
+			mnu_Family_X_Tags.Name = "mnu_Family_X_Tags";
+			mnu_Family_X_Tags.Size = new Size( 120, 22 );
+			mnu_Family_X_Tags.Text = "Tag";
+			mnu_Family_X_Tags.ToolTipText = "Family_X_Tags connections.";
+			mnu_Family_X_Tags.Click +=  mnu_Family_X_Tags_Click ;
+			// 
+			// mnu_Family_X_Eddresses
+			// 
+			mnu_Family_X_Eddresses.Enabled = false;
+			mnu_Family_X_Eddresses.Name = "mnu_Family_X_Eddresses";
+			mnu_Family_X_Eddresses.Size = new Size( 120, 22 );
+			mnu_Family_X_Eddresses.Text = "Eddress";
+			mnu_Family_X_Eddresses.ToolTipText = "Family_X_Eddress connections.";
+			mnu_Family_X_Eddresses.Click +=  mnu_Family_X_Eddresses_Click ;
+			// 
+			// mnu_Family_X_Websites
+			// 
+			mnu_Family_X_Websites.Enabled = false;
+			mnu_Family_X_Websites.Name = "mnu_Family_X_Websites";
+			mnu_Family_X_Websites.Size = new Size( 120, 22 );
+			mnu_Family_X_Websites.Text = "Website";
+			mnu_Family_X_Websites.ToolTipText = "Family_X_Website connections.";
+			mnu_Family_X_Websites.Click +=  mnu_Family_X_Websites_Click ;
+			// 
+			// mnu_Family_X_Notes
+			// 
+			mnu_Family_X_Notes.Enabled = false;
+			mnu_Family_X_Notes.Name = "mnu_Family_X_Notes";
+			mnu_Family_X_Notes.Size = new Size( 120, 22 );
+			mnu_Family_X_Notes.Text = "Notes";
+			mnu_Family_X_Notes.ToolTipText = "Family_X_Notes connections.";
+			mnu_Family_X_Notes.Click +=  mnu_Family_X_Notes_Click ;
+			// 
+			// tbx_FindPk
+			// 
+			tbx_FindPk.BorderStyle = BorderStyle.FixedSingle;
+			tbx_FindPk.Name = "tbx_FindPk";
+			tbx_FindPk.Size = new Size( 128, 25 );
+			tbx_FindPk.ToolTipText = "Insert PK: incremental finder.  ";
+			tbx_FindPk.TextChanged +=  tbx_FindPk_TextChanged ;
+			// 
+			// tbx_PkFamily
+			// 
+			tbx_PkFamily.BackColor = Color.FromArgb(     255,     192,     192 );
+			tbx_PkFamily.BorderStyle = BorderStyle.FixedSingle;
+			tbx_PkFamily.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
+			tbx_PkFamily.Name = "tbx_PkFamily";
+			tbx_PkFamily.Size = new Size( 100, 25 );
+			tbx_PkFamily.Text = "PK = ...";
+			// 
 			// FrmFamily
 			// 
 			AutoScaleDimensions = new SizeF( 7F, 15F );
 			AutoScaleMode = AutoScaleMode.Font;
 			BackColor = Color.FromArgb(     255,     224,     192 );
 			CancelButton = btn_CloseForm;
-			ClientSize = new Size( 1090, 520 );
+			ClientSize = new Size( 944, 586 );
+			Controls.Add( mnu_Strip );
 			Controls.Add( box_FamilyData );
 			Name = "FrmFamily";
 			StartPosition = FormStartPosition.CenterScreen;
 			Text = "Family Manager";
 			box_FamilyData.ResumeLayout( false );
 			box_FamilyData.PerformLayout();
+			mnu_Strip.ResumeLayout( false );
+			mnu_Strip.PerformLayout();
 			ResumeLayout( false );
+			PerformLayout();
 
 		}
 
 		#endregion
-		private Button btn_FirstFamily;
-		private Button btn_PreviousFamily;
-		private Button btn_NextFamily;
-		private Button btn_LastFamily;
-		private Button btn_UpdateFamily;
 		private Button btn_CloseForm;
-		private Label lbl_Pk;
-		private TextBox tbx_Filter;
-		private TextBox tbx_PkFamily;
-		private Label lbl_Find;
 		private TextBox tbx_Prompt;
 		private GroupBox box_FamilyData;
 		private Label lbl_PostalName;
@@ -858,24 +885,44 @@
 		private TextBox tbx_Notes;
 		private CheckBox chk_IsDissolved;
 		private Button btn_ClearWeddingDate;
-		private Label lbl_First;
-		private Label lbl_Last;
 		private CheckBox chk_IsDefaultFamily;
-		private Button btn_ExportFamilyVcf;
 		private Label label1;
 		private TextBox tbx_LeftPersonName;
 		private TextBox tbx_RightPersonName;
 		private Label label2;
-		private Button btn_FindFamily;
 		private Button btn_TriggerDerivation;
 		private Label label3;
-		private Button btn_NewFamily;
-		private Button btn_InsertFamily;
 		private TextBox tbx_Messages;
 		private CheckBox chk_IsExChristmas;
 		private CheckBox chk_IsInactive;
 		private CheckBox chk_IsBlocked;
 		private CheckBox chk_IsExport;
 		private CheckBox chk_IsSelected;
+		private ToolTip tool_Tips;
+		private MenuStrip mnu_Strip;
+		private ToolStripMenuItem mnu_DbFunctions;
+		private ToolStripMenuItem mnu_NewFamily;
+		private ToolStripMenuItem mnu_InsertFamily;
+		private ToolStripMenuItem mnu_UpdateFamily;
+		protected ToolStripMenuItem mnu_FindFamily;
+		private ToolStripMenuItem mnu_ExportFamily;
+		private ToolStripMenuItem mnu_ExportCurrentFamily;
+		private ToolStripMenuItem mnu_ExportRecentFamily_1;
+		private ToolStripMenuItem mnu_ExportRecentFamily_7;
+		private ToolStripMenuItem mnu_ExportRecentFamily_30;
+		private ToolStripMenuItem mnu_ExportAllFamilys;
+		private ToolStripMenuItem mnu_FirstFamily;
+		private ToolStripMenuItem mnu_NextFamily;
+		private ToolStripMenuItem mnu_PreviousFamily;
+		private ToolStripMenuItem mnu_LastFamily;
+		private ToolStripMenuItem mnu_Family_X;
+		private ToolStripMenuItem mnu_Family_X_Addresses;
+		private ToolStripMenuItem mnu_Family_X_Devices;
+		private ToolStripMenuItem mnu_Family_X_Tags;
+		private ToolStripMenuItem mnu_Family_X_Eddresses;
+		private ToolStripMenuItem mnu_Family_X_Websites;
+		private ToolStripMenuItem mnu_Family_X_Notes;
+		private ToolStripTextBox tbx_FindPk;
+		private ToolStripTextBox tbx_PkFamily;
 	}
 }

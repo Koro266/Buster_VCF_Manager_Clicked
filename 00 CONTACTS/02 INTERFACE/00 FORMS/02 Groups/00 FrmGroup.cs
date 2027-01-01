@@ -19,10 +19,7 @@ namespace CONTACTS.INTERFACE.FORMS
 	//_______________________________________________________________________________________________________________________________________________
 	public partial class FrmGroup : Form
 	{
-		#region 00 TODO / DECLARE / CONSTRUCT
-
 		#region TODO LIST
-		//TODO: Fix the record indexing and look again at the interaction with the database. (?)
 		#endregion
 
 
@@ -38,6 +35,11 @@ namespace CONTACTS.INTERFACE.FORMS
 		#endregion
 
 
+		#region CONSTANTS
+		private const string _PkPrefix = "PK = ";
+		#endregion
+
+
 		#region CONSTRUCTION
 		//___________________________________________________________________________________________________________________________________________
 		public FrmGroup()
@@ -48,38 +50,6 @@ namespace CONTACTS.INTERFACE.FORMS
 			InitialiseForm();
 
 			Group = all_Groups.DefaultGroup;
-		}
-		#endregion
-
-		#endregion
-
-
-		#region 01 INITIALISE & DISPLAY
-
-		#region INITIALISATION/FINALISATION
-		//___________________________________________________________________________________________________________________________________________
-		private void InitialiseForm()
-		{
-			SetTabIndices();
-			ValuateGroupTypes();
-			PutHeader();
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void ValuateGroupTypes()
-		{
-			List<string> uniqueGroupTypes = new SELECT.UniqueGroupTypes().Execute;
-			cbx_GroupType.Items.AddRange( uniqueGroupTypes.ToArray() );
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void PutHeader()
-		{
-			this.Text = db_Connector.PartiallyQualifiedFileName;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void SetTabIndices()
-		{
-			this.tbx_Matches.TabIndex = 0;
-			//TODO Complete the tab index list.
 		}
 		#endregion
 
@@ -119,10 +89,8 @@ namespace CONTACTS.INTERFACE.FORMS
 		}
 		#endregion
 
-		#endregion
 
-
-		#region 02 RESPONDERS
+		#region RESPONDERS
 		//___________________________________________________________________________________________________________________________________________
 		private ONE_GROUP Group
 		{
@@ -148,7 +116,7 @@ namespace CONTACTS.INTERFACE.FORMS
 		//___________________________________________________________________________________________________________________________________________
 		private string GroupPkAsText
 		{
-			get { return "PK = " + Group.PkGroup.AsString; }
+			get { return _PkPrefix + Group.PkGroup.AsString; }
 			set
 			{
 				if ( int.TryParse( value, out int result ) )
@@ -349,7 +317,7 @@ namespace CONTACTS.INTERFACE.FORMS
 		#endregion
 
 
-		#region 03 ENTER / CHANGE / LEAVE
+		#region ENTER / CHANGE / LEAVE
 
 		#region GROUP NAME
 		//___________________________________________________________________________________________________________________________________________
@@ -468,7 +436,7 @@ namespace CONTACTS.INTERFACE.FORMS
 		#endregion
 
 
-		#region 04 CLICK & 05 NAVIGATION ETC
+		#region CLICK ETC
 		//___________________________________________________________________________________________________________________________________________
 		private void tbx_Matches_TextChanged( object sender, EventArgs e )
 		{
@@ -588,6 +556,34 @@ namespace CONTACTS.INTERFACE.FORMS
 		private void tbx_FindPk_TextChanged( object sender, EventArgs e )
 		{
 			GroupPkAsText = tbx_FindPk.Text;
+		}
+		#endregion
+
+
+		#region INITIALISATION/FINALISATION
+		//___________________________________________________________________________________________________________________________________________
+		private void InitialiseForm()
+		{
+			SetTabIndices();
+			ValuateGroupTypes();
+			PutHeader();
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void ValuateGroupTypes()
+		{
+			List<string> uniqueGroupTypes = new SELECT.UniqueGroupTypes().Execute;
+			cbx_GroupType.Items.AddRange( uniqueGroupTypes.ToArray() );
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void PutHeader()
+		{
+			this.Text = db_Connector.PartiallyQualifiedFileName;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void SetTabIndices()
+		{
+			this.tbx_Matches.TabIndex = 0;
+			//TODO Complete the tab index list.
 		}
 		#endregion
 	}

@@ -28,6 +28,7 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
+			components = new System.ComponentModel.Container();
 			lbx_MatchingGroups = new ListBox();
 			chk_IsSupplier = new CheckBox();
 			chk_IsInactive = new CheckBox();
@@ -76,6 +77,7 @@
 			mnu_Group_X_Notes = new ToolStripMenuItem();
 			tbx_FindPk = new ToolStripTextBox();
 			tbx_PkGroup = new ToolStripTextBox();
+			tool_Tips = new ToolTip( components );
 			mnu_Strip.SuspendLayout();
 			SuspendLayout();
 			// 
@@ -86,9 +88,9 @@
 			lbx_MatchingGroups.ForeColor = Color.Blue;
 			lbx_MatchingGroups.FormattingEnabled = true;
 			lbx_MatchingGroups.ItemHeight = 15;
-			lbx_MatchingGroups.Location = new Point( 552, 41 );
+			lbx_MatchingGroups.Location = new Point( 545, 41 );
 			lbx_MatchingGroups.Name = "lbx_MatchingGroups";
-			lbx_MatchingGroups.Size = new Size( 271, 274 );
+			lbx_MatchingGroups.Size = new Size( 278, 274 );
 			lbx_MatchingGroups.TabIndex = 1;
 			lbx_MatchingGroups.TabStop = false;
 			lbx_MatchingGroups.SelectedIndexChanged +=  lbx_MatchingGroups_SelectedIndexChanged ;
@@ -215,7 +217,7 @@
 			tbx_Messages.BackColor = Color.FromArgb(     255,     255,     192 );
 			tbx_Messages.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
 			tbx_Messages.ForeColor = Color.ForestGreen;
-			tbx_Messages.Location = new Point( 106, 320 );
+			tbx_Messages.Location = new Point( 106, 322 );
 			tbx_Messages.Name = "tbx_Messages";
 			tbx_Messages.Size = new Size( 578, 23 );
 			tbx_Messages.TabIndex = 121;
@@ -239,6 +241,7 @@
 			tbx_Matches.Name = "tbx_Matches";
 			tbx_Matches.Size = new Size( 122, 23 );
 			tbx_Matches.TabIndex = 119;
+			tool_Tips.SetToolTip( tbx_Matches, "Assist in avoiding entering duplicate records." );
 			tbx_Matches.TextChanged +=  tbx_Matches_TextChanged ;
 			// 
 			// btn_CloseForm
@@ -305,6 +308,7 @@
 			btn_CurrencyNow.Size = new Size( 50, 25 );
 			btn_CurrencyNow.TabIndex = 4;
 			btn_CurrencyNow.Text = "Now";
+			tool_Tips.SetToolTip( btn_CurrencyNow, "Resets currency date to date/time now." );
 			btn_CurrencyNow.UseVisualStyleBackColor = true;
 			btn_CurrencyNow.Click +=  btn_CurrencyNow_Click ;
 			// 
@@ -374,22 +378,25 @@
 			// mnu_NewGroup
 			// 
 			mnu_NewGroup.Name = "mnu_NewGroup";
-			mnu_NewGroup.Size = new Size( 157, 22 );
+			mnu_NewGroup.Size = new Size( 180, 22 );
 			mnu_NewGroup.Text = "New Group";
+			mnu_NewGroup.ToolTipText = "Creates a 'draft' Group.";
 			mnu_NewGroup.Click +=  mnu_NewGroup_Click ;
 			// 
 			// mnu_InsertGroup
 			// 
 			mnu_InsertGroup.Name = "mnu_InsertGroup";
-			mnu_InsertGroup.Size = new Size( 157, 22 );
+			mnu_InsertGroup.Size = new Size( 180, 22 );
 			mnu_InsertGroup.Text = "INSERT Group";
+			mnu_InsertGroup.ToolTipText = "INSERTS unsaved group to DB.";
 			mnu_InsertGroup.Click +=  mnu_InsertGroup_Click ;
 			// 
 			// mnu_UpdateGroup
 			// 
 			mnu_UpdateGroup.Name = "mnu_UpdateGroup";
-			mnu_UpdateGroup.Size = new Size( 157, 22 );
+			mnu_UpdateGroup.Size = new Size( 180, 22 );
 			mnu_UpdateGroup.Text = "UPDATE Group";
+			mnu_UpdateGroup.ToolTipText = "Updates an existing DB Group.";
 			mnu_UpdateGroup.Click +=  mnu_UpdateGroup_Click ;
 			// 
 			// mnu_FindGroup
@@ -397,6 +404,7 @@
 			mnu_FindGroup.Name = "mnu_FindGroup";
 			mnu_FindGroup.Size = new Size( 80, 25 );
 			mnu_FindGroup.Text = "Find Group";
+			mnu_FindGroup.ToolTipText = "Opens the Find Group form.";
 			mnu_FindGroup.Click +=  mnu_FindGroup_Click ;
 			// 
 			// mnu_ExportGroup
@@ -412,6 +420,7 @@
 			mnu_ExportCurrentGroup.Name = "mnu_ExportCurrentGroup";
 			mnu_ExportCurrentGroup.Size = new Size( 184, 22 );
 			mnu_ExportCurrentGroup.Text = "This Group";
+			mnu_ExportCurrentGroup.ToolTipText = "Export the currently displayed Group.";
 			mnu_ExportCurrentGroup.Click +=  mnu_ExportCurrentGroup_Click ;
 			// 
 			// mnu_ExportRecentGroup_1
@@ -419,6 +428,7 @@
 			mnu_ExportRecentGroup_1.Name = "mnu_ExportRecentGroup_1";
 			mnu_ExportRecentGroup_1.Size = new Size( 184, 22 );
 			mnu_ExportRecentGroup_1.Text = "Updated yesterday";
+			mnu_ExportRecentGroup_1.ToolTipText = "Exports Groups with a currency date after yesterday.";
 			mnu_ExportRecentGroup_1.Click +=  mnu_ExportRecentGroup_1_Click ;
 			// 
 			// mnu_ExportRecentGroup_7
@@ -426,6 +436,7 @@
 			mnu_ExportRecentGroup_7.Name = "mnu_ExportRecentGroup_7";
 			mnu_ExportRecentGroup_7.Size = new Size( 184, 22 );
 			mnu_ExportRecentGroup_7.Text = "Updated last week";
+			mnu_ExportRecentGroup_7.ToolTipText = "Exports Groups with a currency date after 7 days ago.";
 			mnu_ExportRecentGroup_7.Click +=  mnu_ExportRecentGroup_7_Click ;
 			// 
 			// mnu_ExportRecentGroup_30
@@ -433,6 +444,7 @@
 			mnu_ExportRecentGroup_30.Name = "mnu_ExportRecentGroup_30";
 			mnu_ExportRecentGroup_30.Size = new Size( 184, 22 );
 			mnu_ExportRecentGroup_30.Text = "Updated last month";
+			mnu_ExportRecentGroup_30.ToolTipText = "Exports Groups with a currency date after 30 days ago.";
 			mnu_ExportRecentGroup_30.Click +=  mnu_ExportRecentGroup_30_Click ;
 			// 
 			// mnu_ExportAllGroups
@@ -440,13 +452,14 @@
 			mnu_ExportAllGroups.Name = "mnu_ExportAllGroups";
 			mnu_ExportAllGroups.Size = new Size( 184, 22 );
 			mnu_ExportAllGroups.Text = "Export All";
+			mnu_ExportAllGroups.ToolTipText = "Exports all Groups.";
 			mnu_ExportAllGroups.Click +=  mnu_ExportAllGroups_Click ;
 			// 
 			// mnu_FirstGroup
 			// 
 			mnu_FirstGroup.Name = "mnu_FirstGroup";
-			mnu_FirstGroup.Size = new Size( 48, 25 );
-			mnu_FirstGroup.Text = "| n=1";
+			mnu_FirstGroup.Size = new Size( 56, 25 );
+			mnu_FirstGroup.Text = "|> n=1";
 			mnu_FirstGroup.ToolTipText = "Move to first group in Group table.";
 			mnu_FirstGroup.Click +=  mnu_FirstGroup_Click ;
 			// 
@@ -469,8 +482,8 @@
 			// mnu_LastGroup
 			// 
 			mnu_LastGroup.Name = "mnu_LastGroup";
-			mnu_LastGroup.Size = new Size( 45, 25 );
-			mnu_LastGroup.Text = "nth |";
+			mnu_LastGroup.Size = new Size( 53, 25 );
+			mnu_LastGroup.Text = "nth <|";
 			mnu_LastGroup.ToolTipText = "Move to the current last group in the Group table.";
 			mnu_LastGroup.Click +=  mnu_LastGroup_Click ;
 			// 
@@ -485,54 +498,60 @@
 			// mnu_Group_X_Addresses
 			// 
 			mnu_Group_X_Addresses.Name = "mnu_Group_X_Addresses";
-			mnu_Group_X_Addresses.Size = new Size( 120, 22 );
+			mnu_Group_X_Addresses.Size = new Size( 180, 22 );
 			mnu_Group_X_Addresses.Text = "Address";
+			mnu_Group_X_Addresses.ToolTipText = "Group_X_Address connections.";
 			mnu_Group_X_Addresses.Click +=  mnu_Group_X_Addresses_Click ;
 			// 
 			// mnu_Group_X_Devices
 			// 
 			mnu_Group_X_Devices.Name = "mnu_Group_X_Devices";
-			mnu_Group_X_Devices.Size = new Size( 120, 22 );
+			mnu_Group_X_Devices.Size = new Size( 180, 22 );
 			mnu_Group_X_Devices.Text = "Device";
+			mnu_Group_X_Devices.ToolTipText = "Group_X_Device connections.";
 			mnu_Group_X_Devices.Click +=  mnu_Group_X_Devices_Click ;
 			// 
 			// mnu_Group_X_Tags
 			// 
 			mnu_Group_X_Tags.Name = "mnu_Group_X_Tags";
-			mnu_Group_X_Tags.Size = new Size( 120, 22 );
+			mnu_Group_X_Tags.Size = new Size( 180, 22 );
 			mnu_Group_X_Tags.Text = "Tag";
+			mnu_Group_X_Tags.ToolTipText = "Group_X_Tags connections.";
 			mnu_Group_X_Tags.Click +=  mnu_Group_X_Tags_Click ;
 			// 
 			// mnu_Group_X_Eddresses
 			// 
 			mnu_Group_X_Eddresses.Enabled = false;
 			mnu_Group_X_Eddresses.Name = "mnu_Group_X_Eddresses";
-			mnu_Group_X_Eddresses.Size = new Size( 120, 22 );
+			mnu_Group_X_Eddresses.Size = new Size( 180, 22 );
 			mnu_Group_X_Eddresses.Text = "Eddress";
+			mnu_Group_X_Eddresses.ToolTipText = "Group_X_Eddress connections.";
 			mnu_Group_X_Eddresses.Click +=  mnu_Group_X_Eddresses_Click ;
 			// 
 			// mnu_Group_X_Websites
 			// 
 			mnu_Group_X_Websites.Enabled = false;
 			mnu_Group_X_Websites.Name = "mnu_Group_X_Websites";
-			mnu_Group_X_Websites.Size = new Size( 120, 22 );
+			mnu_Group_X_Websites.Size = new Size( 180, 22 );
 			mnu_Group_X_Websites.Text = "Website";
+			mnu_Group_X_Websites.ToolTipText = "Group_X_Website connections.";
 			mnu_Group_X_Websites.Click +=  mnu_Group_X_Websites_Click ;
 			// 
 			// mnu_Group_X_Notes
 			// 
 			mnu_Group_X_Notes.Enabled = false;
 			mnu_Group_X_Notes.Name = "mnu_Group_X_Notes";
-			mnu_Group_X_Notes.Size = new Size( 120, 22 );
+			mnu_Group_X_Notes.Size = new Size( 180, 22 );
 			mnu_Group_X_Notes.Text = "Notes";
+			mnu_Group_X_Notes.ToolTipText = "Group_X_Notes connections.";
 			mnu_Group_X_Notes.Click +=  mnu_Group_X_Notes_Click ;
 			// 
 			// tbx_FindPk
 			// 
 			tbx_FindPk.BorderStyle = BorderStyle.FixedSingle;
 			tbx_FindPk.Name = "tbx_FindPk";
-			tbx_FindPk.Size = new Size( 100, 25 );
-			tbx_FindPk.ToolTipText = "Insert PK";
+			tbx_FindPk.Size = new Size( 128, 25 );
+			tbx_FindPk.ToolTipText = "Insert PK: incremental finder.  ";
 			tbx_FindPk.TextChanged +=  tbx_FindPk_TextChanged ;
 			// 
 			// tbx_PkGroup
@@ -541,8 +560,9 @@
 			tbx_PkGroup.BorderStyle = BorderStyle.FixedSingle;
 			tbx_PkGroup.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			tbx_PkGroup.Name = "tbx_PkGroup";
-			tbx_PkGroup.Size = new Size( 100, 25 );
+			tbx_PkGroup.Size = new Size( 128, 25 );
 			tbx_PkGroup.Text = "PK = ...";
+			tbx_PkGroup.ToolTipText = "PK of the current Group row.";
 			// 
 			// FrmGroup
 			// 
@@ -634,5 +654,6 @@
 		private ToolStripMenuItem mnu_Group_X_Notes;
 		private ToolStripTextBox tbx_FindPk;
 		private ToolStripTextBox tbx_PkGroup;
+		private ToolTip tool_Tips;
 	}
 }
