@@ -777,21 +777,21 @@
 			// mnu_NewAddress
 			// 
 			mnu_NewAddress.Name = "mnu_NewAddress";
-			mnu_NewAddress.Size = new Size( 166, 22 );
+			mnu_NewAddress.Size = new Size( 180, 22 );
 			mnu_NewAddress.Text = "New Address";
 			mnu_NewAddress.Click +=  mnu_NewAddress_Click ;
 			// 
 			// mnu_InsertAddress
 			// 
 			mnu_InsertAddress.Name = "mnu_InsertAddress";
-			mnu_InsertAddress.Size = new Size( 166, 22 );
+			mnu_InsertAddress.Size = new Size( 180, 22 );
 			mnu_InsertAddress.Text = "INSERT Address";
 			mnu_InsertAddress.Click +=  mnu_InsertAddress_Click ;
 			// 
 			// mnu_UpdateAddress
 			// 
 			mnu_UpdateAddress.Name = "mnu_UpdateAddress";
-			mnu_UpdateAddress.Size = new Size( 166, 22 );
+			mnu_UpdateAddress.Size = new Size( 180, 22 );
 			mnu_UpdateAddress.Text = "UPDATE Address";
 			mnu_UpdateAddress.Click +=  mnu_UpdateAddress_Click ;
 			// 
@@ -837,6 +837,7 @@
 			// tbx_FindPk
 			// 
 			tbx_FindPk.BorderStyle = BorderStyle.FixedSingle;
+			tbx_FindPk.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			tbx_FindPk.Name = "tbx_FindPk";
 			tbx_FindPk.Size = new Size( 100, 25 );
 			tbx_FindPk.ToolTipText = "Insert Pk_Address + Return ...";

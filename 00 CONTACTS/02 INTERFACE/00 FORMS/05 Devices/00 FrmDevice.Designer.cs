@@ -566,6 +566,7 @@ namespace CONTACTS.INTERFACE.FORMS
 			// tbx_FindPk
 			// 
 			tbx_FindPk.BorderStyle = BorderStyle.FixedSingle;
+			tbx_FindPk.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			tbx_FindPk.Name = "tbx_FindPk";
 			tbx_FindPk.Size = new Size( 100, 25 );
 			tbx_FindPk.ToolTipText = "Insert Pk_Device + Return ...";
