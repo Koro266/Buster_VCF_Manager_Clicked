@@ -764,7 +764,7 @@
 			mnu_Strip.Name = "mnu_Strip";
 			mnu_Strip.Size = new Size( 618, 29 );
 			mnu_Strip.TabIndex = 156;
-			mnu_Strip.Text = "menuStrip1";
+			mnu_Strip.Text = "Mnu_Address";
 			// 
 			// mnu_DbFunctions
 			// 
@@ -777,21 +777,21 @@
 			// mnu_NewAddress
 			// 
 			mnu_NewAddress.Name = "mnu_NewAddress";
-			mnu_NewAddress.Size = new Size( 166, 22 );
+			mnu_NewAddress.Size = new Size( 180, 22 );
 			mnu_NewAddress.Text = "New Address";
 			mnu_NewAddress.Click +=  mnu_NewAddress_Click ;
 			// 
 			// mnu_InsertAddress
 			// 
 			mnu_InsertAddress.Name = "mnu_InsertAddress";
-			mnu_InsertAddress.Size = new Size( 166, 22 );
+			mnu_InsertAddress.Size = new Size( 180, 22 );
 			mnu_InsertAddress.Text = "INSERT Address";
 			mnu_InsertAddress.Click +=  mnu_InsertAddress_Click ;
 			// 
 			// mnu_UpdateAddress
 			// 
 			mnu_UpdateAddress.Name = "mnu_UpdateAddress";
-			mnu_UpdateAddress.Size = new Size( 166, 22 );
+			mnu_UpdateAddress.Size = new Size( 180, 22 );
 			mnu_UpdateAddress.Text = "UPDATE Address";
 			mnu_UpdateAddress.Click +=  mnu_UpdateAddress_Click ;
 			// 

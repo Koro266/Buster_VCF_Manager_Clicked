@@ -92,22 +92,22 @@ namespace CONTACTS.INTERFACE.FORMS
 
 			this.tbx_Matches.Clear();
 
-			this.tbx_PkGroup.Text				= GroupPkAsText;
-			this.tbx_GroupName.Text				= GroupName;
-			this.cbx_GroupType.Text				= GroupType;
-			this.dbx_CurrencyDate.CustomFormat	= Group.CurrencyDate.DatePickerFormat;
-			this.dbx_CurrencyDate.Value			= Group.CurrencyDate.DatePickerValue;
-			this.tbx_Notes.Text					= Notes;
+			this.tbx_PkGroup.Text = GroupPkAsText;
+			this.tbx_GroupName.Text = GroupName;
+			this.cbx_GroupType.Text = GroupType;
+			this.dbx_CurrencyDate.CustomFormat = Group.CurrencyDate.DatePickerFormat;
+			this.dbx_CurrencyDate.Value = Group.CurrencyDate.DatePickerValue;
+			this.tbx_Notes.Text = Notes;
 
-			this.chk_IsSelected.Checked			= Selected;
-			this.chk_IsDefaultGroup.Checked		= DefaultGroup;
-			this.chk_IsExport.Checked			= Export;
-			this.chk_IsBlocked.Checked			= Blocked;
-			this.chk_IsInactive.Checked			= Inactive;
-			this.chk_IsStTheresa.Checked		= StTheresa;
-			this.chk_IsTrade.Checked			= Trade;
-			this.chk_IsSupplier.Checked			= Supplier;
-			this.chk_IsWriter.Checked			= Writer;
+			this.chk_IsSelected.Checked = Selected;
+			this.chk_IsDefaultGroup.Checked = DefaultGroup;
+			this.chk_IsExport.Checked = Export;
+			this.chk_IsBlocked.Checked = Blocked;
+			this.chk_IsInactive.Checked = Inactive;
+			this.chk_IsStTheresa.Checked = StTheresa;
+			this.chk_IsTrade.Checked = Trade;
+			this.chk_IsSupplier.Checked = Supplier;
+			this.chk_IsWriter.Checked = Writer;
 
 			_EventState.EnableEvents();
 		}
@@ -148,13 +148,11 @@ namespace CONTACTS.INTERFACE.FORMS
 		//___________________________________________________________________________________________________________________________________________
 		private string GroupPkAsText
 		{
-			get { return Group.PkGroup.AsString; }
+			get { return "PK = " + Group.PkGroup.AsString; }
 			set
 			{
 				if ( int.TryParse( value, out int result ) )
-					//TODO consider moving this to the table object.
-					if ( new COUNT.IsPkExtant( result ).Execute )
-						GroupPk = result;
+					GroupPk = result;
 			}
 		}
 		//___________________________________________________________________________________________________________________________________________
@@ -410,7 +408,6 @@ namespace CONTACTS.INTERFACE.FORMS
 		#endregion
 
 
-
 		#region CHECK CHANGED
 		//___________________________________________________________________________________________________________________________________________
 		private void chk_IsSelected_CheckedChanged( object sender, EventArgs e )
@@ -459,6 +456,7 @@ namespace CONTACTS.INTERFACE.FORMS
 		}
 		#endregion
 
+
 		#region MATCHING GROUPS
 		//___________________________________________________________________________________________________________________________________________
 		private void lbx_MatchingGroups_SelectedIndexChanged( object sender, EventArgs e )
@@ -482,32 +480,6 @@ namespace CONTACTS.INTERFACE.FORMS
 			CurrencyDate = DateTime.Now;
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private void btn_FirstGroup_Click( object sender, EventArgs e )
-		{
-			Group = Groups.FirstGroup;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_PreviousGroup_Click( object sender, EventArgs e )
-		{
-			Group = Groups.PreviousGroup;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_NextGroup_Click( object sender, EventArgs e )
-		{
-			Group = Groups.NextGroup;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_LastGroup_Click( object sender, EventArgs e )
-		{
-			Group = Groups.LastGroup;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_ExportGroup_Click( object sender, EventArgs e )
-		{
-			Group.ExportGroup();
-			_Messenger.GroupExported( Group.GroupName.Value );
-		}
-		//___________________________________________________________________________________________________________________________________________
 		private void btn_CloseForm_Click( object sender, EventArgs e )
 		{
 			this.Close();
@@ -515,37 +487,108 @@ namespace CONTACTS.INTERFACE.FORMS
 		#endregion
 
 
-		#region 05 SQL (INSERT, UPDATE) & KEY_UP
-
-		#region NEW/INSERT/UPDATE
+		#region MENU CLICKS
 		//___________________________________________________________________________________________________________________________________________
-		private void btn_NewGroup_Click( object sender, EventArgs e )
+		private void mnu_NewGroup_Click( object sender, EventArgs e )
 		{
 			this.Group = all_Groups.NewGroup;
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private void btn_InsertGroup_Click( object sender, EventArgs e )
+		private void mnu_InsertGroup_Click( object sender, EventArgs e )
 		{
 			InsertGroup();
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private void btn_UpdateGroup_Click( object sender, EventArgs e )
+		private void mnu_UpdateGroup_Click( object sender, EventArgs e )
 		{
 			UpdateGroup();
 		}
-		#endregion
-
-
-		#region KEY UP
 		//___________________________________________________________________________________________________________________________________________
-		private void tbx_Filter_KeyUp( object sender, KeyEventArgs e )
+		private void mnu_FindGroup_Click( object sender, EventArgs e )
 		{
-			if ( e.KeyCode == Keys.Enter )
-				GroupPkAsText = tbx_Filter.Text;
+
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_ExportCurrentGroup_Click( object sender, EventArgs e )
+		{
+			Group.ExportGroup();
+			_Messenger.GroupExported( Group.GroupName.Value );
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_ExportRecentGroup_1_Click( object sender, EventArgs e )
+		{
+
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_ExportRecentGroup_7_Click( object sender, EventArgs e )
+		{
+
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_ExportRecentGroup_30_Click( object sender, EventArgs e )
+		{
+
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_ExportAllGroups_Click( object sender, EventArgs e )
+		{
+
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_FirstGroup_Click( object sender, EventArgs e )
+		{
+			Group = Groups.FirstGroup;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_NextGroup_Click( object sender, EventArgs e )
+		{
+			Group = Groups.NextGroup;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_PreviousGroup_Click( object sender, EventArgs e )
+		{
+			Group = Groups.PreviousGroup;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_LastGroup_Click( object sender, EventArgs e )
+		{
+			Group = Groups.LastGroup;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_Group_X_Addresses_Click( object sender, EventArgs e )
+		{
+
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_Group_X_Devices_Click( object sender, EventArgs e )
+		{
+
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_Group_X_Tags_Click( object sender, EventArgs e )
+		{
+
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_Group_X_Eddresses_Click( object sender, EventArgs e )
+		{
+
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_Group_X_Websites_Click( object sender, EventArgs e )
+		{
+
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_Group_X_Notes_Click( object sender, EventArgs e )
+		{
+
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void tbx_FindPk_TextChanged( object sender, EventArgs e )
+		{
+			GroupPkAsText = tbx_FindPk.Text;
 		}
 		#endregion
-
-		#endregion
-
 	}
 }

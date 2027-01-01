@@ -112,12 +112,13 @@
 			mnu_Person_X = new ToolStripMenuItem();
 			mnu_Person_X_Addresses = new ToolStripMenuItem();
 			mnu_Person_X_Devices = new ToolStripMenuItem();
-			mnu_Person_X_Eddresses = new ToolStripMenuItem();
 			mnu_Person_X_Tags = new ToolStripMenuItem();
+			mnu_Person_X_Eddresses = new ToolStripMenuItem();
 			mnu_Person_X_Websites = new ToolStripMenuItem();
 			mnu_Person_X_Notes = new ToolStripMenuItem();
 			tbx_FindPk = new ToolStripTextBox();
 			tool_Tips = new ToolTip( components );
+			tbx_PkPerson = new ToolStripTextBox();
 			mnu_Strip.SuspendLayout();
 			SuspendLayout();
 			// 
@@ -899,7 +900,7 @@
 			// mnu_Strip
 			// 
 			mnu_Strip.Font = new Font( "Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point );
-			mnu_Strip.Items.AddRange( new ToolStripItem[] { mnu_DbFunctions, mnu_FindPerson, mnu_ExportPerson, mnu_FirstPerson, mnu_NextPerson, mnu_PreviousPerson, mnu_LastPerson, mnu_Person_X, tbx_FindPk } );
+			mnu_Strip.Items.AddRange( new ToolStripItem[] { mnu_DbFunctions, mnu_FindPerson, mnu_ExportPerson, mnu_FirstPerson, mnu_NextPerson, mnu_PreviousPerson, mnu_LastPerson, mnu_Person_X, tbx_FindPk, tbx_PkPerson } );
 			mnu_Strip.Location = new Point( 0, 0 );
 			mnu_Strip.Name = "mnu_Strip";
 			mnu_Strip.Size = new Size( 880, 27 );
@@ -1028,37 +1029,37 @@
 			// mnu_Person_X_Addresses
 			// 
 			mnu_Person_X_Addresses.Name = "mnu_Person_X_Addresses";
-			mnu_Person_X_Addresses.Size = new Size( 180, 22 );
+			mnu_Person_X_Addresses.Size = new Size( 120, 22 );
 			mnu_Person_X_Addresses.Text = "Address";
 			mnu_Person_X_Addresses.Click +=  mnu_Person_X_Addresses_Click ;
 			// 
 			// mnu_Person_X_Devices
 			// 
 			mnu_Person_X_Devices.Name = "mnu_Person_X_Devices";
-			mnu_Person_X_Devices.Size = new Size( 180, 22 );
+			mnu_Person_X_Devices.Size = new Size( 120, 22 );
 			mnu_Person_X_Devices.Text = "Device";
 			mnu_Person_X_Devices.Click +=  mnu_Person_X_Devices_Click ;
+			// 
+			// mnu_Person_X_Tags
+			// 
+			mnu_Person_X_Tags.Name = "mnu_Person_X_Tags";
+			mnu_Person_X_Tags.Size = new Size( 120, 22 );
+			mnu_Person_X_Tags.Text = "Tag";
+			mnu_Person_X_Tags.Click +=  mnu_Person_X_Tags_Click ;
 			// 
 			// mnu_Person_X_Eddresses
 			// 
 			mnu_Person_X_Eddresses.Enabled = false;
 			mnu_Person_X_Eddresses.Name = "mnu_Person_X_Eddresses";
-			mnu_Person_X_Eddresses.Size = new Size( 180, 22 );
+			mnu_Person_X_Eddresses.Size = new Size( 120, 22 );
 			mnu_Person_X_Eddresses.Text = "Eddress";
 			mnu_Person_X_Eddresses.Click +=  mnu_Person_X_Eddresses_Click ;
-			// 
-			// mnu_Person_X_Tags
-			// 
-			mnu_Person_X_Tags.Name = "mnu_Person_X_Tags";
-			mnu_Person_X_Tags.Size = new Size( 180, 22 );
-			mnu_Person_X_Tags.Text = "Tag";
-			mnu_Person_X_Tags.Click +=  mnu_Person_X_Tags_Click ;
 			// 
 			// mnu_Person_X_Websites
 			// 
 			mnu_Person_X_Websites.Enabled = false;
 			mnu_Person_X_Websites.Name = "mnu_Person_X_Websites";
-			mnu_Person_X_Websites.Size = new Size( 180, 22 );
+			mnu_Person_X_Websites.Size = new Size( 120, 22 );
 			mnu_Person_X_Websites.Text = "Website";
 			mnu_Person_X_Websites.Click +=  mnu_Person_X_Websites_Click ;
 			// 
@@ -1066,7 +1067,7 @@
 			// 
 			mnu_Person_X_Notes.Enabled = false;
 			mnu_Person_X_Notes.Name = "mnu_Person_X_Notes";
-			mnu_Person_X_Notes.Size = new Size( 180, 22 );
+			mnu_Person_X_Notes.Size = new Size( 120, 22 );
 			mnu_Person_X_Notes.Text = "Notes";
 			mnu_Person_X_Notes.Click +=  mnu_Person_X_Notes_Click ;
 			// 
@@ -1077,6 +1078,12 @@
 			tbx_FindPk.Size = new Size( 100, 23 );
 			tbx_FindPk.ToolTipText = "Insert PK + Return ...";
 			tbx_FindPk.TextChanged +=  tbx_FindPk_TextChanged ;
+			// 
+			// tbx_PkPerson
+			// 
+			tbx_PkPerson.BorderStyle = BorderStyle.FixedSingle;
+			tbx_PkPerson.Name = "tbx_PkPerson";
+			tbx_PkPerson.Size = new Size( 100, 23 );
 			// 
 			// FrmPerson
 			// 
@@ -1245,7 +1252,7 @@
 		private ToolStripMenuItem mnu_ExportRecentPerson_7;
 		private ToolStripMenuItem mnu_ExportRecentPerson_30;
 		private ToolStripMenuItem mnu_ExportAllPersons;
-		private ToolStripTextBox toolStripTextBox1;
+		private ToolStripTextBox tbx_PkPerson;
 		private ToolStripTextBox tbx_FindPk;
 		private ToolStripMenuItem mnu_Person_X;
 		private ToolStripMenuItem mnu_Person_X_Addresses;

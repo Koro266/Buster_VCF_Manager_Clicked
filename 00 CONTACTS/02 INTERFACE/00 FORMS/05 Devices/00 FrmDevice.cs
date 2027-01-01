@@ -66,24 +66,24 @@ namespace CONTACTS.INTERFACE.FORMS
 		{
 			_EventState.DisableEvents();
 
-			tbx_DeviceId.Text				= DevicePkAsText;
-			cbx_Countries.SelectedIndex		= FkCountry;
-			tbx_LongAreaCode.Text			= LongAreaCode;
-			tbx_ShortAreaCode.Text			= ShortAreaCode;
-			tbx_LeadingDigits.Text			= LeadingDigits;
-			tbx_TrailingDigits.Text			= TrailingDigits;
-			cbx_DeviceLocation.Text			= DeviceLocation;
-			cbx_DeviceType.Text				= DeviceType;
-			tbx_DialNumber.Text				= DialNumber;
-			tbx_PickerNumber.Text			= PickerNumber;
-			tbx_Notes.Text					= Notes;
+			tbx_PkDevice.Text = DevicePkAsText;
+			cbx_Countries.SelectedIndex = FkCountry;
+			tbx_LongAreaCode.Text = LongAreaCode;
+			tbx_ShortAreaCode.Text = ShortAreaCode;
+			tbx_LeadingDigits.Text = LeadingDigits;
+			tbx_TrailingDigits.Text = TrailingDigits;
+			cbx_DeviceLocation.Text = DeviceLocation;
+			cbx_DeviceType.Text = DeviceType;
+			tbx_DialNumber.Text = DialNumber;
+			tbx_PickerNumber.Text = PickerNumber;
+			tbx_Notes.Text = Notes;
 
-			chk_Selected.Checked			= Selected;
-			chk_DefaultRow.Checked			= DefaultRow;
-			chk_Blocked.Checked				= Blocked;
-			chk_X_Person.Checked			= XPerson;
-			chk_X_Group.Checked				= XGroup;
-			chk_X_Family.Checked			= XFamily;
+			chk_Selected.Checked = Selected;
+			chk_DefaultRow.Checked = DefaultRow;
+			chk_Blocked.Checked = Blocked;
+			chk_X_Person.Checked = XPerson;
+			chk_X_Group.Checked = XGroup;
+			chk_X_Family.Checked = XFamily;
 
 			_EventState.EnableEvents();
 		}
@@ -115,12 +115,13 @@ namespace CONTACTS.INTERFACE.FORMS
 		//___________________________________________________________________________________________________________________________________________
 		private int DevicePk
 		{
+			get { return Device.PkDevice.Value; }
 			set { Device = _Devices.DeviceByKey( value ); }
 		}
 		//___________________________________________________________________________________________________________________________________________
 		private string DevicePkAsText
 		{
-			get { return Device.PkDevice.AsString; }
+			get { return "PK = " + DevicePk.ToString(); }
 			set { DevicePk = Convert.ToInt32( value ); }
 		}
 		//___________________________________________________________________________________________________________________________________________
@@ -301,7 +302,7 @@ namespace CONTACTS.INTERFACE.FORMS
 			set
 			{
 				if ( value == Keys.Enter )
-					this.DevicePkAsText = this.tbx_Filter.Text;
+					this.DevicePkAsText = this.tbx_FindPk.Text;
 			}
 		}
 		//___________________________________________________________________________________________________________________________________________
@@ -417,36 +418,51 @@ namespace CONTACTS.INTERFACE.FORMS
 		#endregion
 
 
-		#region NAVIGATION
+		#region MENU HANDLERS
 		//___________________________________________________________________________________________________________________________________________
-		private void btn_FirstDevice_Click( object sender, EventArgs e )
+		private void mnu_NewDevice_Click( object sender, EventArgs e )
 		{
-			Device = _Devices.FirstDevice;
+			NewDevice();
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private void btn_PreviousDevice_Click( object sender, EventArgs e )
+		private void mnu_InsertDevice_Click( object sender, EventArgs e )
 		{
-			Device = _Devices.PreviousDevice;
+			InsertDevice();
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private void btn_NextDevice_Click( object sender, EventArgs e )
+		private void mnu_UpdateDevice_Click( object sender, EventArgs e )
 		{
-			Device = _Devices.NextDevice;
+			UpdateDevice();
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private void btn_LastDevice_Click( object sender, EventArgs e )
-		{
-			Device = _Devices.LastDevice;
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_FindDevice_Click( object sender, EventArgs e )
+		private void mnu_FindDevice_Click( object sender, EventArgs e )
 		{
 			FindDevice();
 		}
 		//___________________________________________________________________________________________________________________________________________
-		private void tbx_Filter_KeyUp( object sender, KeyEventArgs e )
+		private void mnu_FirstDevice_Click( object sender, EventArgs e )
 		{
-			FindDeviceKeyDown = e.KeyCode;
+			Device = _Devices.FirstDevice;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_NextDevice_Click( object sender, EventArgs e )
+		{
+			Device = _Devices.NextDevice;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_PreviousDevice_Click( object sender, EventArgs e )
+		{
+			Device = _Devices.PreviousDevice;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void mnu_LastDevice_Click( object sender, EventArgs e )
+		{
+			Device = _Devices.LastDevice;
+		}
+		//___________________________________________________________________________________________________________________________________________
+		private void tbx_FindPk_TextChanged( object sender, EventArgs e )
+		{
+			DevicePkAsText = this.tbx_FindPk.Text;
 		}
 		#endregion
 
@@ -456,21 +472,6 @@ namespace CONTACTS.INTERFACE.FORMS
 		private void btn_Close_Click( object sender, EventArgs e )
 		{
 			this.Close();
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_NewDevice_Click( object sender, EventArgs e )
-		{
-			NewDevice();
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_Insert_Click( object sender, EventArgs e )
-		{
-			InsertDevice();
-		}
-		//___________________________________________________________________________________________________________________________________________
-		private void btn_UpdateDevice_Click( object sender, EventArgs e )
-		{
-			UpdateDevice();
 		}
 		#endregion
 
@@ -511,33 +512,24 @@ namespace CONTACTS.INTERFACE.FORMS
 		//___________________________________________________________________________________________________________________________________________
 		private void SetTabIndices()
 		{
-			tbx_Matches.TabIndex			= 0;
-			cbx_Countries.TabIndex			= 1;
-			tbx_LongAreaCode.TabIndex		= 2;
-			tbx_ShortAreaCode.TabIndex		= 3;
-			tbx_LeadingDigits.TabIndex		= 4;
-			tbx_TrailingDigits.TabIndex		= 5;
-			cbx_DeviceLocation.TabIndex		= 6;
-			cbx_DeviceType.TabIndex			= 7;
-			tbx_Notes.TabIndex				= 8;
+			tbx_Matches.TabIndex = 0;
+			cbx_Countries.TabIndex = 1;
+			tbx_LongAreaCode.TabIndex = 2;
+			tbx_ShortAreaCode.TabIndex = 3;
+			tbx_LeadingDigits.TabIndex = 4;
+			tbx_TrailingDigits.TabIndex = 5;
+			cbx_DeviceLocation.TabIndex = 6;
+			cbx_DeviceType.TabIndex = 7;
+			tbx_Notes.TabIndex = 8;
 
-			chk_Selected.TabIndex			= 9;
-			chk_DefaultRow.TabIndex			= 10;
-			chk_Blocked.TabIndex			= 11;
-			chk_X_Person.TabIndex			= 12;
-			chk_X_Group.TabIndex			= 13;
-			chk_X_Family.TabIndex			= 14;
+			chk_Selected.TabIndex = 9;
+			chk_DefaultRow.TabIndex = 10;
+			chk_Blocked.TabIndex = 11;
+			chk_X_Person.TabIndex = 12;
+			chk_X_Group.TabIndex = 13;
+			chk_X_Family.TabIndex = 14;
 
-			tbx_Filter.TabIndex				= 15;
-			btn_FirstDevice.TabIndex		= 16;
-			btn_PreviousDevice.TabIndex		= 17;
-			btn_NextDevice.TabIndex			= 18;
-			btn_LastDevice.TabIndex			= 19;
-			btn_NewDevice.TabIndex			= 20;
-			btn_InsertDevice.TabIndex		= 21;
-			btn_UpdateDevice.TabIndex		= 22;
-			btn_FindDevice.TabIndex			= 23;
-			btn_CloseForm.TabIndex			= 24;
+			btn_CloseForm.TabIndex = 24;
 		}
 		#endregion
 	}
