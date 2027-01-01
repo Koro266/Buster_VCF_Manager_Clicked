@@ -51,7 +51,6 @@
 			grp_Export = new GroupBox();
 			tbx_Export_Status = new TextBox();
 			grp_Add_Mod_Del = new GroupBox();
-			btn_Connector = new Button();
 			btn_Eddresses = new Button();
 			btn_Open_Group_Form = new Button();
 			btn_EnableVcfExporters = new Button();
@@ -283,7 +282,7 @@
 			btn_Devices.BackColor = Color.MistyRose;
 			btn_Devices.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			btn_Devices.ForeColor = Color.FromArgb(     192,     0,     0 );
-			btn_Devices.Location = new Point( 278, 73 );
+			btn_Devices.Location = new Point( 200, 73 );
 			btn_Devices.Name = "btn_Devices";
 			btn_Devices.Size = new Size( 155, 38 );
 			btn_Devices.TabIndex = 4;
@@ -296,7 +295,7 @@
 			btn_OpenAddressForm.BackColor = Color.MistyRose;
 			btn_OpenAddressForm.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			btn_OpenAddressForm.ForeColor = Color.FromArgb(     192,     0,     0 );
-			btn_OpenAddressForm.Location = new Point( 278, 29 );
+			btn_OpenAddressForm.Location = new Point( 200, 29 );
 			btn_OpenAddressForm.Name = "btn_OpenAddressForm";
 			btn_OpenAddressForm.Size = new Size( 155, 38 );
 			btn_OpenAddressForm.TabIndex = 3;
@@ -344,7 +343,6 @@
 			// grp_Add_Mod_Del
 			// 
 			grp_Add_Mod_Del.BackColor = Color.PeachPuff;
-			grp_Add_Mod_Del.Controls.Add( btn_Connector );
 			grp_Add_Mod_Del.Controls.Add( btn_Eddresses );
 			grp_Add_Mod_Del.Controls.Add( btn_Open_Group_Form );
 			grp_Add_Mod_Del.Controls.Add( btn_Devices );
@@ -358,23 +356,13 @@
 			grp_Add_Mod_Del.TabStop = false;
 			grp_Add_Mod_Del.Text = "Add, Modify, Delete";
 			// 
-			// btn_Connector
-			// 
-			btn_Connector.Font = new Font( "Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point );
-			btn_Connector.Location = new Point( 205, 73 );
-			btn_Connector.Name = "btn_Connector";
-			btn_Connector.Size = new Size( 50, 38 );
-			btn_Connector.TabIndex = 6;
-			btn_Connector.Text = "X";
-			btn_Connector.UseVisualStyleBackColor = true;
-			// 
 			// btn_Eddresses
 			// 
 			btn_Eddresses.BackColor = Color.MistyRose;
 			btn_Eddresses.Enabled = false;
 			btn_Eddresses.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			btn_Eddresses.ForeColor = Color.FromArgb(     192,     0,     0 );
-			btn_Eddresses.Location = new Point( 278, 117 );
+			btn_Eddresses.Location = new Point( 200, 117 );
 			btn_Eddresses.Name = "btn_Eddresses";
 			btn_Eddresses.Size = new Size( 155, 38 );
 			btn_Eddresses.TabIndex = 5;
@@ -409,6 +397,7 @@
 			btn_EnableVcfExporters.TabIndex = 91;
 			btn_EnableVcfExporters.Text = "Enable VCF Exporters";
 			btn_EnableVcfExporters.UseVisualStyleBackColor = false;
+			btn_EnableVcfExporters.Visible = false;
 			btn_EnableVcfExporters.Click +=  btn_EnableVcfExporters_Click ;
 			// 
 			// btn_CloseForm
@@ -428,7 +417,7 @@
 			mnu_Strip.Items.AddRange( new ToolStripItem[] { mnu_Edit } );
 			mnu_Strip.Location = new Point( 0, 0 );
 			mnu_Strip.Name = "mnu_Strip";
-			mnu_Strip.Size = new Size( 832, 24 );
+			mnu_Strip.Size = new Size( 694, 24 );
 			mnu_Strip.TabIndex = 92;
 			mnu_Strip.Text = "menuStrip1";
 			// 
@@ -474,7 +463,7 @@
 			AutoScaleMode = AutoScaleMode.Font;
 			BackColor = Color.FromArgb(     255,     224,     192 );
 			CancelButton = btn_CloseForm;
-			ClientSize = new Size( 832, 635 );
+			ClientSize = new Size( 694, 564 );
 			Controls.Add( tbx_Export_Status );
 			Controls.Add( btn_EnableVcfExporters );
 			Controls.Add( grp_Add_Mod_Del );
@@ -529,7 +518,6 @@
 		private Button btn_Open_Group_Form;
 		private Button btn_Eddresses;
 		private TextBox tbx_Export_Status;
-		private Button btn_Connector;
 		private Button btn_EnableVcfExporters;
 		private MenuStrip mnu_Strip;
 		private ToolStripMenuItem mnu_Edit;
