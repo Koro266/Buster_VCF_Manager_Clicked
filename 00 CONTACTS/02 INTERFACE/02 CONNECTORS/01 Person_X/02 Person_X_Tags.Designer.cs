@@ -31,9 +31,9 @@
 			components = new System.ComponentModel.Container();
 			GroupBox grp_Person;
 			GroupBox grp_Tags;
-			TreeNode treeNode4 = new TreeNode( "Child 1" );
-			TreeNode treeNode5 = new TreeNode( "Child 2" );
-			TreeNode treeNode6 = new TreeNode( "ROOT", new TreeNode[] { treeNode4, treeNode5 } );
+			TreeNode treeNode1 = new TreeNode( "Child 1" );
+			TreeNode treeNode2 = new TreeNode( "Child 2" );
+			TreeNode treeNode3 = new TreeNode( "ROOT", new TreeNode[] { treeNode1, treeNode2 } );
 			GroupBox grp_SelectedTag;
 			tbx_PersonName = new TextBox();
 			tbx_PkPerson = new TextBox();
@@ -99,7 +99,6 @@
 			// 
 			grp_Tags.Controls.Add( tbx_Notes );
 			grp_Tags.Controls.Add( label4 );
-			grp_Tags.Controls.Add( tvw_Tags );
 			grp_Tags.Font = new Font( "Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point );
 			grp_Tags.ForeColor = Color.Blue;
 			grp_Tags.Location = new Point( 12, 168 );
@@ -133,21 +132,21 @@
 			tvw_Tags.ContextMenuStrip = ctx_Menu;
 			tvw_Tags.Font = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
 			tvw_Tags.ItemHeight = 20;
-			tvw_Tags.Location = new Point( 11, 84 );
+			tvw_Tags.Location = new Point( 466, 33 );
 			tvw_Tags.Name = "tvw_Tags";
-			treeNode4.Name = "nde_RootChild_01";
-			treeNode4.NodeFont = new Font( "Microsoft Sans Serif", 8.25F, FontStyle.Regular, GraphicsUnit.Point );
-			treeNode4.Text = "Child 1";
-			treeNode5.ForeColor = Color.FromArgb(     192,     0,     0 );
-			treeNode5.Name = "nde_RootChild_02";
-			treeNode5.NodeFont = new Font( "Microsoft Sans Serif", 11.25F, FontStyle.Bold, GraphicsUnit.Point );
-			treeNode5.Text = "Child 2";
-			treeNode6.ForeColor = Color.Blue;
-			treeNode6.Name = "nde_Root";
-			treeNode6.NodeFont = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
-			treeNode6.Text = "ROOT";
-			tvw_Tags.Nodes.AddRange( new TreeNode[] { treeNode6 } );
-			tvw_Tags.Size = new Size( 405, 364 );
+			treeNode1.Name = "nde_RootChild_01";
+			treeNode1.NodeFont = new Font( "Microsoft Sans Serif", 8.25F, FontStyle.Regular, GraphicsUnit.Point );
+			treeNode1.Text = "Child 1";
+			treeNode2.ForeColor = Color.FromArgb(     192,     0,     0 );
+			treeNode2.Name = "nde_RootChild_02";
+			treeNode2.NodeFont = new Font( "Microsoft Sans Serif", 11.25F, FontStyle.Bold, GraphicsUnit.Point );
+			treeNode2.Text = "Child 2";
+			treeNode3.ForeColor = Color.Blue;
+			treeNode3.Name = "nde_Root";
+			treeNode3.NodeFont = new Font( "Rockwell", 12F, FontStyle.Bold, GraphicsUnit.Point );
+			treeNode3.Text = "ROOT";
+			tvw_Tags.Nodes.AddRange( new TreeNode[] { treeNode3 } );
+			tvw_Tags.Size = new Size( 405, 631 );
 			tvw_Tags.TabIndex = 0;
 			tvw_Tags.AfterSelect +=  tvw_Tags_AfterSelect ;
 			// 
@@ -235,7 +234,7 @@
 			mnu_Strip.Location = new Point( 0, 0 );
 			mnu_Strip.Name = "mnu_Strip";
 			mnu_Strip.ShowItemToolTips = true;
-			mnu_Strip.Size = new Size( 457, 25 );
+			mnu_Strip.Size = new Size( 907, 25 );
 			mnu_Strip.TabIndex = 147;
 			mnu_Strip.Text = "menuStrip1";
 			// 
@@ -287,8 +286,9 @@
 			AutoScaleMode = AutoScaleMode.Font;
 			BackColor = Color.FromArgb(     255,     224,     192 );
 			CancelButton = btn_Close;
-			ClientSize = new Size( 457, 683 );
+			ClientSize = new Size( 907, 683 );
 			Controls.Add( grp_SelectedTag );
+			Controls.Add( tvw_Tags );
 			Controls.Add( grp_Tags );
 			Controls.Add( mnu_Strip );
 			Controls.Add( tbx_Messages );

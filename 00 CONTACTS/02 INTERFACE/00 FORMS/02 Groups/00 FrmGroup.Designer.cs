@@ -101,7 +101,7 @@
 			// 
 			chk_IsSupplier.AutoSize = true;
 			chk_IsSupplier.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			chk_IsSupplier.ForeColor = Color.FromArgb(     192,     0,     0 );
+			chk_IsSupplier.ForeColor = Color.Blue;
 			chk_IsSupplier.Location = new Point( 278, 235 );
 			chk_IsSupplier.Name = "chk_IsSupplier";
 			chk_IsSupplier.Size = new Size( 90, 23 );
@@ -114,7 +114,7 @@
 			// 
 			chk_IsInactive.AutoSize = true;
 			chk_IsInactive.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			chk_IsInactive.ForeColor = Color.FromArgb(     192,     0,     0 );
+			chk_IsInactive.ForeColor = Color.Blue;
 			chk_IsInactive.Location = new Point( 114, 281 );
 			chk_IsInactive.Name = "chk_IsInactive";
 			chk_IsInactive.Size = new Size( 86, 23 );
@@ -127,7 +127,7 @@
 			// 
 			chk_IsBlocked.AutoSize = true;
 			chk_IsBlocked.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			chk_IsBlocked.ForeColor = Color.FromArgb(     192,     0,     0 );
+			chk_IsBlocked.ForeColor = Color.Blue;
 			chk_IsBlocked.Location = new Point( 114, 258 );
 			chk_IsBlocked.Name = "chk_IsBlocked";
 			chk_IsBlocked.Size = new Size( 88, 23 );
@@ -167,7 +167,7 @@
 			chk_IsDefaultGroup.AutoSize = true;
 			chk_IsDefaultGroup.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_IsDefaultGroup.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_IsDefaultGroup.Location = new Point( 114, 212 );
+			chk_IsDefaultGroup.Location = new Point( 243, 30 );
 			chk_IsDefaultGroup.Name = "chk_IsDefaultGroup";
 			chk_IsDefaultGroup.Size = new Size( 128, 23 );
 			chk_IsDefaultGroup.TabIndex = 133;
@@ -179,7 +179,7 @@
 			// 
 			chk_IsWriter.AutoSize = true;
 			chk_IsWriter.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			chk_IsWriter.ForeColor = Color.FromArgb(     192,     0,     0 );
+			chk_IsWriter.ForeColor = Color.Blue;
 			chk_IsWriter.Location = new Point( 278, 258 );
 			chk_IsWriter.Name = "chk_IsWriter";
 			chk_IsWriter.Size = new Size( 84, 23 );
@@ -192,7 +192,7 @@
 			// 
 			chk_IsTrade.AutoSize = true;
 			chk_IsTrade.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			chk_IsTrade.ForeColor = Color.FromArgb(     192,     0,     0 );
+			chk_IsTrade.ForeColor = Color.Blue;
 			chk_IsTrade.Location = new Point( 278, 212 );
 			chk_IsTrade.Name = "chk_IsTrade";
 			chk_IsTrade.Size = new Size( 72, 23 );
@@ -205,7 +205,7 @@
 			// 
 			chk_IsStTheresa.AutoSize = true;
 			chk_IsStTheresa.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			chk_IsStTheresa.ForeColor = Color.FromArgb(     192,     0,     0 );
+			chk_IsStTheresa.ForeColor = Color.Blue;
 			chk_IsStTheresa.Location = new Point( 278, 189 );
 			chk_IsStTheresa.Name = "chk_IsStTheresa";
 			chk_IsStTheresa.Size = new Size( 112, 23 );

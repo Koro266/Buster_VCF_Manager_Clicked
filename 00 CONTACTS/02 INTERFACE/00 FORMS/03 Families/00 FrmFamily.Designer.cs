@@ -157,7 +157,7 @@
 			// 
 			chk_IsExChristmas.AutoSize = true;
 			chk_IsExChristmas.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			chk_IsExChristmas.ForeColor = Color.FromArgb(     192,     0,     0 );
+			chk_IsExChristmas.ForeColor = Color.Blue;
 			chk_IsExChristmas.Location = new Point( 316, 249 );
 			chk_IsExChristmas.Name = "chk_IsExChristmas";
 			chk_IsExChristmas.Size = new Size( 121, 23 );
@@ -170,7 +170,7 @@
 			// 
 			chk_IsInactive.AutoSize = true;
 			chk_IsInactive.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			chk_IsInactive.ForeColor = Color.FromArgb(     192,     0,     0 );
+			chk_IsInactive.ForeColor = Color.Blue;
 			chk_IsInactive.Location = new Point( 172, 306 );
 			chk_IsInactive.Name = "chk_IsInactive";
 			chk_IsInactive.Size = new Size( 86, 23 );
@@ -183,7 +183,7 @@
 			// 
 			chk_IsBlocked.AutoSize = true;
 			chk_IsBlocked.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			chk_IsBlocked.ForeColor = Color.FromArgb(     192,     0,     0 );
+			chk_IsBlocked.ForeColor = Color.Blue;
 			chk_IsBlocked.Location = new Point( 172, 287 );
 			chk_IsBlocked.Name = "chk_IsBlocked";
 			chk_IsBlocked.Size = new Size( 88, 23 );
@@ -196,7 +196,7 @@
 			// 
 			chk_IsExport.AutoSize = true;
 			chk_IsExport.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			chk_IsExport.ForeColor = Color.FromArgb(     192,     0,     0 );
+			chk_IsExport.ForeColor = Color.FromArgb(     0,     192,     0 );
 			chk_IsExport.Location = new Point( 172, 268 );
 			chk_IsExport.Name = "chk_IsExport";
 			chk_IsExport.Size = new Size( 77, 23 );
@@ -209,7 +209,7 @@
 			// 
 			chk_IsSelected.AutoSize = true;
 			chk_IsSelected.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			chk_IsSelected.ForeColor = Color.FromArgb(     192,     0,     0 );
+			chk_IsSelected.ForeColor = Color.FromArgb(     0,     192,     0 );
 			chk_IsSelected.Location = new Point( 172, 230 );
 			chk_IsSelected.Name = "chk_IsSelected";
 			chk_IsSelected.Size = new Size( 91, 23 );
@@ -299,7 +299,7 @@
 			chk_IsDefaultFamily.AutoSize = true;
 			chk_IsDefaultFamily.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_IsDefaultFamily.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_IsDefaultFamily.Location = new Point( 172, 249 );
+			chk_IsDefaultFamily.Location = new Point( 446, 23 );
 			chk_IsDefaultFamily.Name = "chk_IsDefaultFamily";
 			chk_IsDefaultFamily.Size = new Size( 130, 23 );
 			chk_IsDefaultFamily.TabIndex = 91;
@@ -350,7 +350,7 @@
 			// 
 			chk_IsDissolved.AutoSize = true;
 			chk_IsDissolved.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			chk_IsDissolved.ForeColor = Color.FromArgb(     192,     0,     0 );
+			chk_IsDissolved.ForeColor = Color.Blue;
 			chk_IsDissolved.Location = new Point( 316, 268 );
 			chk_IsDissolved.Name = "chk_IsDissolved";
 			chk_IsDissolved.Size = new Size( 98, 23 );
@@ -471,7 +471,7 @@
 			// 
 			chk_IsChristmas.AutoSize = true;
 			chk_IsChristmas.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			chk_IsChristmas.ForeColor = Color.FromArgb(     192,     0,     0 );
+			chk_IsChristmas.ForeColor = Color.Blue;
 			chk_IsChristmas.Location = new Point( 316, 230 );
 			chk_IsChristmas.Name = "chk_IsChristmas";
 			chk_IsChristmas.Size = new Size( 99, 23 );
@@ -494,7 +494,7 @@
 			// 
 			chk_IsStTheresa.AutoSize = true;
 			chk_IsStTheresa.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			chk_IsStTheresa.ForeColor = Color.FromArgb(     192,     0,     0 );
+			chk_IsStTheresa.ForeColor = Color.Blue;
 			chk_IsStTheresa.Location = new Point( 316, 306 );
 			chk_IsStTheresa.Name = "chk_IsStTheresa";
 			chk_IsStTheresa.Size = new Size( 112, 23 );
@@ -518,7 +518,7 @@
 			// 
 			chk_IsCorlettRd.AutoSize = true;
 			chk_IsCorlettRd.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			chk_IsCorlettRd.ForeColor = Color.FromArgb(     192,     0,     0 );
+			chk_IsCorlettRd.ForeColor = Color.Blue;
 			chk_IsCorlettRd.Location = new Point( 316, 287 );
 			chk_IsCorlettRd.Name = "chk_IsCorlettRd";
 			chk_IsCorlettRd.Size = new Size( 102, 23 );

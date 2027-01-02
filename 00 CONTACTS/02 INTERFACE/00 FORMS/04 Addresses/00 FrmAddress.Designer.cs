@@ -627,7 +627,7 @@
 			// 
 			chk_Christmas.AutoSize = true;
 			chk_Christmas.Font = new Font( "Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point );
-			chk_Christmas.ForeColor = Color.FromArgb(     192,     0,     0 );
+			chk_Christmas.ForeColor = Color.Blue;
 			chk_Christmas.Location = new Point( 482, 221 );
 			chk_Christmas.Name = "chk_Christmas";
 			chk_Christmas.Size = new Size( 99, 23 );
@@ -682,7 +682,7 @@
 			// 
 			chk_X_Person.AutoSize = true;
 			chk_X_Person.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
-			chk_X_Person.ForeColor = Color.FromArgb(     192,     0,     0 );
+			chk_X_Person.ForeColor = Color.FromArgb(     0,     192,     0 );
 			chk_X_Person.Location = new Point( 482, 146 );
 			chk_X_Person.Name = "chk_X_Person";
 			chk_X_Person.Size = new Size( 89, 21 );
@@ -696,7 +696,7 @@
 			chk_DefaultRow.AutoSize = true;
 			chk_DefaultRow.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
 			chk_DefaultRow.ForeColor = Color.FromArgb(     192,     0,     0 );
-			chk_DefaultRow.Location = new Point( 482, 96 );
+			chk_DefaultRow.Location = new Point( 305, 38 );
 			chk_DefaultRow.Name = "chk_DefaultRow";
 			chk_DefaultRow.Size = new Size( 109, 21 );
 			chk_DefaultRow.TabIndex = 151;
@@ -708,7 +708,7 @@
 			// 
 			chk_X_Family.AutoSize = true;
 			chk_X_Family.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
-			chk_X_Family.ForeColor = Color.FromArgb(     192,     0,     0 );
+			chk_X_Family.ForeColor = Color.FromArgb(     0,     192,     0 );
 			chk_X_Family.Location = new Point( 482, 196 );
 			chk_X_Family.Name = "chk_X_Family";
 			chk_X_Family.Size = new Size( 88, 21 );
@@ -721,7 +721,7 @@
 			// 
 			chk_X_Group.AutoSize = true;
 			chk_X_Group.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
-			chk_X_Group.ForeColor = Color.FromArgb(     192,     0,     0 );
+			chk_X_Group.ForeColor = Color.FromArgb(     0,     192,     0 );
 			chk_X_Group.Location = new Point( 482, 171 );
 			chk_X_Group.Name = "chk_X_Group";
 			chk_X_Group.Size = new Size( 85, 21 );
@@ -734,7 +734,7 @@
 			// 
 			chk_Selected.AutoSize = true;
 			chk_Selected.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
-			chk_Selected.ForeColor = Color.FromArgb(     192,     0,     0 );
+			chk_Selected.ForeColor = Color.FromArgb(     0,     192,     0 );
 			chk_Selected.Location = new Point( 482, 71 );
 			chk_Selected.Name = "chk_Selected";
 			chk_Selected.Size = new Size( 84, 21 );
@@ -747,7 +747,7 @@
 			// 
 			chk_Unattached.AutoSize = true;
 			chk_Unattached.Font = new Font( "Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point );
-			chk_Unattached.ForeColor = Color.FromArgb(     192,     0,     0 );
+			chk_Unattached.ForeColor = Color.FromArgb(     0,     192,     0 );
 			chk_Unattached.Location = new Point( 482, 121 );
 			chk_Unattached.Name = "chk_Unattached";
 			chk_Unattached.Size = new Size( 103, 21 );
@@ -777,21 +777,21 @@
 			// mnu_NewAddress
 			// 
 			mnu_NewAddress.Name = "mnu_NewAddress";
-			mnu_NewAddress.Size = new Size( 180, 22 );
+			mnu_NewAddress.Size = new Size( 166, 22 );
 			mnu_NewAddress.Text = "New Address";
 			mnu_NewAddress.Click +=  mnu_NewAddress_Click ;
 			// 
 			// mnu_InsertAddress
 			// 
 			mnu_InsertAddress.Name = "mnu_InsertAddress";
-			mnu_InsertAddress.Size = new Size( 180, 22 );
+			mnu_InsertAddress.Size = new Size( 166, 22 );
 			mnu_InsertAddress.Text = "INSERT Address";
 			mnu_InsertAddress.Click +=  mnu_InsertAddress_Click ;
 			// 
 			// mnu_UpdateAddress
 			// 
 			mnu_UpdateAddress.Name = "mnu_UpdateAddress";
-			mnu_UpdateAddress.Size = new Size( 180, 22 );
+			mnu_UpdateAddress.Size = new Size( 166, 22 );
 			mnu_UpdateAddress.Text = "UPDATE Address";
 			mnu_UpdateAddress.Click +=  mnu_UpdateAddress_Click ;
 			// 
